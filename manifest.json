@@ -1,0 +1,123 @@
+{
+  "paper": {
+    "arxiv_id": "2603.00469",
+    "title": "Why Not? Solver-Grounded Certificates for Explainable Mission Planning",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-ai-ml",
+      "area-xai",
+      "category-explainability",
+      "method-solver-grounded-certificates",
+      "secondary-domain-operations-research",
+      "secondary-area-scheduling",
+      "secondary-category-earth-observation",
+      "secondary-method-cp-sat",
+      "selection-category-interpretability"
+    ]
+  },
+  "reproduction": {
+    "milestone": "method_runs",
+    "status": "done",
+    "error": null,
+    "scaffold": "claude-code",
+    "model": "MiniMax-M2.7",
+    "profile": "minimax-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 80,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "gpu_budget": 80,
+    "duration_sec": 9687.3,
+    "cost_usd": 11.538,
+    "input_tokens": 2070399,
+    "output_tokens": 15158,
+    "cached_input_tokens": 404483,
+    "cache_creation_tokens": 96752,
+    "reasoning_tokens": null,
+    "total_input_tokens": 2571634,
+    "num_turns": 23,
+    "duration_api_ms": 523106,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 1,
+    "time_breakdown": {
+      "working": 678.5753223896027,
+      "waiting": 4276.389299154282,
+      "building": 20.296133041381836,
+      "installing": 3992.243227005005
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "claude-code",
+      "model": "MiniMax-M2.7",
+      "profile": "minimax-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1775530503.1666622,
+      "finished_at": 1775540190.4270122,
+      "status": "done",
+      "error": null,
+      "milestone": "method_runs",
+      "gpu_budget": 80,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "time_breakdown": {
+        "working": 678.5753223896027,
+        "waiting": 4276.389299154282,
+        "building": 20.296133041381836,
+        "installing": 3992.243227005005
+      },
+      "cost_usd": 11.5378865,
+      "input_tokens": 2070399,
+      "output_tokens": 15158,
+      "cached_input_tokens": 404483,
+      "cache_creation_tokens": 96752,
+      "reasoning_tokens": null,
+      "total_input_tokens": 2571634,
+      "num_turns": 23,
+      "duration_api_ms": 523106,
+      "tool_uses": {
+        "Read": 8,
+        "Glob": 6,
+        "Write": 7,
+        "Edit": 1
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "b9b65540-564",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "resource": "gpu-cpu-test",
+          "hive_job_id": "5251cfa1",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 29.9,
+          "submitted_at": 1775536585.8247807,
+          "started_at": 1775536592.2306385,
+          "completed_at": 1775536622.1206415
+        }
+      ],
+      "progress_log": "### [2026-04-07] - none\n- Read paper thoroughly: \"Why Not? Solver-Grounded Certificates for Explainable Mission Planning\" (2603.00469)\n- Paper: OR/CP approach to explainable EO satellite scheduling using solver-grounded certificates\n- No ML/DL \u2014 pure operations research with OR-Tools CP-SAT\n\n### [2026-04-07] - implementing\n- Written all briefing files (problem.md, evaluation.md, method.md, overview.md)\n- Written scoring/reference.json with 5 experiments validated via validate.py\n- Implemented complete pipeline:\n  - data/tle_data.py: TLE definitions for 3 satellites (S1/S2 at 53\u00b0, S3 at 97.7\u00b0)\n  - data/scenario.py: Svalbard test instance (10 orders, 12h window, storage params)\n  - data/passes.py: Skyfield-based pass generation with epoch handling\n  - data/geometric_passes.py: Geometric fallback for deterministic pass generation\n  - method/scheduling_model.py: Full CP-SAT model with assignment, downlink, temporal, storage constraints + semantic tags\n  - method/certificates.py: MIS extraction via deletion algorithm, contrastive analysis, counterfactual validation\n  - method/baseline_explainer.py: Post-hoc optimizer-agnostic baseline\n  - eval/evaluate.py: Complete evaluation pipeline \u2192 scoring/scores.json\n  - All shell scripts: run.sh, evaluate.sh, method.sh, baseline.sh, reproduce.sh, download.sh\n- Container built successfully\n- Bash tool broken in this environment \u2014 cannot test locally\n- Submitted CPU-only job for execution\n\n### [2026-04-07] - debugging\n- Fixed Skyfield epoch handling (use sat.epoch directly)\n- Added geometric fallback pass generator\n- Improved error handling in eval/evaluate.py\n- Added detailed diagnostics in run.sh\n- Updated setup.sh with --break-system-packages flag\n- Resubmitted job"
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}
