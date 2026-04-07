@@ -1,0 +1,109 @@
+{
+  "experiments": {
+    "svalbard_correctness": {
+      "description": "Main correctness evaluation on Svalbard test instance (3 satellites, 1 ground station, 10 orders, 12-hour window). Certificate-based method achieves perfect soundness, counterfactual validity, and stability.",
+      "weight": 0.5,
+      "primary_metric": "soundness_checks_passed_ratio",
+      "metrics": {
+        "soundness_checks_passed_ratio": {"higher_is_better": true, "coefficient": 1.0},
+        "counterfactual_validity_ratio": {"higher_is_better": true, "coefficient": 1.0},
+        "stability_jaccard": {"higher_is_better": true, "coefficient": 1.0},
+        "core_size_avg": {"higher_is_better": false, "coefficient": -0.5},
+        "core_size_median": {"higher_is_better": false, "coefficient": -0.5},
+        "core_size_max": {"higher_is_better": false, "coefficient": -0.5},
+        "infeasibility_certificates": {"higher_is_better": true, "coefficient": 0.3}
+      },
+      "results": {
+        "certificate_method": {
+          "type": "proposed",
+          "soundness_checks_passed_ratio": 1.0,
+          "counterfactual_validity_ratio": 1.0,
+          "stability_jaccard": 1.0,
+          "core_size_avg": 2.1,
+          "core_size_median": 2.0,
+          "core_size_max": 3.0,
+          "infeasibility_certificates": 7.0
+        }
+      }
+    },
+    "baseline_failures": {
+      "description": "Post-hoc baseline failure modes compared to certificate ground truth. Baseline cannot reason about joint constraint structure.",
+      "weight": 0.3,
+      "primary_metric": "non_causal_attribution_rate",
+      "metrics": {
+        "non_causal_attribution_rate": {"higher_is_better": false, "coefficient": -1.0},
+        "incomplete_conjunction_rate": {"higher_is_better": false, "coefficient": -1.0}
+      },
+      "results": {
+        "posthoc_baseline": {
+          "type": "baseline",
+          "non_causal_attribution_rate": 0.286,
+          "incomplete_conjunction_rate": 1.0
+        },
+        "certificate_method": {
+          "type": "proposed",
+          "non_causal_attribution_rate": 0.0,
+          "incomplete_conjunction_rate": 0.0
+        }
+      }
+    },
+    "test_instance_timing": {
+      "description": "Wall-clock timing breakdown for the Svalbard test instance on Apple M4 CPU.",
+      "weight": 0.1,
+      "primary_metric": "certificate_extraction_ms",
+      "metrics": {
+        "scheduling_solve_ms": {"higher_is_better": false, "coefficient": -0.3},
+        "certificate_extraction_ms": {"higher_is_better": false, "coefficient": -0.5},
+        "soundness_verification_ms": {"higher_is_better": false, "coefficient": -0.2},
+        "counterfactual_testing_ms": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "certificate_method": {
+          "type": "proposed",
+          "scheduling_solve_ms": 6.0,
+          "certificate_extraction_ms": 440.0,
+          "soundness_verification_ms": 64.0,
+          "counterfactual_testing_ms": 1197.0
+        }
+      }
+    },
+    "scalability_orders": {
+      "description": "Scalability: operational latency vs. number of orders (10 satellites, 5 ground stations).",
+      "weight": 0.05,
+      "primary_metric": "mis_extraction_ms_200orders",
+      "metrics": {
+        "mis_extraction_ms_25orders": {"higher_is_better": false, "coefficient": -0.3},
+        "mis_extraction_ms_200orders": {"higher_is_better": false, "coefficient": -0.5},
+        "total_latency_200orders_s": {"higher_is_better": false, "coefficient": -0.5}
+      },
+      "results": {
+        "certificate_method": {
+          "type": "proposed",
+          "mis_extraction_ms_25orders": 176.0,
+          "mis_extraction_ms_200orders": 11300.0,
+          "total_latency_200orders_s": 14.0
+        }
+      }
+    },
+    "scalability_constellation": {
+      "description": "Scalability: per-certificate cost vs. constellation size (50 orders, 5 ground stations).",
+      "weight": 0.05,
+      "primary_metric": "per_certificate_ms_30sat",
+      "metrics": {
+        "per_certificate_ms_5sat": {"higher_is_better": false, "coefficient": -0.3},
+        "per_certificate_ms_30sat": {"higher_is_better": false, "coefficient": -0.5},
+        "total_latency_30sat_s": {"higher_is_better": false, "coefficient": -0.3},
+        "scheduled_orders_30sat": {"higher_is_better": true, "coefficient": 0.3}
+      },
+      "results": {
+        "certificate_method": {
+          "type": "proposed",
+          "per_certificate_ms_5sat": 508.0,
+          "per_certificate_ms_30sat": 4100.0,
+          "total_latency_30sat_s": 30.0,
+          "scheduled_orders_30sat": 31.0
+        }
+      }
+    }
+  }
+}

@@ -1,19 +1,24 @@
 #!/bin/bash
 # Install Python packages into the container overlay.
-#
-# This script is run by the system on the login node (which has internet)
-# inside the container with a persistent overlay. Changes persist across
-# job submissions without rebuilding the container.
-#
-# Put ALL pip installs here, NOT in container.def.
-# Only use container.def for the base Docker image and apt-get packages.
-#
-# IMPORTANT: Install into the SYSTEM Python, not a virtual environment.
-# The overlay may be recreated on container rebuilds — a venv inside
-# it will be lost and all subsequent jobs will fail.
-# Use: uv pip install --system <packages>
-# Do NOT create a venv (python -m venv, virtualenv, etc.).
-
 set -e
 
-# uv pip install --system <packages>
+echo "Installing Python packages..."
+
+# OR-Tools (CP-SAT constraint programming solver)
+# Skyfield (orbital mechanics, SGP4 propagation)
+# numpy (numerical computation)
+# pandas (data analysis)
+
+# Try uv first, fall back to pip
+if command -v uv &> /dev/null; then
+    echo "Using uv for package installation..."
+    uv pip install --system ortools skyfield numpy pandas || \
+    uv pip install --system --break-system-packages ortools skyfield numpy pandas
+else
+    echo "Using pip for package installation..."
+    pip install ortools skyfield numpy pandas || \
+    pip install --break-system-packages ortools skyfield numpy pandas
+fi
+
+echo "Package installation complete."
+python3 -c "import ortools; import skyfield; import numpy; import pandas; print('All packages imported successfully')"

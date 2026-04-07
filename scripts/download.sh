@@ -1,30 +1,30 @@
 #!/bin/bash
 # Download all data and models needed for this environment.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# This paper uses:
+# - OR-Tools (CP-SAT) - installed via pip in setup.sh
+# - Skyfield (orbital mechanics) - installed via pip in setup.sh
+# - No external datasets or pretrained models required
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
+# All data is synthetic/procedurally generated from TLE data defined in code.
 #
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
-#
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# Estimated download size: 0 MB (no external downloads needed)
+# Estimated disk usage: minimal (Skyfield downloads ~1MB of astronomical data at runtime)
 
 set -e
 
-cd "$(dirname "$0")"
+cd /home/user
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+# No external downloads needed - all TLE data is embedded in data/tle_data.py
+# Skyfield downloads leapseconds file on first use (~1MB), which happens at runtime
+# when passes are generated.
+
+echo "No external downloads required."
+echo "All data is procedurally generated from embedded TLE definitions."
+echo ""
+echo "At runtime, Skyfield will download:"
+echo "  - Leaps second file (BLK): ~1MB"
+echo "  - This is cached for subsequent runs"
+echo ""
+echo "To pre-cache the astronomical data, run:"
+echo "  python3 -c 'from skyfield.api import load; load(\"tle.tle\")'"

@@ -1,24 +1,58 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
-#
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
+# End-to-end reproduction of the paper's results.
 #
 # Assumes:
 #   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
+#   - Packages installed via setup.sh
 #   - Working directory is /home/user
 #
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# This script:
+#   1. Generates passes using Skyfield orbital propagation
+#   2. Solves the scheduling model
+#   3. Extracts certificates for rejected orders
+#   4. Runs the post-hoc baseline
+#   5. Evaluates correctness metrics
+#   6. Writes scores to scoring/scores.json
 
 set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+echo "============================================================"
+echo "Reproducing: Why Not? Solver-Grounded Certificates"
+echo "============================================================"
+
+# Step 1: Generate passes
+echo ""
+echo "Step 1: Generating passes via Skyfield..."
+python3 -c "
+import sys
+sys.path.insert(0, '/home/user')
+from data.scenario import create_svalbard_scenario
+from data.passes import generate_passes_for_scenario, _save_passes
+from pathlib import Path
+
+scenario = create_svalbard_scenario()
+passes = generate_passes_for_scenario(scenario)
+_save_passes(passes, Path('/home/user/data/passes.json'))
+print(f'  Generated {len(passes)} total passes')
+img = [p for p in passes if p.pass_type == 'imaging']
+dl = [p for p in passes if p.pass_type == 'downlink']
+print(f'  Imaging: {len(img)}, Downlink: {len(dl)}')
+for sat in ['S1', 'S2', 'S3']:
+    sat_passes = [p for p in passes if p.satellite == sat]
+    print(f'  {sat}: {len(sat_passes)} passes')
+"
+
+# Step 2: Run evaluation
+echo ""
+echo "Step 2: Running certificate evaluation..."
+bash scripts/evaluate.sh
+
+# Step 3: Display results
+echo ""
+echo "============================================================"
+echo "Reproduction Complete"
+echo "============================================================"
+echo "Results written to: /home/user/scoring/scores.json"
+echo "Full results: /home/user/scoring/full_results.json"

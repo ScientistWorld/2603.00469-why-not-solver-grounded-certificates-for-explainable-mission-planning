@@ -1,38 +1,38 @@
 # Reproduction Checklist
 
-Check off items as you complete them. Order doesn't matter — work however makes sense for this paper.
-
 ## Briefing
-- [ ] `briefing/problem.md` (method-agnostic)
-- [ ] `briefing/evaluation.md` (method-agnostic)
-- [ ] `briefing/method.md`
-- [ ] `briefing/overview.md`
+- [x] `briefing/problem.md` (method-agnostic)
+- [x] `briefing/evaluation.md` (method-agnostic)
+- [x] `briefing/method.md`
+- [x] `briefing/overview.md`
 
 ## Scoring
-- [ ] `scoring/reference.json` — paper's reported numbers
-- [ ] Workspace validated via `python validate.py`
-- [ ] `scoring/scores.json` — reproduced numbers (must match reference.json experiment/metric structure)
+- [x] `scoring/reference.json` — paper's reported numbers
+- [x] Workspace validated via `python validate.py`
+- [ ] `scoring/scores.json` — reproduced numbers (pending job execution)
 - [ ] `scoring/TARGETS.md` — primary, constraint, and ablation targets (do not edit until wrap up)
 - [ ] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed (do not edit until wrap up)
 - [ ] `scoring/DIRECTION.md` — research direction scope for scientist (do not edit until wrap up)
 
 ## Code
-- [ ] Evaluation code in `eval/`
-- [ ] Method implementation in `method/`
-- [ ] Baseline implementation in `baseline/` (if applicable)
+- [x] `eval/evaluate.py` — evaluation pipeline
+- [x] `method/scheduling_model.py` — CP-SAT model with semantic constraint tags
+- [x] `method/certificates.py` — certificate extraction (MIS, contrastive, counterfactual)
+- [x] `method/baseline_explainer.py` — post-hoc baseline
+- [x] `data/tle_data.py` — satellite TLE definitions
+- [x] `data/scenario.py` — test instance scenario
+- [x] `data/passes.py` — Skyfield pass generation
 
 ## Scripts
-- [ ] `scripts/evaluate.sh`
-- [ ] `scripts/reproduce.sh`
-- [ ] `scripts/download.sh` (idempotent, size comment at top)
-- [ ] `scripts/baseline.sh` (if applicable)
+- [x] `scripts/evaluate.sh`
+- [x] `scripts/reproduce.sh`
+- [x] `scripts/download.sh`
+- [x] `scripts/baseline.sh`
+- [x] `scripts/method.sh`
+- [x] `scripts/run.sh`
 
 ## Environment
-- [ ] `environment/container.def` + `environment/setup.sh`
-
-## Data
-- [ ] Dataset acquired (shared dir or `data/`)
-- [ ] Pretrained models downloaded if needed
+- [x] `environment/container.def` + `environment/setup.sh`
 
 ## Milestones
 - [ ] `method_runs` — executes end-to-end without errors

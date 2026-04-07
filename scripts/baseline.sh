@@ -1,20 +1,43 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Run the post-hoc baseline explanation method.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
+# The baseline is the optimizer-agnostic explanation pattern that evaluates
+# each imaging candidate independently.
 
 set -e
 
 cd /home/user
 
-# TODO: run baseline
+echo "Running post-hoc baseline explanation..."
+
+python3 -c "
+import sys
+sys.path.insert(0, '/home/user')
+import json
+from data.scenario import create_svalbard_scenario
+from data.passes import generate_passes_for_scenario
+from method.scheduling_model import SchedulingModel
+from method.baseline_explainer import run_baseline_on_instance
+
+scenario = create_svalbard_scenario()
+params = scenario['parameters']
+orders = scenario['orders']
+passes = generate_passes_for_scenario(scenario)
+
+# Solve base model
+base_model = SchedulingModel(orders, passes, params, log_search=False)
+base_result = base_model.solve(seed=42)
+
+# Run baseline
+results = run_baseline_on_instance(
+    orders=orders,
+    passes=passes,
+    parameters=params,
+    rejected_orders=base_result.rejected_orders,
+    base_result=base_result,
+)
+
+print('Baseline explanations:')
+for oid, exp in results['explanations'].items():
+    print(f'  {oid}: {exp.blocking_reasons}')
+"
