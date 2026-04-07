@@ -1,0 +1,31 @@
+{
+  "test_instance": "svalbard",
+  "parameters": {
+    "n_orders": 10,
+    "storage_capacity_gb": 8.0,
+    "storage_initial_gb": 6.4,
+    "storage_free_gb": 1.5999999999999996,
+    "order_data_gb": 1.8,
+    "n_ground_stations": 1,
+    "sim_duration_h": 12.0
+  },
+  "pass_generation": {
+    "method": "loaded",
+    "total_passes": 159,
+    "imaging_passes": 144,
+    "downlink_passes": 15,
+    "time_ms": 3.6301612854003906,
+    "S1_imaging": 32,
+    "S1_downlink": 0,
+    "S2_imaging": 32,
+    "S2_downlink": 0,
+    "S3_imaging": 80,
+    "S3_downlink": 15
+  },
+  "scheduling": {},
+  "certificates": {},
+  "baseline": {},
+  "evaluation": {},
+  "timing": {},
+  "error": "Model construction failed: __le__(): incompatible function arguments. The following argument types are supported:\n    1. (self: ortools.sat.python.cp_model_helper.LinearExpr, arg0: ortools.sat.python.cp_model_helper.LinearExpr) -> operations_research::sat::python::BoundedLinearExpression\n    2. (self: ortools.sat.python.cp_model_helper.LinearExpr, arg0: int) -> operations_research::sat::python::BoundedLinearExpression\n\nInvoked with: FloatAffine(expr=x_ORD-10_P025(0..1), coeff=1.8, offset=0), 1.5999999999999996"
+}

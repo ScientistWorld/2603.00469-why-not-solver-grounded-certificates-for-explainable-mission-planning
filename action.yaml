@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "First run: generate passes, solve scheduling model, extract certificates. Expecting CP-SAT solver to find feasible/infeasible schedule and certificate extraction to work. May need iteration to match paper's exact pass structure."
+notes: "Second run with improved error handling, geometric fallback pass generator, and Skyfield fixes. Expecting CP-SAT to solve the scheduling problem and produce certificates."

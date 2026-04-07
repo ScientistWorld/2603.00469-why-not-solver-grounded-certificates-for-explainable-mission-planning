@@ -1,6 +1,5 @@
 #!/bin/bash
 # Main job script — runs inside the compute container.
-# Assumes: container built, packages installed via setup.sh.
 set -e
 
 cd /home/user
@@ -9,44 +8,116 @@ echo "=== Step 1: Verify packages ==="
 python3 -c "
 import sys
 sys.path.insert(0, '/home/user')
-from ortools.sat.python import cp_model
-from skyfield.api import load
-import numpy
-import pandas
+try:
+    from ortools.sat.python import cp_model
+    print('  ortools: OK')
+except Exception as e:
+    print(f'  ortools: FAILED - {e}')
+    sys.exit(1)
+
+try:
+    from skyfield.api import load
+    print('  skyfield: OK')
+except Exception as e:
+    print(f'  skyfield: FAILED - {e}')
+    sys.exit(1)
+
+try:
+    import numpy
+    print('  numpy: OK')
+except Exception as e:
+    print(f'  numpy: FAILED - {e}')
+    sys.exit(1)
+
+try:
+    import pandas
+    print('  pandas: OK')
+except Exception as e:
+    print(f'  pandas: FAILED - {e}')
+    sys.exit(1)
+
 print('All packages verified!')
 "
 
-echo "=== Step 2: Generate passes ==="
+echo "=== Step 2: Test data imports ==="
+python3 -c "
+import sys
+sys.path.insert(0, '/home/user')
+from data.scenario import create_svalbard_scenario
+from data.tle_data import SATELLITES
+from data.geometric_passes import generate_geometric_passes
+scenario = create_svalbard_scenario()
+print(f'  Scenario: {len(scenario[\"orders\"])} orders, {len(SATELLITES)} satellites')
+print('  All data imports OK!')
+"
+
+echo "=== Step 3: Test CP-SAT model ==="
+python3 -c "
+import sys
+sys.path.insert(0, '/home/user')
+from ortools.sat.python import cp_model
+
+# Test basic CP-SAT functionality
+m = cp_model.CpModel()
+x = m.new_bool_var('x')
+y = m.new_bool_var('y')
+m.add(x + y <= 1)
+m.maximize(x + 2*y)
+
+solver = cp_model.CpSolver()
+status = solver.solve(m)
+print(f'  Basic CP-SAT test: status={status}, x={solver.value(x)}, y={solver.value(y)}')
+print('  CP-SAT OK!')
+"
+
+echo "=== Step 4: Generate passes ==="
 python3 -c "
 import sys
 sys.path.insert(0, '/home/user')
 from data.scenario import create_svalbard_scenario
 from data.passes import generate_passes_for_scenario, _save_passes
+from data.geometric_passes import generate_geometric_passes
 from pathlib import Path
+import traceback
 
 scenario = create_svalbard_scenario()
-print(f'Scenario: {len(scenario[\"orders\"])} orders, {len(scenario[\"ground_stations\"])} ground stations')
+params = scenario['parameters']
 
-passes = generate_passes_for_scenario(scenario)
+# Try Skyfield first
+passes = None
+method = None
+try:
+    passes = generate_passes_for_scenario(scenario)
+    method = 'skyfield'
+    print(f'Skyfield generated {len(passes)} passes')
+except Exception as e:
+    print(f'Skyfield failed: {e}')
+    traceback.print_exc()
+
+# Fallback to geometric
+if passes is None or len(passes) == 0:
+    print('Trying geometric fallback...')
+    passes = generate_geometric_passes(scenario, params)
+    method = 'geometric'
+    print(f'Geometric generated {len(passes)} passes')
+
 img = [p for p in passes if p.pass_type == 'imaging']
 dl = [p for p in passes if p.pass_type == 'downlink']
-print(f'Passes: {len(passes)} total ({len(img)} imaging, {len(dl)} downlink)')
+print(f'Total: {len(passes)} passes ({len(img)} imaging, {len(dl)} downlink)')
 for sat in ['S1', 'S2', 'S3']:
     sat_p = [p for p in passes if p.satellite == sat]
-    sat_img = [p for p in sat_p if p.pass_type == 'imaging']
-    sat_dl = [p for p in sat_p if p.pass_type == 'downlink']
-    print(f'  {sat}: {len(sat_p)} total ({len(sat_img)} img, {len(sat_dl)} dl)')
+    print(f'  {sat}: {len(sat_p)} total ({len([p for p in sat_p if p.pass_type==\"imaging\"])} img, {len([p for p in sat_p if p.pass_type==\"downlink\"])} dl)')
 
 _save_passes(passes, Path('/home/user/data/passes.json'))
-print('Passes saved to data/passes.json')
+print(f'Method used: {method}')
 "
 
-echo "=== Step 3: Run evaluation ==="
+echo "=== Step 5: Run evaluation ==="
 python3 /home/user/eval/evaluate.py \
     --passes /home/user/data/passes.json \
     --output /home/user/scoring/scores.json \
     --time-limit 120.0
 
-echo "=== Done ==="
-echo "Scores:"
+echo ""
+echo "=== Results ==="
 cat /home/user/scoring/scores.json

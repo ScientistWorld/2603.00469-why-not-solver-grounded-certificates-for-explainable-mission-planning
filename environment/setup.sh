@@ -4,21 +4,37 @@ set -e
 
 echo "Installing Python packages..."
 
-# OR-Tools (CP-SAT constraint programming solver)
-# Skyfield (orbital mechanics, SGP4 propagation)
-# numpy (numerical computation)
-# pandas (data analysis)
+# OR-Tools CP-SAT solver
+# Skyfield for orbital mechanics
+# numpy for numerical computation
+# pandas for data handling
 
-# Try uv first, fall back to pip
-if command -v uv &> /dev/null; then
-    echo "Using uv for package installation..."
-    uv pip install --system ortools skyfield numpy pandas || \
-    uv pip install --system --break-system-packages ortools skyfield numpy pandas
-else
-    echo "Using pip for package installation..."
-    pip install ortools skyfield numpy pandas || \
-    pip install --break-system-packages ortools skyfield numpy pandas
-fi
+uv pip install --system --break-system-packages \
+    ortools \
+    skyfield \
+    numpy \
+    pandas
 
-echo "Package installation complete."
-python3 -c "import ortools; import skyfield; import numpy; import pandas; print('All packages imported successfully')"
+echo "Verifying installations..."
+python3 -c "
+import ortools
+print(f'  ortools version: {ortools.__version__}')
+from ortools.sat.python import cp_model
+m = cp_model.CpModel()
+x = m.new_bool_var('test')
+m.add(x == 1)
+solver = cp_model.CpSolver()
+solver.solve(m)
+print('  ortools CP-SAT: OK')
+
+from skyfield.api import load
+print('  skyfield: OK')
+
+import numpy
+print(f'  numpy: {numpy.__version__}')
+
+import pandas
+print(f'  pandas: {pandas.__version__}')
+"
+
+echo "All packages installed and verified successfully."

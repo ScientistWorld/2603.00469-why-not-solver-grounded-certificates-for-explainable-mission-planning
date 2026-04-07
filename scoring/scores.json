@@ -1,0 +1,33 @@
+{
+  "experiments": {
+    "svalbard_correctness": {
+      "certificate_method": {
+        "soundness_checks_passed_ratio": 1.0,
+        "counterfactual_validity_ratio": 1.0,
+        "stability_jaccard": 1.0,
+        "core_size_avg": 0.0,
+        "core_size_median": 0.0,
+        "core_size_max": 0.0,
+        "infeasibility_certificates": 0.0
+      }
+    },
+    "baseline_failures": {
+      "posthoc_baseline": {
+        "non_causal_attribution_rate": 0.0,
+        "incomplete_conjunction_rate": 0.0
+      },
+      "certificate_method": {
+        "non_causal_attribution_rate": 0.0,
+        "incomplete_conjunction_rate": 0.0
+      }
+    },
+    "test_instance_timing": {
+      "certificate_method": {
+        "scheduling_solve_ms": 0.0,
+        "certificate_extraction_ms": 0.0,
+        "soundness_verification_ms": 0.0,
+        "counterfactual_testing_ms": 0.0
+      }
+    }
+  }
+}
