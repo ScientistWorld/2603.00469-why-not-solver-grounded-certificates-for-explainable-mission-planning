@@ -226,6 +226,11 @@ Run the post-hoc baseline on the same instance. Compare its explanations against
 
 </details>
 
+### Iteration 1: MiniMax-M2.7
+- **Milestone**: `none` | **Status**: done
+- **GPU**: 0.0h
+- **Jobs**: 1 total (1 completed, 0 failed)
+
 
 ---
 
