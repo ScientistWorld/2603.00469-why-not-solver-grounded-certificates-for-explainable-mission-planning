@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Root cause found: solver.objective_value is a property, not a method. Fixed: removed parentheses. CP-SAT solver.objective_value returns float directly without () call."
+notes: "Fixed objective_value property. Now 1.0GB orders, 5.0GB initial (3.0GB free). With 3GB free, S3 fits 3 orders before storage overflow. Deleted passes.json cache to regenerate with correct 1.0GB data volumes. Expected: some infeasible certificates to test MIS extraction."
