@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Fixed 'float object is not callable' error: scaled all objective function coefficients to integers (multiply by 1000). CP-SAT requires integer coefficients for linear terms."
+notes: "Added traceback on solve exception to see actual error source. Previous job shows stale data. Re-running to get fresh results."
