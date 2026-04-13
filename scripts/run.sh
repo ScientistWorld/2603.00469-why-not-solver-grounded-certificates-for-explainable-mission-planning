@@ -70,6 +70,46 @@ print(f'  Basic CP-SAT test: status={status}, x={solver.value(x)}, y={solver.val
 print('  CP-SAT OK!')
 " 2>&1 | head -50
 
+echo "=== Step 3b: Diagnose CP-SAT model construction ==="
+python3 -c "
+import sys
+sys.path.insert(0, '/home/user')
+from data.scenario import create_svalbard_scenario
+from data.passes import load_passes_from_json
+from pathlib import Path
+from ortools.sat.python import cp_model
+
+print('  Creating scenario...')
+scenario = create_svalbard_scenario()
+params = scenario['parameters']
+orders = scenario['orders']
+print(f'  Orders: {len(orders)}')
+
+print('  Loading passes...')
+passes = load_passes_from_json(Path('/home/user/data/passes.json'))
+print(f'  Passes: {len(passes)}')
+
+# Build a minimal model
+print('  Building minimal model...')
+from method.scheduling_model import SchedulingModel
+m = SchedulingModel(orders, passes, params, name='Diag', log_search=False)
+print(f'  Model has {len(m.constraints)} constraints')
+
+# Try to solve it
+print('  Attempting solve...')
+from ortools.sat.python import cp_model as cp
+solver = cp.CpSolver()
+solver.parameters.random_seed = 42
+try:
+    status = solver.solve(m.cp_model)
+    print(f'  Status: {status}')
+    print(f'  OPTIMAL={cp.OPTIMAL}, FEASIBLE={cp.FEASIBLE}, INFEASIBLE={cp.INFEASIBLE}')
+except Exception as e:
+    import traceback
+    print(f'  SOLVE EXCEPTION: {e}')
+    traceback.print_exc()
+" 2>&1
+
 echo "=== Step 4: Generate passes ==="
 python3 -c "
 import sys
