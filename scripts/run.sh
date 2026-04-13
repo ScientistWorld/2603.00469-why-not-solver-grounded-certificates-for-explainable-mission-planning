@@ -116,8 +116,17 @@ echo "=== Step 5: Run evaluation ==="
 python3 /home/user/eval/evaluate.py \
     --passes /home/user/data/passes.json \
     --output /home/user/scoring/scores.json \
-    --time-limit 300.0
+    --time-limit 300.0 2>&1 | tee /home/user/logs/run_log.txt
 
 echo ""
 echo "=== Results ==="
 cat /home/user/scoring/scores.json
+echo ""
+echo "=== Full Error (if any) ==="
+python3 -c "
+import json
+with open('/home/user/scoring/full_results.json') as f:
+    data = json.load(f)
+err = data.get('error', '')
+print(err[:2000] if err else 'No error')
+"

@@ -146,7 +146,8 @@ def run_test_instance(
     try:
         base_result = base_model.solve(time_limit_s=time_limit_s, seed=seeds[0])
     except Exception as e:
-        results["error"] = f"Solve failed: {e}"
+        import traceback as tb
+        results["error"] = f"Solve failed: {e}\n\nFull traceback:\n{''.join(tb.format_exception(type(e), e, e.__traceback__))}"
         return results
 
     solve_time = (time.time() - start_solve) * 1000.0
