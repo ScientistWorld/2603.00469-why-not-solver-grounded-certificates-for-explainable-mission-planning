@@ -517,7 +517,7 @@ class SchedulingModel:
         )
 
         if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-            result.objective_value = solver.objective_value()
+            result.objective_value = solver.objective_value  # property, not method
 
             # Extract assignments
             for o_id in self.order_ids:
