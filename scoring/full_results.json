@@ -14,7 +14,7 @@
     "total_passes": 159,
     "imaging_passes": 144,
     "downlink_passes": 15,
-    "time_ms": 6.644964218139648,
+    "time_ms": 6.035804748535156,
     "S1_imaging": 32,
     "S1_downlink": 0,
     "S2_imaging": 32,
@@ -27,5 +27,5 @@
   "baseline": {},
   "evaluation": {},
   "timing": {},
-  "error": "Solve failed: 'float' object is not callable"
+  "error": "Solve failed: 'float' object is not callable\n\nFull traceback:\nTraceback (most recent call last):\n  File \"/home/user/eval/evaluate.py\", line 147, in run_test_instance\n    base_result = base_model.solve(time_limit_s=time_limit_s, seed=seeds[0])\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/method/scheduling_model.py\", line 520, in solve\n    result.objective_value = solver.objective_value()\n                             ^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'float' object is not callable\n"
 }

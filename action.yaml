@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Added traceback on solve exception to see actual error source. Previous job shows stale data. Re-running to get fresh results."
+notes: "Comprehensive diagnostic: check ortools version, model construction, objective proto, and solve call. Previous jobs showed float error but no traceback. This run should pinpoint the exact failure location."
