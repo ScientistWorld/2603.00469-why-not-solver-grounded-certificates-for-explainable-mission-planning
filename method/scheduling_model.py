@@ -371,9 +371,16 @@ class SchedulingModel:
         self.cp_model.maximize(sum(terms))
 
     def _create_storage_constraints(self):
-        """Create storage reservoir constraints per satellite."""
-        capacity = self.params["storage_capacity_gb"]
-        initial = self.params["storage_initial_gb"]
+        """Create storage reservoir constraints per satellite.
+
+        All values are converted to MB (integers) for CP-SAT compatibility.
+        CP-SAT requires integer coefficients and bounds.
+        """
+        # Convert GB to MB: all storage and data values * 1024
+        MB = 1024
+        capacity_mb = int(self.params["storage_capacity_gb"] * MB)
+        initial_mb = int(self.params["storage_initial_gb"] * MB)
+        free_mb = capacity_mb - initial_mb  # e.g., 8192 - 6554 = 1638 MB
 
         for sat, img_passes in self.sat_chronological_passes.items():
             if not img_passes:
@@ -392,54 +399,54 @@ class SchedulingModel:
             # Sort by time
             all_sat_passes.sort(key=lambda x: x[0])
 
-            # Storage at each step k
-            storage_vars = []
+            # Storage at each step k — use MB integers
+            storage_inc_vars = []  # list of (LinearExpr or int) per step
             for k, (t, p, is_img) in enumerate(all_sat_passes):
                 if is_img:
-                    # Storage increase = sum of data from assigned orders
+                    # Storage increase = sum of data from assigned orders (in MB)
                     data_vars = []
                     for o_id in self.order_ids:
                         if (o_id, p.id) in self.x:
                             order = self.order_map[o_id]
-                            data_vars.append(order.data_gb * self.x[(o_id, p.id)])
+                            data_mb = int(order.data_gb * MB)
+                            data_vars.append(data_mb * self.x[(o_id, p.id)])
                     if data_vars:
-                        storage_inc = sum(data_vars)
+                        storage_inc_vars.append(sum(data_vars))
                     else:
-                        storage_inc = 0
-                    storage_vars.append(storage_inc)
+                        storage_inc_vars.append(0)
                 else:
-                    # Storage decrease = tx_volume * d_q
-                    tx_vol = p.data_volume_gb  # max transmissible
-                    storage_vars.append(-tx_vol * self.d[p.id])
+                    # Storage decrease = tx_volume * d_q (in MB)
+                    tx_vol_mb = int(p.data_volume_gb * MB)
+                    storage_inc_vars.append(-tx_vol_mb * self.d[p.id])
 
             # Cumulative storage constraints
             for k in range(len(all_sat_passes)):
-                cumulative = sum(storage_vars[:k+1])
-                upper_bound = capacity - initial
-
-                # Upper bound: cumulative increase <= free capacity
+                # Cumulative storage change at step k
                 if k == 0:
-                    expr = storage_vars[k]
+                    expr = storage_inc_vars[k]
                 else:
-                    expr = sum(storage_vars[:k+1])
+                    expr = sum(storage_inc_vars[:k+1])
 
+                # Upper bound: cumulative storage change <= free_mb
+                # i.e., we can't accumulate more than the free space
                 self._add_constraint(
                     name=f"storage_upper_{sat}_k{k}",
                     tags=[TAG_STORAGE],
-                    description=f"Satellite {sat}: cumulative storage at step {k} (out of {len(all_sat_passes)}) ≤ free capacity ({capacity - initial:.1f} GB)",
+                    description=f"Satellite {sat}: step {k}, cumulative storage change ≤ {free_mb} MB",
                     constraint_type="leq",
                     variables=[expr],
-                    cp_constraint=expr <= upper_bound,
+                    cp_constraint=expr <= free_mb,
                 )
 
-                # Lower bound: cumulative >= 0
+                # Lower bound: cumulative storage change >= -initial_mb
+                # (storage can't go below zero; initial_mb is already in storage)
                 self._add_constraint(
                     name=f"storage_lower_{sat}_k{k}",
                     tags=[TAG_STORAGE],
-                    description=f"Satellite {sat}: cumulative storage at step {k} ≥ 0",
+                    description=f"Satellite {sat}: step {k}, storage ≥ 0 (cumulative change ≥ {-initial_mb} MB)",
                     constraint_type="geq",
                     variables=[expr],
-                    cp_constraint=expr >= 0,
+                    cp_constraint=expr >= -initial_mb,
                 )
 
     def add_forcing_constraint(self, order_id: str) -> None:
