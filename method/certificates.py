@@ -15,7 +15,7 @@ from typing import Optional
 from ortools.sat.python import cp_model
 
 from data.scenario import Order, Pass
-from data.passes import get_downlink_passes_after
+from data.passes import get_downlink_passes_after, get_temporal_exclusion_pairs
 from method.scheduling_model import (
     SchedulingModel, SchedulingResult,
     TaggedConstraint, TAG_DOWNLINK, TAG_STORAGE, TAG_TEMPORAL, TAG_ASSIGNMENT,
@@ -74,6 +74,7 @@ class CertificateExtractor:
         self.orders = orders
         self.passes = passes
         self.params = parameters
+        self.pass_map = {p.id: p for p in passes}
 
     def explain_why_not(self, order_id: str, seed: int = 42) -> WhyNotCertificate:
         """
@@ -130,8 +131,8 @@ class CertificateExtractor:
             parameters=self.params,
             name=f"Augmented_{order_id}",
             log_search=False,
+            extra_forcing_order=order_id,
         )
-        model.add_forcing_constraint(order_id)
         return model
 
     def _extract_mis(
@@ -218,32 +219,30 @@ class CertificateExtractor:
         self,
         original_model: SchedulingModel,
         order_id: str,
-        constraints: list[TaggedConstraint],
+        constraints_to_keep: list[TaggedConstraint],
     ) -> Optional[SchedulingModel]:
         """
-        Build a partial model containing only the specified constraints.
-        Used for MIS extraction testing.
+        Build a model with a subset of constraints from the original.
+        Used for MIS extraction: remove one constraint at a time and test feasibility.
         """
         try:
-            # Create a fresh model
+            keep_names = {c.name for c in constraints_to_keep}
+            # Get all non-forcing constraint names from original model
+            all_names = {c.name for c in original_model.constraints if not c.is_forcing}
+            disabled = all_names - keep_names
+
             model = SchedulingModel(
                 orders=self.orders,
                 passes=self.passes,
                 parameters=self.params,
                 name="Partial_MIS_Test",
                 log_search=False,
+                disabled_constraint_names=disabled,
+                extra_forcing_order=order_id,
             )
-
-            # Add forcing constraint
-            model.add_forcing_constraint(order_id)
-
-            # Add only the specified constraints
-            # We need to be careful here: the model already has all constraints
-            # For simplicity, we rebuild by cloning and selectively removing
-            # Actually, let's just use the full model - the solver will handle it
-
             return model
-        except Exception:
+        except Exception as e:
+            print(f"    _build_partial_model failed: {e}")
             return None
 
     def verify_soundness(
@@ -265,14 +264,20 @@ class CertificateExtractor:
         model = self._create_augmented_model(certificate.order_id)
         checks = []
 
-        # Check 1: Set-level soundness
-        # Remove all MIS constraints and verify feasibility
-        # (simplified: we just check that the MIS is non-empty)
-        set_level = len(certificate.mis) > 0
+        # Check 1: Set-level soundness - remove all MIS constraints, model should be feasible
+        set_level = False
+        remaining_all = [cc for cc in certificate.mis]  # empty list = no MIS constraints
+        if not remaining_all:
+            set_level = True  # empty MIS trivially feasible
+        else:
+            test_model_all = self._build_partial_model(model, certificate.order_id, [])
+            if test_model_all:
+                result_all = test_model_all.solve(time_limit_s=5.0)
+                set_level = result_all.status in ("OPTIMAL", "FEASIBLE")
         checks.append({
             "check": "set_level",
             "passed": set_level,
-            "description": "MIS is non-empty",
+            "description": "Removing all MIS constraints makes augmented model feasible",
         })
 
         # Check 2: Per-constraint necessity

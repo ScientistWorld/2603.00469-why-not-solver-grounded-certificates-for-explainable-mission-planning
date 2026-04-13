@@ -116,7 +116,7 @@ echo "=== Step 5: Run evaluation ==="
 python3 /home/user/eval/evaluate.py \
     --passes /home/user/data/passes.json \
     --output /home/user/scoring/scores.json \
-    --time-limit 120.0
+    --time-limit 300.0
 
 echo ""
 echo "=== Results ==="

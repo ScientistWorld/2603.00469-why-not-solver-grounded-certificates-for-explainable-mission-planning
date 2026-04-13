@@ -85,16 +85,23 @@ class SchedulingModel:
         parameters: dict,
         name: str = "EO_Scheduling",
         log_search: bool = False,
+        skip_constraint_names: set = None,
+        extra_forcing_order: str = None,
+        disabled_constraint_names: set = None,
     ):
         self.orders = orders
         self.passes = passes
         self.params = parameters
         self.name = name
         self.log_search = log_search
+        self._skip_names = skip_constraint_names or set()
+        self._extra_forcing = extra_forcing_order
+        self._disabled = disabled_constraint_names or set()
 
         self.cp_model = cp_model.CpModel()
         self.constraint_counter = 0
         self.constraints: list[TaggedConstraint] = []
+        self._forced_order = None
 
         # Index maps
         self.order_ids = [o.id for o in orders]
@@ -184,9 +191,13 @@ class SchedulingModel:
         coefficients: list = None,
         rhs: float = 0.0,
         is_forcing: bool = False,
-    ) -> TaggedConstraint:
+    ) -> Optional[TaggedConstraint]:
         """Add a constraint to the CP model with semantic metadata."""
         cid = self._next_cid()
+        if name in self._skip_names:
+            return None
+        if name in self._disabled:
+            return None
         tc = TaggedConstraint(
             cid=cid,
             name=name,
@@ -208,6 +219,10 @@ class SchedulingModel:
 
         # Objective function
         self._create_objective()
+
+        # Add extra forcing constraint if specified
+        if self._extra_forcing:
+            self.add_forcing_constraint(self._extra_forcing)
 
         # (6) Each order assigned to at most one imaging pass
         for o_id in self.order_ids:
