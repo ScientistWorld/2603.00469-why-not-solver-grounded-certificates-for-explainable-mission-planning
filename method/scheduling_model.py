@@ -498,6 +498,8 @@ class SchedulingModel:
         except Exception as solve_err:
             import traceback
             raise RuntimeError(f"CP-SAT solve raised: {solve_err}\n{traceback.format_exc()}") from solve_err
+        except SystemExit as se:
+            raise RuntimeError(f"SystemExit during solve: {se}")
         solve_time = (time.time() - start_time) * 1000.0
 
         # Interpret status
