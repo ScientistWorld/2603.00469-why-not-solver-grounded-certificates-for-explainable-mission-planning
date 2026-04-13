@@ -243,6 +243,5 @@ Run the post-hoc baseline on the same instance. Compare its explanations against
 
 **Current: none**
 
-## Progress Log
-
 ## Stop Justification
+- Completed at milestone `none`.

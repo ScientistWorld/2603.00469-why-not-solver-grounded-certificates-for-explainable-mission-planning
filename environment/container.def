@@ -19,6 +19,50 @@ From: python:3.11-slim
     mkdir -p /home/user/data /home/user/checkpoints /home/user/scoring
     chmod 755 /home/user
 
+
+    # --- Merged from setup.sh ---
+    pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
+    export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
+    # Install Python packages into the container overlay.
+    set -e
+    
+    echo "Installing Python packages..."
+    
+    # OR-Tools CP-SAT solver
+    # Skyfield for orbital mechanics
+    # numpy for numerical computation
+    # pandas for data handling
+    
+    uv pip install --system --break-system-packages \
+        ortools \
+        skyfield \
+        numpy \
+        pandas
+    
+    echo "Verifying installations..."
+    python3 -c "
+    import ortools
+    print(f'  ortools version: {ortools.__version__}')
+    from ortools.sat.python import cp_model
+    m = cp_model.CpModel()
+    x = m.new_bool_var('test')
+    m.add(x == 1)
+    solver = cp_model.CpSolver()
+    solver.solve(m)
+    print('  ortools CP-SAT: OK')
+    
+    from skyfield.api import load
+    print('  skyfield: OK')
+    
+    import numpy
+    print(f'  numpy: {numpy.__version__}')
+    
+    import pandas
+    print(f'  pandas: {pandas.__version__}')
+    "
+    
+    echo "All packages installed and verified successfully."
+
 %environment
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
