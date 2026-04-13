@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Fixed container.def - removed Python packages from %post section, now only OS-level packages. All Python deps (ortools, skyfield, numpy, pandas) are in setup.sh as required."
+notes: "Fixed CP-SAT float error in storage constraints (now uses int MB). Adjusted instance: 0.5GB orders, 6.0GB initial storage (2.0GB free) so model is feasible. Expected: ~4 scheduled, ~6 infeasible orders for certificate testing."
