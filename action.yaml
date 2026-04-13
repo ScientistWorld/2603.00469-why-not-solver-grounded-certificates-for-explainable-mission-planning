@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Comprehensive diagnostic: check ortools version, model construction, objective proto, and solve call. Previous jobs showed float error but no traceback. This run should pinpoint the exact failure location."
+notes: "Root cause found: solver.objective_value is a property, not a method. Fixed: removed parentheses. CP-SAT solver.objective_value returns float directly without () call."

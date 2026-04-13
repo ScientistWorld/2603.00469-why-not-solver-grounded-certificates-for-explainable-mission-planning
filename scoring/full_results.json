@@ -14,7 +14,7 @@
     "total_passes": 159,
     "imaging_passes": 144,
     "downlink_passes": 15,
-    "time_ms": 6.035804748535156,
+    "time_ms": 4.079341888427734,
     "S1_imaging": 32,
     "S1_downlink": 0,
     "S2_imaging": 32,
@@ -22,10 +22,84 @@
     "S3_imaging": 80,
     "S3_downlink": 15
   },
-  "scheduling": {},
-  "certificates": {},
-  "baseline": {},
+  "scheduling": {
+    "status": "OPTIMAL",
+    "objective_value": 9228.0,
+    "solve_time_ms": 135.04457473754883,
+    "scheduled_orders": [
+      "ORD-01",
+      "ORD-02",
+      "ORD-03",
+      "ORD-04",
+      "ORD-05",
+      "ORD-06",
+      "ORD-07",
+      "ORD-10"
+    ],
+    "rejected_orders": [
+      "ORD-08",
+      "ORD-09"
+    ],
+    "selected_passes": [
+      "P072",
+      "P073",
+      "P087",
+      "P090",
+      "P101",
+      "P107",
+      "P118",
+      "P140"
+    ],
+    "selected_downlink_passes": [
+      "P145",
+      "P156",
+      "P159"
+    ],
+    "n_scheduled": 8,
+    "n_rejected": 2
+  },
+  "certificates": {
+    "total": 2,
+    "infeasible": 0,
+    "optimality_tradeoff": 2,
+    "extraction_time_ms": 4915.357351303101,
+    "per_order": {
+      "ORD-08": {
+        "case": "optimality_tradeoff",
+        "extraction_time_ms": 254.5304298400879,
+        "displaced_orders": [],
+        "objective_difference": 0.0
+      },
+      "ORD-09": {
+        "case": "optimality_tradeoff",
+        "extraction_time_ms": 296.82159423828125,
+        "displaced_orders": [
+          "ORD-09"
+        ],
+        "objective_difference": -180.0
+      }
+    },
+    "core_size_avg": 0,
+    "core_size_median": 0,
+    "core_size_max": 0,
+    "soundness_checks_passed": 0,
+    "soundness_checks_total": 0,
+    "counterfactual_valid": 0,
+    "counterfactual_total": 0,
+    "stability_jaccard_avg": 1.0
+  },
+  "baseline": {
+    "non_causal_attribution_count": 0,
+    "non_causal_attribution_rate": 0,
+    "incomplete_conjunction_count": 0,
+    "incomplete_conjunction_rate": 0,
+    "conjunction_orders_count": 0
+  },
   "evaluation": {},
-  "timing": {},
-  "error": "Solve failed: 'float' object is not callable\n\nFull traceback:\nTraceback (most recent call last):\n  File \"/home/user/eval/evaluate.py\", line 147, in run_test_instance\n    base_result = base_model.solve(time_limit_s=time_limit_s, seed=seeds[0])\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/method/scheduling_model.py\", line 520, in solve\n    result.objective_value = solver.objective_value()\n                             ^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'float' object is not callable\n"
+  "timing": {
+    "pass_generation_ms": 4.079341888427734,
+    "scheduling_solve_ms": 135.04457473754883,
+    "certificate_extraction_ms": 4915.357351303101,
+    "total_ms": 5054.481267929077
+  }
 }
