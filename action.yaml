@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: method_runs
-notes: "Fixed objective_value property. Now 1.0GB orders, 5.0GB initial (3.0GB free). With 3GB free, S3 fits 3 orders before storage overflow. Deleted passes.json cache to regenerate with correct 1.0GB data volumes. Expected: some infeasible certificates to test MIS extraction."
+notes: "Force pass regeneration: run.sh now always deletes passes.json cache before loading. Previous job used stale 0.5GB cache. This job will regenerate with 1.0GB orders, 5.0GB initial (3.0GB free) for infeasible certificates."

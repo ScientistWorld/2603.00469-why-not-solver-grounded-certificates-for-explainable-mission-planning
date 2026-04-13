@@ -23,8 +23,8 @@
     },
     "test_instance_timing": {
       "certificate_method": {
-        "scheduling_solve_ms": 135.04457473754883,
-        "certificate_extraction_ms": 4915.357351303101,
+        "scheduling_solve_ms": 902.7130603790283,
+        "certificate_extraction_ms": 14532.929420471191,
         "soundness_verification_ms": 0.0,
         "counterfactual_testing_ms": 0.0
       }

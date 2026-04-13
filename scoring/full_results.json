@@ -3,9 +3,9 @@
   "parameters": {
     "n_orders": 10,
     "storage_capacity_gb": 8.0,
-    "storage_initial_gb": 6.0,
-    "storage_free_gb": 2.0,
-    "order_data_gb": 0.5,
+    "storage_initial_gb": 5.0,
+    "storage_free_gb": 3.0,
+    "order_data_gb": 1.0,
     "n_ground_stations": 1,
     "sim_duration_h": 12.0
   },
@@ -14,7 +14,7 @@
     "total_passes": 159,
     "imaging_passes": 144,
     "downlink_passes": 15,
-    "time_ms": 4.079341888427734,
+    "time_ms": 44.98600959777832,
     "S1_imaging": 32,
     "S1_downlink": 0,
     "S2_imaging": 32,
@@ -25,7 +25,7 @@
   "scheduling": {
     "status": "OPTIMAL",
     "objective_value": 9228.0,
-    "solve_time_ms": 135.04457473754883,
+    "solve_time_ms": 902.7130603790283,
     "scheduled_orders": [
       "ORD-01",
       "ORD-02",
@@ -41,18 +41,21 @@
       "ORD-09"
     ],
     "selected_passes": [
-      "P072",
-      "P073",
+      "P070",
+      "P077",
       "P087",
-      "P090",
-      "P101",
-      "P107",
-      "P118",
-      "P140"
+      "P091",
+      "P098",
+      "P105",
+      "P116",
+      "P144"
     ],
     "selected_downlink_passes": [
-      "P145",
+      "P147",
+      "P150",
+      "P154",
       "P156",
+      "P157",
       "P159"
     ],
     "n_scheduled": 8,
@@ -62,17 +65,19 @@
     "total": 2,
     "infeasible": 0,
     "optimality_tradeoff": 2,
-    "extraction_time_ms": 4915.357351303101,
+    "extraction_time_ms": 14532.929420471191,
     "per_order": {
       "ORD-08": {
         "case": "optimality_tradeoff",
-        "extraction_time_ms": 254.5304298400879,
-        "displaced_orders": [],
+        "extraction_time_ms": 1173.6032962799072,
+        "displaced_orders": [
+          "ORD-08"
+        ],
         "objective_difference": 0.0
       },
       "ORD-09": {
         "case": "optimality_tradeoff",
-        "extraction_time_ms": 296.82159423828125,
+        "extraction_time_ms": 1214.0488624572754,
         "displaced_orders": [
           "ORD-09"
         ],
@@ -97,9 +102,9 @@
   },
   "evaluation": {},
   "timing": {
-    "pass_generation_ms": 4.079341888427734,
-    "scheduling_solve_ms": 135.04457473754883,
-    "certificate_extraction_ms": 4915.357351303101,
-    "total_ms": 5054.481267929077
+    "pass_generation_ms": 44.98600959777832,
+    "scheduling_solve_ms": 902.7130603790283,
+    "certificate_extraction_ms": 14532.929420471191,
+    "total_ms": 15480.628490447998
   }
 }
