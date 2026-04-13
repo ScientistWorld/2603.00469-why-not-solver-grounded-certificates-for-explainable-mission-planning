@@ -343,22 +343,26 @@ class SchedulingModel:
         mu = self.params.get("mu", 0.0)  # Cloud penalty
         eta = self.params.get("eta", 0.0)  # Latency penalty
 
+        # Scale factor: multiply all objective terms by 1000 to avoid float issues
+        # with CP-SAT's internal integer arithmetic
+        SCALE = 1000
+
         terms = []
 
         # Max mission value from scheduled orders
         for o_id in self.order_ids:
             order = self.order_map[o_id]
-            W = 1 + alpha * (order.priority - 1)  # Priority weight
-            order_value = order.value * W
+            W = 1 + alpha * (order.priority - 1)  # float weight
+            order_value = int(order.value * W * SCALE)  # integer for CP-SAT
             terms.append(order_value * self.a[o_id])
 
         # Tiebreaker: prefer more orders
         for o_id in self.order_ids:
-            terms.append(beta * self.a[o_id])
+            terms.append(int(beta * SCALE) * self.a[o_id])
 
         # Downlink resource penalty
         for p in self.downlink_passes:
-            terms.append(-lam * self.d[p.id])
+            terms.append(-int(lam * SCALE) * self.d[p.id])
 
         # Cloud penalty
         for (o_id, p_id), x_var in self.x.items():
@@ -366,7 +370,8 @@ class SchedulingModel:
             if pass_obj.pass_type == PASS_IMAGING:
                 order = self.order_map[o_id]
                 W = 1 + alpha * (order.priority - 1)
-                terms.append(-mu * order.value * W * pass_obj.cloud_cover * x_var)
+                cloud_penalty = int(mu * order.value * W * SCALE * pass_obj.cloud_cover)
+                terms.append(-cloud_penalty * x_var)
 
         self.cp_model.maximize(sum(terms))
 
