@@ -86,14 +86,15 @@ SIM_START_S = SIM_START_HOURS * 3600.0
 SIM_END_S = SIM_END_HOURS * 3600.0
 
 # Storage parameters
-# Design: initial_storage = 6.0 GB (free = 2.0 GB), order = 0.5 GB
-# This allows exactly 4 orders in free storage (4 * 0.5 = 2.0 GB).
-# The remaining 6 orders are truly infeasible (storage would overflow).
+# Design: initial_storage = 5.0 GB (free = 3.0 GB), order = 1.0 GB
+# This allows 3 orders in free storage (3 * 1.0 = 3.0 GB).
+# S3 storage overflows for orders 4+. S1/S2 orders blocked by missing DL.
+# Expected: ~3 S3 orders scheduled, ~7 infeasible.
 STORAGE_CAPACITY_GB = 8.0
-STORAGE_INITIAL_FRACTION = 0.75  # 6.0 GB / 8.0 GB
-STORAGE_INITIAL_GB = STORAGE_CAPACITY_GB * STORAGE_INITIAL_FRACTION  # 6.0 GB
-STORAGE_FREE_GB = STORAGE_CAPACITY_GB - STORAGE_INITIAL_GB  # 2.0 GB free
-ORDER_DATA_GB = 0.5  # each order requires 0.5 GB
+STORAGE_INITIAL_FRACTION = 0.625  # 5.0 GB / 8.0 GB
+STORAGE_INITIAL_GB = STORAGE_CAPACITY_GB * STORAGE_INITIAL_FRACTION  # 5.0 GB
+STORAGE_FREE_GB = STORAGE_CAPACITY_GB - STORAGE_INITIAL_GB  # 3.0 GB free
+ORDER_DATA_GB = 1.0  # each order requires 1.0 GB
 
 # Downlink parameters
 DOWNLINK_RATE_MBPS = 15.0
