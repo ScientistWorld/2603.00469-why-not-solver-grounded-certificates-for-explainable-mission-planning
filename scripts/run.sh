@@ -68,7 +68,7 @@ solver = cp_model.CpSolver()
 status = solver.solve(m)
 print(f'  Basic CP-SAT test: status={status}, x={solver.value(x)}, y={solver.value(y)}')
 print('  CP-SAT OK!')
-"
+" 2>&1 | head -50
 
 echo "=== Step 4: Generate passes ==="
 python3 -c "

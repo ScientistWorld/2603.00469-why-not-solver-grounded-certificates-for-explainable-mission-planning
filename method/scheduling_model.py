@@ -493,7 +493,11 @@ class SchedulingModel:
             solver.parameters.max_time_in_seconds = time_limit_s
 
         start_time = time.time()
-        status = solver.solve(self.cp_model)
+        try:
+            status = solver.solve(self.cp_model)
+        except Exception as solve_err:
+            import traceback
+            raise RuntimeError(f"CP-SAT solve raised: {solve_err}\n{traceback.format_exc()}") from solve_err
         solve_time = (time.time() - start_time) * 1000.0
 
         # Interpret status
