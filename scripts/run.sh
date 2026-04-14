@@ -27,7 +27,7 @@ from data.passes import generate_passes_for_scenario, _save_passes
 from data.geometric_passes import generate_geometric_passes
 from pathlib import Path
 
-# Force regeneration by removing cache
+# Always force regeneration to match current scenario parameters
 cache_path = Path('/home/user/data/passes.json')
 if cache_path.exists():
     os.remove(str(cache_path))
@@ -35,7 +35,7 @@ if cache_path.exists():
 
 scenario = create_svalbard_scenario()
 params = scenario['parameters']
-print(f'  Scenario params: initial={params[\"storage_initial_gb\"]:.1f}GB, order={params[\"order_data_gb\"]:.1f}GB, free={params[\"storage_free_gb\"]:.1f}GB')
+print(f'  Scenario: initial={params[\"storage_initial_gb\"]:.1f}GB, order={params[\"order_data_gb\"]:.1f}GB, free={params[\"storage_free_gb\"]:.1f}GB')
 
 # Try Skyfield first
 passes = None
@@ -43,32 +43,26 @@ method = None
 try:
     passes = generate_passes_for_scenario(scenario)
     method = 'skyfield'
-    print(f'  Skyfield: {len(passes)} passes')
 except Exception as e:
     print(f'  Skyfield failed: {e}')
     passes = None
 
-# Fallback to geometric
 if passes is None or len(passes) == 0:
-    print('  Geometric fallback...')
     passes = generate_geometric_passes(scenario, params)
     method = 'geometric'
-    print(f'  Geometric: {len(passes)} passes')
 
-img = [p for p in passes if p.pass_type == 'imaging']
-dl = [p for p in passes if p.pass_type == 'downlink']
+print(f'  Total passes: {len(passes)}')
 for sat in ['S1', 'S2', 'S3']:
     sat_p = [p for p in passes if p.satellite == sat]
-    sat_img = len([p for p in sat_p if p.pass_type == 'imaging'])
-    sat_dl = len([p for p in sat_p if p.pass_type == 'downlink'])
-    print(f'  {sat}: {sat_img} img, {sat_dl} dl')
+    img = [p for p in sat_p if p.pass_type == 'imaging']
+    dl = [p for p in sat_p if p.pass_type == 'downlink']
+    print(f'  {sat}: {len(img)} img, {len(dl)} dl')
 
-# Check data volumes
-data_vols = sorted(set(p.data_volume_gb for p in img if p.data_volume_gb > 0))
+data_vols = sorted(set(round(p.data_volume_gb, 3) for p in passes if p.pass_type == 'imaging' and p.data_volume_gb > 0))
 print(f'  Imaging data volumes: {data_vols} GB')
-print(f'  Method: {method}')
 
 _save_passes(passes, cache_path)
+print(f'  Method: {method}, saved to {cache_path}')
 "
 
 echo ""

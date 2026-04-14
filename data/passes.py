@@ -52,63 +52,71 @@ def generate_visibility_windows(
 
     All times are relative to the simulation epoch (seconds).
     """
-    ground = Topos(latitude_degrees=lat_deg, longitude_degrees=lon_deg)
+    import math
+    import numpy as np
 
-    # Use the TLE epoch directly as the simulation reference
-    # All start_s/end_s are offsets from this epoch
+    ground = Topos(latitude_degrees=lat_deg, longitude_degrees=lon_deg)
     epoch = sat.epoch  # This is a Skyfield Time object
 
-    # Create Skyfield Time objects for simulation window
-    t_start = epoch + timedelta(seconds=start_s)
-    t_end = epoch + timedelta(seconds=end_s)
+    # Use TT floating-point to avoid skyfield Time += mutation bug.
+    # Iterate by incrementing TT float, create fresh Time object each step.
+    tt_current = epoch.tt + start_s / 86400.0
+    tt_end = epoch.tt + end_s / 86400.0
+    tt_step = dt_step_s / 86400.0
+
+    def compute_elevation(sat_pos_xyz, ground_xyz):
+        """Elevation from ground station to satellite."""
+        ground_normal = ground_xyz / np.linalg.norm(ground_xyz)
+        sg = sat_pos_xyz - ground_xyz
+        sg_norm = np.linalg.norm(sg)
+        if sg_norm < 1e-12:
+            return -90.0
+        sg_unit = sg / sg_norm
+        dot = np.clip(np.dot(sg_unit, ground_normal), -1.0, 1.0)
+        return math.asin(dot) * 180.0 / math.pi
 
     visible_windows = []
-    current_start = None
+    current_start_tt = None
     elevation_sum = 0.0
     elevation_count = 0
 
-    t = t_start
-    step = timedelta(seconds=dt_step_s)
-
-    while t.tt < t_end.tt:
+    tt = tt_current
+    while tt < tt_end:
         try:
-            # Satellite position relative to ground
-            sat_pos = sat.at(t)
-            ground_pos = ground.at(t)
-            difference = ground_pos - sat_pos
-            topocentric = difference.at(t)
-            elevation = topocentric.elevation.degrees
+            # Create a fresh Time object at this TT (use load.timescale())
+            t = load.timescale().tt_jd(tt)
+            sat_xyz = sat.at(t).xyz.au
+            ground_xyz = ground.at(t).xyz.au
+            elevation = compute_elevation(sat_xyz, ground_xyz)
 
             if elevation >= min_elevation_deg:
-                if current_start is None:
-                    current_start = t.tt
+                if current_start_tt is None:
+                    current_start_tt = tt
                 elevation_sum += elevation
                 elevation_count += 1
             else:
-                if current_start is not None:
-                    t_end_window = t.tt
-                    duration = t_end_window - current_start
-                    if duration >= min_duration_s:
+                if current_start_tt is not None:
+                    duration = tt - current_start_tt
+                    if duration >= min_duration_s / 86400.0:
                         avg_elev = elevation_sum / elevation_count if elevation_count > 0 else 0.0
-                        start_rel = current_start - epoch.tt
-                        end_rel = t_end_window - epoch.tt
+                        start_rel = (current_start_tt - epoch.tt) * 86400.0
+                        end_rel = (tt - epoch.tt) * 86400.0
                         visible_windows.append((start_rel, end_rel, avg_elev))
-                    current_start = None
+                    current_start_tt = None
                     elevation_sum = 0.0
                     elevation_count = 0
         except Exception:
             pass
 
-        t += step
+        tt += tt_step
 
     # Close any open window at end
-    if current_start is not None:
-        t_end_window = t_end.tt
-        duration = t_end_window - current_start
-        if duration >= min_duration_s:
+    if current_start_tt is not None:
+        duration = tt_end - current_start_tt
+        if duration >= min_duration_s / 86400.0:
             avg_elev = elevation_sum / elevation_count if elevation_count > 0 else 0.0
-            start_rel = current_start - epoch.tt
-            end_rel = t_end_window - epoch.tt
+            start_rel = (current_start_tt - epoch.tt) * 86400.0
+            end_rel = (tt_end - epoch.tt) * 86400.0
             visible_windows.append((start_rel, end_rel, avg_elev))
 
     return visible_windows

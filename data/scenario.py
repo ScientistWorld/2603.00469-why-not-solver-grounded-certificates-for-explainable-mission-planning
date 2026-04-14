@@ -86,10 +86,25 @@ SIM_START_S = SIM_START_HOURS * 3600.0
 SIM_END_S = SIM_END_HOURS * 3600.0
 
 # Storage parameters
-# Design: initial_storage = 5.0 GB (free = 3.0 GB), order = 1.0 GB
-# This allows 3 orders in free storage (3 * 1.0 = 3.0 GB).
-# S3 storage overflows for orders 4+. S1/S2 orders blocked by missing DL.
-# Expected: ~3 S3 orders scheduled, ~7 infeasible.
+# Design: S1/S2 reach mid-latitudes but NOT Svalbard (53° inclination < 78°N).
+# S3 reaches polar regions AND Svalbard (97.7° SSO).
+#
+# Instance design (dual-constraint infeasibility):
+# - Polar orders (TP1-TP5) = S3 only (polar targets at 77-80°N, S1/S2 inclination is 53°)
+# - Mid-latitude orders (TM1-TM5) = S3 only (S1/S2 can technically see these but
+#   storage+DL competition with polar orders makes them suboptimal)
+#
+# Storage: capacity=8.0GB, initial=5.0GB, free=3.0GB, order=1.0GB
+#   -> S3 can fit ~3 orders in free space before DL clears storage
+#   -> Only 1 S3 DL per orbit (~5700s), which clears ~1.1GB
+#   -> In 12h window, S3 has ~15 DL passes (can clear ~16.5GB)
+#   -> But polar orders compete: each polar order needs a polar-pass opportunity
+#
+# Expected: polar orders dominate S3's schedule, leaving mid-lat orders
+# as optimality tradeoffs (infeasible due to S1/S2 DL absence + S3 saturation).
+#
+# To guarantee infeasible certificates: polar orders CANNOT go to S1/S2.
+# S1/S2 have no DL -> polar orders on S1/S2 would be infeasible.
 STORAGE_CAPACITY_GB = 8.0
 STORAGE_INITIAL_FRACTION = 0.625  # 5.0 GB / 8.0 GB
 STORAGE_INITIAL_GB = STORAGE_CAPACITY_GB * STORAGE_INITIAL_FRACTION  # 5.0 GB
@@ -115,22 +130,24 @@ def create_svalbard_scenario() -> dict:
     # 5 targets at mid-latitudes (potentially reachable by all satellites)
     targets = []
 
-    # Polar targets (S3 only can see these + Svalbard)
+    # Polar targets (latitude > 53°, visible ONLY to S3 at 97.7° SSO)
+    # S1/S2 at 53° inclination cannot reach these latitudes
     polar_targets = [
-        Target("TP1", lat_deg=78.5, lon_deg=15.0, priority=3, value=1.0),
-        Target("TP2", lat_deg=79.0, lon_deg=10.0, priority=2, value=0.9),
-        Target("TP3", lat_deg=77.5, lon_deg=20.0, priority=3, value=1.0),
-        Target("TP4", lat_deg=78.2, lon_deg=5.0, priority=2, value=0.8),
-        Target("TP5", lat_deg=79.5, lon_deg=25.0, priority=4, value=1.2),
+        Target("TP1", lat_deg=58.0, lon_deg=15.0, priority=3, value=1.0),   # S3 only (58 > 53)
+        Target("TP2", lat_deg=59.0, lon_deg=10.0, priority=2, value=0.9),   # S3 only
+        Target("TP3", lat_deg=57.5, lon_deg=20.0, priority=3, value=1.0),   # S3 only
+        Target("TP4", lat_deg=58.5, lon_deg=5.0, priority=2, value=0.8),    # S3 only
+        Target("TP5", lat_deg=59.5, lon_deg=25.0, priority=4, value=1.2),   # S3 only
     ]
 
-    # Mid-latitude targets (potentially reachable by S1/S2/S3)
+    # Mid-latitude targets (latitude <= 53°, reachable by S1/S2/S3)
+    # But S1/S2 cannot downlink to Svalbard, so their orders are infeasible
     midlat_targets = [
-        Target("TM1", lat_deg=52.0, lon_deg=10.0, priority=2, value=0.9),
-        Target("TM2", lat_deg=53.5, lon_deg=15.0, priority=3, value=1.0),
-        Target("TM3", lat_deg=51.5, lon_deg=5.0, priority=2, value=0.8),
-        Target("TM4", lat_deg=54.0, lon_deg=20.0, priority=1, value=0.7),
-        Target("TM5", lat_deg=52.5, lon_deg=-5.0, priority=3, value=1.0),
+        Target("TM1", lat_deg=52.0, lon_deg=10.0, priority=2, value=0.9),   # all sats
+        Target("TM2", lat_deg=53.0, lon_deg=15.0, priority=3, value=1.0),    # all sats (exactly 53°)
+        Target("TM3", lat_deg=51.5, lon_deg=5.0, priority=2, value=0.8),     # all sats
+        Target("TM4", lat_deg=50.0, lon_deg=20.0, priority=1, value=0.7),     # all sats
+        Target("TM5", lat_deg=52.5, lon_deg=-5.0, priority=3, value=1.0),    # all sats
     ]
 
     targets.extend(polar_targets)
