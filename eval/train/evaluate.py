@@ -1,0 +1,240 @@
+"""Visible train-slice evaluator for EO scheduling certificate artifacts.
+
+This evaluator is method-agnostic. It reads completed method artifacts from
+``scoring/`` and aggregates order-level certificate metrics over a fixed train
+slice. It does not import from method/ or run scheduling/certificate code.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from statistics import median
+from typing import Any
+
+
+SLICE_NAME = "train"
+OUTPUT_NAME = "scores_train.json"
+
+
+def load_json(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        raise FileNotFoundError(f"Required artifact not found: {path}")
+    with path.open() as f:
+        return json.load(f)
+
+
+def discover_artifacts(input_root: Path) -> list[Path]:
+    """Find method result artifacts without assuming a method name."""
+    candidates: list[Path] = []
+    outputs_dir = input_root / "method_outputs"
+    if outputs_dir.exists():
+        candidates.extend(sorted(outputs_dir.glob("*.json")))
+
+    candidates.extend(sorted(input_root.glob("full_results*.json")))
+    excluded = {"scores.json", "scores_train.json", "scores_test.json", "reference.json"}
+    unique: list[Path] = []
+    seen: set[Path] = set()
+    for path in candidates:
+        resolved = path.resolve()
+        if path.name in excluded or resolved in seen:
+            continue
+        seen.add(resolved)
+        unique.append(path)
+    if not unique:
+        raise FileNotFoundError(
+            f"No method artifacts found under {input_root}. Expected full_results.json, "
+            "full_results_<method>.json, or method_outputs/*.json."
+        )
+    return unique
+
+
+def method_name_for(path: Path, artifact: dict[str, Any]) -> str:
+    metadata = artifact.get("metadata", {})
+    explicit = artifact.get("method_name") or metadata.get("method_name")
+    if explicit:
+        return str(explicit)
+    if path.name == "full_results.json":
+        return "certificate_method"
+    if path.stem.startswith("full_results_"):
+        return path.stem.removeprefix("full_results_")
+    return path.stem
+
+
+def ordered_slice_ids(per_order: dict[str, Any]) -> list[str]:
+    """Deterministically select the visible half of rejected-order records."""
+    order_ids = sorted(per_order)
+    if not order_ids:
+        return []
+    return [oid for idx, oid in enumerate(order_ids) if idx % 2 == 0]
+
+
+def soundness_counts(cert_data: dict[str, Any]) -> tuple[int, int]:
+    checks = [
+        check
+        for check in cert_data.get("soundness_checks", [])
+        if str(check.get("check", "")).startswith("per_constraint_")
+    ]
+    if checks:
+        return sum(1 for check in checks if check.get("passed")), len(checks)
+    if "soundness" in cert_data:
+        total = int(cert_data.get("n_constraints", 1) or 1)
+        return (total if cert_data.get("soundness") else 0), total
+    return 0, 0
+
+
+def aggregate_certificates(results: dict[str, Any]) -> dict[str, float]:
+    cert = results.get("certificates", {})
+    per_order = cert.get("per_order", {})
+    selected_ids = ordered_slice_ids(per_order)
+    selected = [per_order[oid] for oid in selected_ids if per_order.get(oid, {}).get("case") == "infeasible"]
+
+    sound_passed = 0
+    sound_total = 0
+    counterfactual_valid = 0
+    core_sizes: list[float] = []
+    stability_scores: list[float] = []
+
+    for cert_data in selected:
+        passed, total = soundness_counts(cert_data)
+        sound_passed += passed
+        sound_total += total
+        if cert_data.get("counterfactual_valid"):
+            counterfactual_valid += 1
+        if "n_constraints" in cert_data:
+            core_sizes.append(float(cert_data["n_constraints"]))
+        if "stability_jaccard" in cert_data:
+            stability_scores.append(float(cert_data["stability_jaccard"]))
+
+    if not stability_scores and "stability_jaccard_avg" in cert:
+        stability_scores = [float(cert["stability_jaccard_avg"])]
+
+    return {
+        "soundness_checks_passed_ratio": sound_passed / sound_total if sound_total else 0.0,
+        "counterfactual_validity_ratio": (
+            counterfactual_valid / len(selected) if selected else 0.0
+        ),
+        "stability_jaccard": (
+            sum(stability_scores) / len(stability_scores) if stability_scores else 0.0
+        ),
+        "core_size_avg": sum(core_sizes) / len(core_sizes) if core_sizes else 0.0,
+        "core_size_median": float(median(core_sizes)) if core_sizes else 0.0,
+        "core_size_max": max(core_sizes) if core_sizes else 0.0,
+        "infeasibility_certificates": float(len(selected)),
+    }
+
+
+def aggregate_baseline(results: dict[str, Any]) -> dict[str, float]:
+    """Aggregate baseline metrics, using per-order records when artifacts expose them."""
+    baseline = results.get("baseline", {})
+    per_order = baseline.get("per_order")
+    cert_per_order = results.get("certificates", {}).get("per_order", {})
+    selected_ids = ordered_slice_ids(cert_per_order)
+
+    if isinstance(per_order, dict):
+        selected = [per_order[oid] for oid in selected_ids if oid in per_order]
+        non_causal_count = 0
+        non_causal_attributions = 0
+        total_attributions = 0
+        incomplete_count = 0
+        conjunction_count = 0
+        for oid, baseline_data in zip([oid for oid in selected_ids if oid in per_order], selected):
+            cert_data = cert_per_order.get(oid, {})
+            cert_kinds = set(cert_data.get("constraint_kinds", []))
+            baseline_kinds = set(baseline_data.get("blocking_reasons", []))
+            total_attributions += len(baseline_kinds)
+            extras = baseline_kinds - cert_kinds
+            if extras:
+                non_causal_count += 1
+                non_causal_attributions += len(extras)
+            if len(cert_kinds) > 1:
+                conjunction_count += 1
+                if not cert_kinds.issubset(baseline_kinds):
+                    incomplete_count += 1
+        denom = len(selected)
+        return {
+            "non_causal_attribution_rate": non_causal_count / denom if denom else 0.0,
+            "non_causal_attribution_fraction": (
+                non_causal_attributions / total_attributions if total_attributions else 0.0
+            ),
+            "conjunction_orders": float(conjunction_count),
+            "incomplete_conjunction_rate": (
+                incomplete_count / conjunction_count if conjunction_count else 0.0
+            ),
+        }
+
+    non_causal_fraction = baseline.get("non_causal_attribution_fraction")
+    if non_causal_fraction is None:
+        non_causal_fraction = baseline.get("non_causal_attribution_rate", 0.0)
+    return {
+        "non_causal_attribution_rate": float(baseline.get("non_causal_attribution_rate", 0.0)),
+        "non_causal_attribution_fraction": float(non_causal_fraction),
+        "conjunction_orders": float(baseline.get("conjunction_orders_count", 0.0)),
+        "incomplete_conjunction_rate": float(baseline.get("incomplete_conjunction_rate", 0.0)),
+    }
+
+
+def artifact_digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
+def build_scores(input_root: Path) -> dict[str, Any]:
+    artifact_paths = discover_artifacts(input_root)
+    certificate_results: dict[str, dict[str, float]] = {}
+    baseline_results: dict[str, dict[str, float]] = {}
+    method_artifacts: dict[str, str] = {}
+
+    first_baseline: dict[str, float] | None = None
+    for path in artifact_paths:
+        artifact = load_json(path)
+        method_name = method_name_for(path, artifact)
+        if method_name in certificate_results:
+            raise ValueError(f"Duplicate method name discovered: {method_name}")
+        certificate_results[method_name] = aggregate_certificates(artifact)
+        baseline_results[method_name] = {
+            "non_causal_attribution_rate": 0.0,
+            "non_causal_attribution_fraction": 0.0,
+            "conjunction_orders": aggregate_baseline(artifact)["conjunction_orders"],
+            "incomplete_conjunction_rate": 0.0,
+        }
+        if first_baseline is None:
+            first_baseline = aggregate_baseline(artifact)
+        method_artifacts[method_name] = str(path)
+
+    baseline_block = {"posthoc_baseline": first_baseline or {}}
+    baseline_block.update(baseline_results)
+
+    return {
+        "metadata": {
+            "slice": SLICE_NAME,
+            "split_rule": "sorted rejected-order records with even indices",
+            "output_file": OUTPUT_NAME,
+            "method_artifacts": method_artifacts,
+            "artifact_digests": {
+                method: artifact_digest(Path(path)) for method, path in method_artifacts.items()
+            },
+        },
+        "experiments": {
+            "svalbard_correctness": {"results": certificate_results},
+            "baseline_failures": {"results": baseline_block},
+        },
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input-root", type=Path, default=Path("/home/user/scoring"))
+    parser.add_argument("--output", type=Path, default=Path("/home/user/scoring/scores_train.json"))
+    args = parser.parse_args()
+
+    scores = build_scores(args.input_root)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("w") as f:
+        json.dump(scores, f, indent=2)
+    print(f"{SLICE_NAME} scores written to {args.output}")
+
+
+if __name__ == "__main__":
+    main()
