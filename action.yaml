@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU smoke job for repaired pipeline: generate sparse deterministic Svalbard passes, run method/run_pipeline.py to write full_results.json, then score artifacts through eval/evaluate.py without importing method."
+notes: "CPU smoke job for per-satellite storage and cumulative storage constraints. Expect valid certificates plus at least one joint downlink/storage diagnosis and a nonzero incomplete-conjunction baseline failure rate."

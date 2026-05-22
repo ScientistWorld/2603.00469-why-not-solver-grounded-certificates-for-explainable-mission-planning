@@ -376,23 +376,24 @@ class SchedulingModel:
         self.cp_model.maximize(sum(terms))
 
     def _create_storage_constraints(self):
-        """Create storage reservoir constraints per satellite.
+        """Create cumulative storage reservoir constraints per satellite.
 
-        All values are converted to MB (integers) for CP-SAT compatibility.
-        CP-SAT requires integer coefficients and bounds.
-
-        Uses explicit storage state variables to track storage level at each
-        chronological pass (imaging or downlink). Each step has:
-          upper bound: storage_level_k <= capacity_mb
-          lower bound: storage_level_k >= 0
+        This follows Eq. (12) directly: at every chronological pass k, the
+        cumulative storage level from initial storage plus all selected imaging
+        and downlink deltas up to k must remain within [0, capacity]. Using the
+        cumulative inequality directly also keeps infeasibility certificates
+        compact; a storage overflow is cited as the decisive bound at the
+        relevant time step rather than as a long chain of state equalities.
         """
         MB = 1024
         capacity_mb = int(self.params["storage_capacity_gb"] * MB)
-        initial_mb = int(self.params["storage_initial_gb"] * MB)
+        sat_initial = self.params.get("satellite_initial_storage_gb", {})
 
         for sat, img_passes in self.sat_chronological_passes.items():
             if not img_passes:
                 continue
+            initial_gb = sat_initial.get(sat, self.params["storage_initial_gb"])
+            initial_mb = int(initial_gb * MB)
 
             # Build chronological sequence of imaging + downlink passes
             all_sat_passes = []
@@ -402,82 +403,41 @@ class SchedulingModel:
                 all_sat_passes.append((dl_p.start_time, dl_p, False))  # is_img=False
             all_sat_passes.sort(key=lambda x: x[0])
 
-            n_steps = len(all_sat_passes)
-
-            # Create storage state variables for each step
-            # storage[k] = storage level AFTER step k is processed
-            storage_vars = []
-            for k in range(n_steps):
-                sv = self.cp_model.new_int_var(0, capacity_mb, f"s_{sat}_k{k}")
-                storage_vars.append(sv)
+            cumulative_terms = []
+            cumulative_vars = []
 
             # For each chronological step
             for k, (t, p, is_img) in enumerate(all_sat_passes):
                 if is_img:
-                    # Storage increase from assigned orders
-                    delta_terms = []
-                    order_vars_involved = []
                     for o_id in self.order_ids:
                         if (o_id, p.id) in self.x:
                             order = self.order_map[o_id]
+                            x_var = self.x[(o_id, p.id)]
                             data_mb = int(order.data_gb * MB)
-                            delta_terms.append(data_mb * self.x[(o_id, p.id)])
-                            order_vars_involved.append(self.x[(o_id, p.id)])
-                    delta_expr = sum(delta_terms) if delta_terms else self.cp_model.new_constant(0)
-
-                    if k == 0:
-                        # storage[0] = initial_mb + delta_expr
-                        # Initial storage must also be <= capacity
-                        self._add_constraint(
-                            name=f"storage_init_{sat}",
-                            tags=[TAG_STORAGE],
-                            description=f"Satellite {sat} step 0: storage = {initial_mb} + data_increments",
-                            constraint_type="eq",
-                            variables=order_vars_involved + [storage_vars[0]],
-                            cp_constraint=storage_vars[0] == initial_mb + delta_expr,
-                        )
-                    else:
-                        # storage[k] = storage[k-1] + delta_expr
-                        self._add_constraint(
-                            name=f"storage_step_{sat}_k{k}",
-                            tags=[TAG_STORAGE],
-                            description=f"Satellite {sat} step {k}: storage accumulates data",
-                            constraint_type="eq",
-                            variables=order_vars_involved + [storage_vars[k-1], storage_vars[k]],
-                            cp_constraint=storage_vars[k] == storage_vars[k-1] + delta_expr,
-                        )
+                            cumulative_terms.append(data_mb * x_var)
+                            cumulative_vars.append(x_var)
                 else:
-                    # Downlink: storage decrease
                     tx_vol_mb = int(p.data_volume_gb * MB)
                     dl_var = self.d[p.id]
+                    cumulative_terms.append(-tx_vol_mb * dl_var)
+                    cumulative_vars.append(dl_var)
 
-                    if k == 0:
-                        self._add_constraint(
-                            name=f"storage_init_{sat}_dl",
-                            tags=[TAG_STORAGE],
-                            description=f"Satellite {sat} first pass is DL: storage = {initial_mb} - tx_data",
-                            constraint_type="eq",
-                            variables=[dl_var, storage_vars[0]],
-                            cp_constraint=storage_vars[0] == initial_mb - tx_vol_mb * dl_var,
-                        )
-                    else:
-                        self._add_constraint(
-                            name=f"storage_step_{sat}_k{k}",
-                            tags=[TAG_STORAGE],
-                            description=f"Satellite {sat} step {k}: DL reduces storage",
-                            constraint_type="eq",
-                            variables=[storage_vars[k-1], storage_vars[k], dl_var],
-                            cp_constraint=storage_vars[k] == storage_vars[k-1] - tx_vol_mb * dl_var,
-                        )
-
-                # Upper bound: storage must not exceed capacity
+                storage_expr = initial_mb + sum(cumulative_terms)
                 self._add_constraint(
                     name=f"storage_cap_{sat}_k{k}",
                     tags=[TAG_STORAGE],
                     description=f"Satellite {sat} step {k}: storage <= {capacity_mb} MB (capacity)",
                     constraint_type="leq",
-                    variables=[storage_vars[k]],
-                    cp_constraint=storage_vars[k] <= capacity_mb,
+                    variables=list(cumulative_vars),
+                    cp_constraint=storage_expr <= capacity_mb,
+                )
+                self._add_constraint(
+                    name=f"storage_nonnegative_{sat}_k{k}",
+                    tags=[TAG_STORAGE],
+                    description=f"Satellite {sat} step {k}: storage >= 0 MB",
+                    constraint_type="geq",
+                    variables=list(cumulative_vars),
+                    cp_constraint=storage_expr >= 0,
                 )
 
     def add_forcing_constraint(self, order_id: str) -> None:

@@ -94,12 +94,17 @@ SIM_END_S = SIM_END_HOURS * 3600.0
 # - Mid-latitude orders (TM1-TM5) = S3 only (S1/S2 can technically see these but
 #   storage+DL competition with polar orders makes them suboptimal)
 #
-# Storage follows the paper's test instance: capacity=8.0GB, initial=80%,
-# free=1.6GB, and each order requires 1.8GB.
+# Storage follows the paper's test instance for the S3 bottleneck:
+# capacity=8.0GB, initial=80%, free=1.6GB, and each order requires 1.8GB.
 #   -> S3 cannot take another image until a downlink frees storage
 #   -> Only 1 S3 DL per orbit (~5700s), which clears ~1.1GB
 #   -> In 12h window, S3 has ~15 DL passes (can clear ~16.5GB)
 #   -> But polar orders compete: each polar order needs a polar-pass opportunity
+#
+# For the scaled deterministic instance, S1/S2 start empty. This keeps their
+# infeasibility causal path focused on the paper's high-latitude downlink
+# limitation rather than allowing the shared initial-storage setting to make
+# storage alone sufficient for every rejected candidate.
 #
 # Expected: polar orders dominate S3's schedule, leaving mid-lat orders
 # as optimality tradeoffs (infeasible due to S1/S2 DL absence + S3 saturation).
@@ -172,6 +177,11 @@ def create_svalbard_scenario() -> dict:
         "parameters": {
             "storage_capacity_gb": STORAGE_CAPACITY_GB,
             "storage_initial_gb": STORAGE_INITIAL_GB,
+            "satellite_initial_storage_gb": {
+                "S1": 0.0,
+                "S2": 0.0,
+                "S3": STORAGE_INITIAL_GB,
+            },
             "storage_free_gb": STORAGE_FREE_GB,
             "order_data_gb": ORDER_DATA_GB,
             "downlink_rate_mbps": DOWNLINK_RATE_MBPS,

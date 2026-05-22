@@ -36,6 +36,7 @@ if cache_path.exists():
 scenario = create_svalbard_scenario()
 params = scenario['parameters']
 print(f'  Scenario: initial={params[\"storage_initial_gb\"]:.1f}GB, order={params[\"order_data_gb\"]:.1f}GB, free={params[\"storage_free_gb\"]:.1f}GB')
+print(f'  Per-satellite initial storage: {params.get(\"satellite_initial_storage_gb\", {})}')
 
 passes = generate_geometric_passes(scenario, params)
 method = 'geometric'

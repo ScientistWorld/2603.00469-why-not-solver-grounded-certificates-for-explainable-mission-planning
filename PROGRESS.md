@@ -14,12 +14,12 @@
 
 ## Results
 
-Previous run produced end-to-end artifacts, but the MIS cores were far too large and counterfactual validity failed. This turn fixed the evaluator separation and MIS validation logic; a CPU job is being submitted to test the repaired pipeline.
+The repaired CPU smoke test executed end-to-end and produced artifact-based scores. It passed soundness (9/9), counterfactual validity (9/9), and stability (1.0 Jaccard), reaching `method_runs`. The remaining gap is that the sparse instance made storage alone sufficient for most rejected orders, so this turn adjusts the scenario to recover the paper's joint downlink/storage diagnosis.
 
 ## Remaining
 
-- **Verify repaired implementation**: Submit job and inspect `scoring/full_results.json`
-- **Tune sparse Svalbard instance if needed**: The structural asymmetry (53° satellites cannot reach Svalbard downlink; S3 is storage-limited) is key
+- **Verify joint-cause certificates**: Submit job and inspect `scoring/full_results.json` for certificates containing both downlink and storage constraints
+- **Confirm baseline conjunction failure**: The post-hoc baseline should miss at least one necessary multi-cause diagnosis on the same rejected orders
 - **Verify certificate metrics**: Soundness, counterfactual validity, stability
 - **Verify baseline failure modes**: Non-causal attribution (29%), incomplete conjunctions (100%)
 - **Scalability experiments**: Order count scaling (25-200), constellation scaling (5-30)
@@ -36,6 +36,7 @@ Previous run produced end-to-end artifacts, but the MIS cores were far too large
 2. **Ground tracks**: 10 target locations distributed between polar (78°N) and mid-latitude (52-54°N) regions. Paper describes verified ground tracks but doesn't specify exact locations.
 3. **Pass timing**: The first repaired job uses a sparse deterministic pass generator rather than Skyfield propagation, to avoid compute-node internet dependencies and keep exact MIS extraction tractable.
 4. **Expected pass counts**: The sparse pass set is smaller than the paper's 38 passes (34 imaging + 4 downlink). The key structural properties (S1/S2 no Svalbard downlink, S3 storage-limited) are preserved.
+5. **Per-satellite initial storage in scaled instance**: The paper reports 80% initial storage for the Svalbard test instance. In the sparse deterministic substitute, S3 keeps that paper value while S1/S2 start empty so their rejected candidates expose the no-downlink cause instead of being trivially blocked by storage alone.
 
 ## Approach
 

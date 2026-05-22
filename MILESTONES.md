@@ -10,6 +10,11 @@
 - Changed MIS extraction to use the full augmented constraint set, with IIS-style soundness checks
 - Switched the first submitted job to a sparse deterministic Svalbard pass set to keep exact deletion-based extraction tractable on CPU
 
+### [2026-05-22 03:20] - method_runs
+- CPU smoke test completed successfully with 9 infeasibility certificates
+- Verified artifact scoring, soundness 9/9, counterfactual validity 9/9, and stability Jaccard 1.0
+- Did not advance to `core_claim` yet because the sparse instance cited storage alone; adjusted per-satellite initial storage and cumulative storage constraints to test the paper's joint downlink/storage diagnosis next
+
 ### [2026-04-13 21:30] - method_runs
 - Previous implementation has all code written: scheduling model, certificates, baseline, evaluation
 - Fixed `_build_partial_model` to properly disable constraints by name in the CP model

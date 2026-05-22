@@ -58,6 +58,7 @@ def run_test_instance(
         "n_orders": len(orders),
         "storage_capacity_gb": params["storage_capacity_gb"],
         "storage_initial_gb": params["storage_initial_gb"],
+        "satellite_initial_storage_gb": params.get("satellite_initial_storage_gb", {}),
         "storage_free_gb": params["storage_free_gb"],
         "order_data_gb": params["order_data_gb"],
         "n_ground_stations": len(scenario["ground_stations"]),
