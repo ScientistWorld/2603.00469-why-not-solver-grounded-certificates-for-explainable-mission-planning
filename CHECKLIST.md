@@ -19,7 +19,8 @@
 - [x] `method/run_pipeline.py` — method-side artifact writer
 - [x] `method/scheduling_model.py` — CP-SAT model with semantic constraint tags
 - [x] `method/certificates.py` — certificate extraction (MIS, contrastive, counterfactual)
-- [x] `method/baseline_explainer.py` — post-hoc baseline
+- [x] `baseline/posthoc_explainer.py` — post-hoc baseline
+- [x] `method/baseline_explainer.py` — compatibility shim for old imports
 - [x] `data/tle_data.py` — satellite TLE definitions
 - [x] `data/scenario.py` — test instance scenario
 - [x] `data/passes.py` — Skyfield pass generation

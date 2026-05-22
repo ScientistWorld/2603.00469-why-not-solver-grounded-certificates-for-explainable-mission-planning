@@ -17,7 +17,7 @@ import json
 from data.scenario import create_svalbard_scenario
 from data.geometric_passes import generate_geometric_passes
 from method.scheduling_model import SchedulingModel
-from method.baseline_explainer import run_baseline_on_instance
+from baseline.posthoc_explainer import run_baseline_on_instance
 
 scenario = create_svalbard_scenario()
 params = scenario['parameters']

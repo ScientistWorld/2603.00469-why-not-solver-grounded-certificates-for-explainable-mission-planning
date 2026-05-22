@@ -27,3 +27,7 @@
 - CPU test job `2701e8a2-307` completed successfully with the final audited pipeline.
 - Regenerated artifacts report 34/34 cited-constraint soundness checks, 9/9 counterfactual validity, stability Jaccard 1.0, and the expected post-hoc baseline failure on conjunction cases.
 - Final verification passed with `python3 validate.py --compare`; the workspace is ready for gym use at `core_claim`.
+
+### [2026-05-22 03:49] - core_claim
+- Moved the post-hoc comparison implementation into `baseline/posthoc_explainer.py` and kept `method/baseline_explainer.py` as a compatibility shim.
+- Submitting a CPU test rerun to verify the package layout inside the managed container, since local Python lacks the OR-Tools dependency by design.

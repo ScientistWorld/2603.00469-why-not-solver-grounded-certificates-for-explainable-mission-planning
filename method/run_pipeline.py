@@ -24,7 +24,7 @@ from data.passes import generate_passes_for_scenario, load_passes_from_json, _sa
 from data.geometric_passes import generate_geometric_passes
 from method.scheduling_model import SchedulingModel, SchedulingResult
 from method.certificates import CertificateExtractor, run_certificates_on_instance
-from method.baseline_explainer import PostHocExplainer, run_baseline_on_instance
+from baseline.posthoc_explainer import run_baseline_on_instance
 
 
 BASELINE_REASON_TO_TAG = {

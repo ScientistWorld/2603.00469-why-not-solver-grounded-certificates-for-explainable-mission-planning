@@ -37,6 +37,8 @@ Audit follow-up 2026-05-22 03:41 UTC: fixed baseline/certificate cause compariso
 
 Final verification 2026-05-22 03:46 UTC: CPU test job `2701e8a2-307` completed successfully with the final audited code. The regenerated container-run artifacts match the intended sparse Svalbard instance: 24 passes, 1 scheduled order, 9 rejected orders, 9 infeasibility certificates, 34/34 cited-constraint soundness checks, 9/9 counterfactual validity, stability Jaccard 1.0, and post-hoc baseline conjunction failure on both train and test splits. `python3 validate.py --compare` passes, so the workspace is ready for gym use at `core_claim`.
 
+Packaging update 2026-05-22 03:49 UTC: moved the optimizer-agnostic post-hoc baseline implementation from `method/` into `baseline/posthoc_explainer.py`, leaving a small compatibility shim at the old import path. This better matches the workspace separation between paper method code and comparison baselines. A CPU test rerun is being submitted to verify the new import path under the managed container.
+
 ## Remaining
 
 - **Optional extension**: Add larger order-count or constellation-count scalability runs from the paper
@@ -49,6 +51,7 @@ Final verification 2026-05-22 03:46 UTC: CPU test job `2701e8a2-307` completed s
 - Skyfield propagation can require runtime support files, so the first repaired job uses the deterministic geometric pass generator on compute nodes.
 - The post-hoc baseline non-causal rate is higher than the paper's 28.6% because the scaled sparse instance gives the baseline fewer benign candidate alternatives. The critical conjunction failure reproduces exactly at 100%.
 - Previous baseline-failure scoring compared raw baseline labels against certificate tags. Fixed on 2026-05-22 by normalizing baseline labels before comparison and writing per-order baseline records.
+- Local smoke imports cannot run on the login-node Python because OR-Tools is installed only in the managed container overlay via `environment/setup.sh`; container CPU jobs are used for dependency-backed verification.
 
 ## Deviations from Paper
 
