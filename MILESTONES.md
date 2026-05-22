@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-05-22 02:56] - method_runs
+- Repaired separation: `eval/` now scores `scoring/full_results.json` artifacts instead of importing or rerunning `method/`
+- Added `method/run_pipeline.py` as the method-side artifact writer
+- Changed MIS extraction to use the full augmented constraint set, with IIS-style soundness checks
+- Switched the first submitted job to a sparse deterministic Svalbard pass set to keep exact deletion-based extraction tractable on CPU
+
 ### [2026-04-13 21:30] - method_runs
 - Previous implementation has all code written: scheduling model, certificates, baseline, evaluation
 - Fixed `_build_partial_model` to properly disable constraints by name in the CP model

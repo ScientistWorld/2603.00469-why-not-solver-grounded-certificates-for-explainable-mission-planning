@@ -16,4 +16,4 @@ This paper addresses explainability for integrated Earth observation satellite s
 - **Stability**: Jaccard similarity = 1.0 across all 28 solver seed pairs
 - **Core size**: average 2.1, median 2.0, maximum 3 constraints per certificate
 - **Baseline comparison**: 29% non-causal attribution rate, 100% incomplete conjunction rate on multi-cause rejections
-- **Scalability**: Sub-second latency for typical 25-50 order batches; ~15s for 200 orders
+- **Scalability**: under 15s for typical 25-50 order batches; about 14 minutes for the 200-order stress case

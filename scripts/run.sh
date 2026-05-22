@@ -37,19 +37,8 @@ scenario = create_svalbard_scenario()
 params = scenario['parameters']
 print(f'  Scenario: initial={params[\"storage_initial_gb\"]:.1f}GB, order={params[\"order_data_gb\"]:.1f}GB, free={params[\"storage_free_gb\"]:.1f}GB')
 
-# Try Skyfield first
-passes = None
-method = None
-try:
-    passes = generate_passes_for_scenario(scenario)
-    method = 'skyfield'
-except Exception as e:
-    print(f'  Skyfield failed: {e}')
-    passes = None
-
-if passes is None or len(passes) == 0:
-    passes = generate_geometric_passes(scenario, params)
-    method = 'geometric'
+passes = generate_geometric_passes(scenario, params)
+method = 'geometric'
 
 print(f'  Total passes: {len(passes)}')
 for sat in ['S1', 'S2', 'S3']:
@@ -66,11 +55,15 @@ print(f'  Method: {method}, saved to {cache_path}')
 "
 
 echo ""
-echo "=== Step 3: Run evaluation ==="
-python3 /home/user/eval/evaluate.py \
+echo "=== Step 3: Run certificate method ==="
+python3 /home/user/method/run_pipeline.py \
     --passes /home/user/data/passes.json \
-    --output /home/user/scoring/scores.json \
+    --output-results /home/user/scoring/full_results.json \
     --time-limit 300.0
+
+echo ""
+echo "=== Step 4: Score method artifacts ==="
+bash /home/user/scripts/evaluate.sh
 
 echo ""
 echo "=== Summary ==="

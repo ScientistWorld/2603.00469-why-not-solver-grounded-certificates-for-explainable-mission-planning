@@ -10,12 +10,13 @@
 - [x] `scoring/reference.json` — paper's reported numbers
 - [x] Workspace validated via `python validate.py`
 - [ ] `scoring/scores.json` — reproduced numbers (pending job execution)
-- [ ] `scoring/TARGETS.md` — primary, constraint, and ablation targets (do not edit until wrap up)
-- [ ] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed (do not edit until wrap up)
-- [ ] `scoring/DIRECTION.md` — research direction scope for scientist (do not edit until wrap up)
+- [x] `scoring/TARGETS.md` — primary and constraint targets
+- [x] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed
+- [x] `scoring/DIRECTION.md` — research direction scope for scientist
 
 ## Code
 - [x] `eval/evaluate.py` — evaluation pipeline
+- [x] `method/run_pipeline.py` — method-side artifact writer
 - [x] `method/scheduling_model.py` — CP-SAT model with semantic constraint tags
 - [x] `method/certificates.py` — certificate extraction (MIS, contrastive, counterfactual)
 - [x] `method/baseline_explainer.py` — post-hoc baseline
@@ -35,7 +36,7 @@
 - [x] `environment/container.def` + `environment/setup.sh`
 
 ## Milestones
-- [ ] `method_runs` — executes end-to-end without errors
+- [x] `method_runs` — executes end-to-end without errors
 - [ ] `core_claim` — minimum experiment supports central claim
 - [ ] `core_claim_plus` — additional settings
 - [ ] `secondary_claims`

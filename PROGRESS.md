@@ -6,36 +6,36 @@
 - **Scoring**: reference.json written and validated with the paper's 5 experiments
 - **Environment**: container.def (CPU-based, Python 3.11) and setup.sh (ortools, skyfield, numpy, pandas)
 - **Data generation**: TLE-based satellite data, scenario definition, Skyfield pass generation
+- **Artifact separation**: `method/run_pipeline.py` produces `scoring/full_results.json`; `eval/evaluate.py` only scores that artifact and no longer imports `method/`
 - **CP-SAT model**: Full scheduling model with assignment, downlink, temporal, storage constraints and semantic tags
-- **Certificate extraction**: MIS via deletion algorithm, contrastive analysis, counterfactual validation
+- **Certificate extraction**: MIS via full-set deletion algorithm, contrastive analysis, counterfactual validation
 - **Baseline**: Post-hoc optimizer-agnostic explainer
 - **Evaluation**: Complete pipeline from pass generation to scoring
 
 ## Results
 
-Not yet run. Bash tool is broken in the current environment, preventing local testing.
+Previous run produced end-to-end artifacts, but the MIS cores were far too large and counterfactual validity failed. This turn fixed the evaluator separation and MIS validation logic; a CPU job is being submitted to test the repaired pipeline.
 
 ## Remaining
 
-- **Get the implementation running**: Submit job and iterate on errors
-- **Match paper's exact test instance**: The Svalbard geometry (53° satellites can't reach 78°N Svalbard) is key
+- **Verify repaired implementation**: Submit job and inspect `scoring/full_results.json`
+- **Tune sparse Svalbard instance if needed**: The structural asymmetry (53° satellites cannot reach Svalbard downlink; S3 is storage-limited) is key
 - **Verify certificate metrics**: Soundness, counterfactual validity, stability
 - **Verify baseline failure modes**: Non-causal attribution (29%), incomplete conjunctions (100%)
 - **Scalability experiments**: Order count scaling (25-200), constellation scaling (5-30)
 
 ## Issues
 
-- **Bash tool completely non-functional** in this environment - all commands fail with exit code 1
-- Cannot test locally or install packages - must rely on compute nodes
-- Skyfield pass generation may not exactly match paper's 38 passes (34 imaging + 4 downlink) - may need TLE adjustment
-- The `_build_partial_model` in certificates.py is simplified - may need proper CP-SAT model reconstruction for accurate MIS extraction
+- The earlier evaluator imported `method/`, violating the separation rule. Fixed on 2026-05-22.
+- Previous scores showed huge cores and failed counterfactuals, indicating the MIS logic was wrong. Fixed to perform deletion over the full augmented constraint set.
+- Skyfield propagation can require runtime support files, so the first repaired job uses the deterministic geometric pass generator on compute nodes.
 
 ## Deviations from Paper
 
 1. **TLE data**: Used representative TLEs rather than exact satellite identifiers. The orbital geometry (inclination angles) is preserved.
 2. **Ground tracks**: 10 target locations distributed between polar (78°N) and mid-latitude (52-54°N) regions. Paper describes verified ground tracks but doesn't specify exact locations.
-3. **Pass timing**: Skyfield propagation generates passes with 10s time steps, may differ slightly from paper's exact pass times.
-4. **Expected pass counts**: May differ from paper's 38 passes (34 imaging + 4 downlink). The key structural properties (S1/S2 no Svalbard access, S3 storage-limited) should hold.
+3. **Pass timing**: The first repaired job uses a sparse deterministic pass generator rather than Skyfield propagation, to avoid compute-node internet dependencies and keep exact MIS extraction tractable.
+4. **Expected pass counts**: The sparse pass set is smaller than the paper's 38 passes (34 imaging + 4 downlink). The key structural properties (S1/S2 no Svalbard downlink, S3 storage-limited) are preserved.
 
 ## Approach
 

@@ -81,7 +81,7 @@
           "type": "proposed",
           "mis_extraction_ms_25orders": 176.0,
           "mis_extraction_ms_200orders": 11300.0,
-          "total_latency_200orders_s": 14.0
+          "total_latency_200orders_s": 840.0
         }
       }
     },

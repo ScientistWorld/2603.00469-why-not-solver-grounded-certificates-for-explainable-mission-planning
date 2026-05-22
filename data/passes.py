@@ -15,8 +15,6 @@ from pathlib import Path
 from typing import Optional
 from datetime import timedelta
 
-from skyfield.api import EarthSatellite, Topos, load
-
 from data.tle_data import SATELLITES
 from data.scenario import (
     GroundStation, Target, Pass,
@@ -25,13 +23,22 @@ from data.scenario import (
 )
 
 
-# Skyfield time scale
-TS = load.timescale()
+TS = None
 
 
-def create_satellite(name: str, data: dict) -> EarthSatellite:
+def get_timescale():
+    """Lazily load Skyfield's time scale only when orbital propagation is used."""
+    global TS
+    if TS is None:
+        from skyfield.api import load
+        TS = load.timescale()
+    return TS
+
+
+def create_satellite(name: str, data: dict):
     """Create a Skyfield EarthSatellite from TLE data."""
-    return EarthSatellite(data["tle_line1"], data["tle_line2"], data["name"], TS)
+    from skyfield.api import EarthSatellite
+    return EarthSatellite(data["tle_line1"], data["tle_line2"], data["name"], get_timescale())
 
 
 def generate_visibility_windows(
@@ -55,6 +62,7 @@ def generate_visibility_windows(
     import math
     import numpy as np
 
+    from skyfield.api import Topos
     ground = Topos(latitude_degrees=lat_deg, longitude_degrees=lon_deg)
     epoch = sat.epoch  # This is a Skyfield Time object
 
@@ -83,8 +91,7 @@ def generate_visibility_windows(
     tt = tt_current
     while tt < tt_end:
         try:
-            # Create a fresh Time object at this TT (use load.timescale())
-            t = load.timescale().tt_jd(tt)
+            t = get_timescale().tt_jd(tt)
             sat_xyz = sat.at(t).xyz.au
             ground_xyz = ground.at(t).xyz.au
             elevation = compute_elevation(sat_xyz, ground_xyz)

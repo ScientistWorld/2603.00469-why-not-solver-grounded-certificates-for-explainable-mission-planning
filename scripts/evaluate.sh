@@ -15,6 +15,5 @@ mkdir -p scoring data
 
 # Run the evaluation pipeline
 python3 /home/user/eval/evaluate.py \
-    --passes /home/user/data/passes.json \
+    --input /home/user/scoring/full_results.json \
     --output /home/user/scoring/scores.json \
-    --time-limit 120.0

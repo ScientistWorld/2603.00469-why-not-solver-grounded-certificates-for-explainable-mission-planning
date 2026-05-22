@@ -69,6 +69,8 @@ def generate_geometric_passes(scenario: dict, parameters: dict) -> list[Pass]:
     ground_stations = scenario.get("ground_stations", [])
     orders = scenario.get("orders", [])
 
+    sparse = parameters.get("sparse_passes", True)
+
     for sat_name, sat_data in SATELLITES.items():
         incl = sat_data["inclination_deg"]
         storage_gb = sat_data["storage_gb"]
@@ -82,64 +84,68 @@ def generate_geometric_passes(scenario: dict, parameters: dict) -> list[Pass]:
             if abs(lat) > incl + 0.5:
                 continue  # outside visibility range
 
-            # Generate passes at orbital intervals
-            # Assume the target is at a fixed longitude relative to the ascending node
-            # We generate passes at regular intervals offset by the target's position
-            offset = (target.lon_deg / 360.0) * period
+            offset = (target.lon_deg % 360.0) / 360.0 * period
+            pass_times = [sim_start + offset]
+            if not sparse:
+                pass_times = []
+                t = sim_start + offset
+                while t < sim_end:
+                    pass_times.append(t)
+                    t += period
 
-            t = sim_start + offset
-            while t < sim_end:
-                # Pass duration ~10 minutes for imaging
-                duration = 600.0  # 10 minutes
-                end_t = t + duration
+            for t in pass_times:
+                if t >= sim_end:
+                    continue
+                duration = 600.0
+                end_t = min(t + duration, sim_end)
+                if end_t <= sim_start:
+                    continue
 
-                if end_t > sim_start:
-                    pass_counter += 1
-                    data_volume = order.data_gb if duration > 60 else 0.0
-
-                    p = Pass(
-                        id=f"P{pass_counter:03d}",
-                        satellite=sat_name,
-                        pass_type=PASS_IMAGING,
-                        start_time=t,
-                        end_time=end_t,
-                        duration_s=duration,
-                        target=target,
-                        ground_station=None,
-                        cloud_cover=0.0,
-                        elevation_deg=45.0,  # approximate
-                        data_volume_gb=data_volume,
-                        available=True,
-                        tags=["VISIBILITY"],
-                    )
-                    passes.append(p)
-
-                t += period  # next orbit
+                pass_counter += 1
+                p = Pass(
+                    id=f"P{pass_counter:03d}",
+                    satellite=sat_name,
+                    pass_type=PASS_IMAGING,
+                    start_time=t,
+                    end_time=end_t,
+                    duration_s=end_t - t,
+                    target=target,
+                    ground_station=None,
+                    cloud_cover=0.0,
+                    elevation_deg=45.0,
+                    data_volume_gb=order.data_gb,
+                    available=True,
+                    tags=["VISIBILITY"],
+                )
+                passes.append(p)
 
         # --- Downlink passes ---
         for gs in ground_stations:
             if not can_reach_ground_station(incl, gs.lat_deg):
                 continue  # satellite cannot reach this ground station
 
-            # Generate downlink passes
-            # Assume ground station contact every ~2.5 orbits (descending/ascending nodes)
-            contact_interval = period * 0.5  # approximately every half orbit
+            if sparse:
+                contact_times = [period * 0.25, period * 1.25, period * 2.25, period * 3.25]
+            else:
+                contact_times = []
+                t = sim_start + period * 0.25
+                while t < sim_end:
+                    contact_times.append(t)
+                    t += period * 0.5
 
-            t = sim_start + period * 0.25  # start at first descending node
-            while t < sim_end:
-                duration = 600.0  # 10 minutes per contact
-                end_t = t + duration
-
+            for t in contact_times:
+                if t >= sim_end:
+                    continue
+                duration = 600.0
                 pass_counter += 1
-                tx_volume = duration * 15.0 / 8.0 / 1024.0  # GB transmitted
-
+                tx_volume = duration * 15.0 / 8.0 / 1024.0
                 p = Pass(
                     id=f"P{pass_counter:03d}",
                     satellite=sat_name,
                     pass_type=PASS_DOWNLINK,
                     start_time=t,
-                    end_time=end_t,
-                    duration_s=duration,
+                    end_time=min(t + duration, sim_end),
+                    duration_s=min(duration, sim_end - t),
                     target=None,
                     ground_station=gs,
                     cloud_cover=0.0,
@@ -149,7 +155,5 @@ def generate_geometric_passes(scenario: dict, parameters: dict) -> list[Pass]:
                     tags=["DOWNLINK"],
                 )
                 passes.append(p)
-
-                t += contact_interval
 
     return passes

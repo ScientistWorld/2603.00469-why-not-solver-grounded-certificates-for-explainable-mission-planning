@@ -24,16 +24,17 @@ echo "============================================================"
 
 # Step 1: Generate passes
 echo ""
-echo "Step 1: Generating passes via Skyfield..."
+echo "Step 1: Generating deterministic Svalbard passes..."
 python3 -c "
 import sys
 sys.path.insert(0, '/home/user')
 from data.scenario import create_svalbard_scenario
-from data.passes import generate_passes_for_scenario, _save_passes
+from data.geometric_passes import generate_geometric_passes
+from data.passes import _save_passes
 from pathlib import Path
 
 scenario = create_svalbard_scenario()
-passes = generate_passes_for_scenario(scenario)
+passes = generate_geometric_passes(scenario, scenario['parameters'])
 _save_passes(passes, Path('/home/user/data/passes.json'))
 print(f'  Generated {len(passes)} total passes')
 img = [p for p in passes if p.pass_type == 'imaging']
@@ -44,9 +45,16 @@ for sat in ['S1', 'S2', 'S3']:
     print(f'  {sat}: {len(sat_passes)} passes')
 "
 
-# Step 2: Run evaluation
+# Step 2: Run method and evaluation
 echo ""
-echo "Step 2: Running certificate evaluation..."
+echo "Step 2: Running certificate method..."
+python3 /home/user/method/run_pipeline.py \
+    --passes /home/user/data/passes.json \
+    --output-results /home/user/scoring/full_results.json \
+    --time-limit 300.0
+
+echo ""
+echo "Step 3: Scoring method artifacts..."
 bash scripts/evaluate.sh
 
 # Step 3: Display results

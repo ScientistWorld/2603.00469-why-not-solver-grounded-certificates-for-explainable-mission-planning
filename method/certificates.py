@@ -109,13 +109,13 @@ class CertificateExtractor:
             # Compare with base schedule
             base_result = self.base_model.solve(seed=seed)
             certificate.objective_difference = (
-                (result.objective_value or 0) - (base_result.objective_value or 0)
+                (base_result.objective_value or 0) - (result.objective_value or 0)
             )
             # Find displaced orders
-            displaced = []
-            for o_id in result.scheduled_orders:
-                if o_id in base_result.rejected_orders:
-                    displaced.append(o_id)
+            displaced = [
+                o_id for o_id in base_result.scheduled_orders
+                if o_id not in result.scheduled_orders
+            ]
             certificate.displaced_orders = displaced
         else:
             certificate.case = "unknown"
@@ -150,38 +150,12 @@ class CertificateExtractor:
 
         The remaining set after processing all constraints is the MIS.
         """
-        # Get all non-forcing constraints from the augmented model
-        all_constraints = [
-            c for c in model.constraints
-            if not c.is_forcing
-        ]
-
-        # For efficiency, we identify candidate constraints based on the order
-        # Focus on constraints directly relevant to the forced order
-        candidate_constraints = []
-        for c in all_constraints:
-            c_str = str(c.variables)
-            # Include constraints mentioning the order's variables
-            if order_id in c_str:
-                candidate_constraints.append(c)
-            # Also include: downlink requirements, temporal exclusions, storage
-            elif c.constraint_type in ("implication", "leq") and any(
-                tag in c.tags for tag in [TAG_DOWNLINK, TAG_STORAGE, TAG_TEMPORAL]
-            ):
-                candidate_constraints.append(c)
-
-        # Deduplicate
-        seen = set()
-        filtered = []
-        for c in candidate_constraints:
-            if c.cid not in seen:
-                seen.add(c.cid)
-                filtered.append(c)
-        candidate_constraints = filtered
-
-        # If no candidate constraints found, use all
-        if not candidate_constraints:
-            candidate_constraints = all_constraints
+        # The paper's deletion-based MIS algorithm starts from the whole
+        # augmented constraint set, then removes constraints that are redundant
+        # for the infeasibility. Do not pre-filter by tag or variable name here:
+        # that would make the certificate a heuristic explanation rather than an
+        # irreducible infeasible subsystem of the solver model.
+        candidate_constraints = [c for c in model.constraints if not c.is_forcing]
 
         # Deletion-based MIS algorithm
         remaining = set(c.cid for c in candidate_constraints)
@@ -190,7 +164,7 @@ class CertificateExtractor:
             if c.cid not in remaining:
                 continue
 
-            # Try removing this constraint
+            # Try removing this constraint from the current infeasible subset.
             mis_candidate = [cc for cc in candidate_constraints if cc.cid in remaining and cc.cid != c.cid]
 
             if not mis_candidate:
@@ -253,10 +227,9 @@ class CertificateExtractor:
         """
         Verify soundness of an infeasibility certificate.
 
-        Three checks:
-        1. Set-level: removing all cited constraints makes the augmented model feasible
-        2. Per-constraint: removing each constraint individually makes it feasible
-        3. Each removed constraint is violated in the witness
+        Two IIS checks:
+        1. Set-level: the cited constraints plus the forcing constraint are infeasible.
+        2. Per-constraint: removing any cited constraint from that set makes it feasible.
         """
         if certificate.case != "infeasible":
             return {"sound": True, "checks": [], "notes": "Not infeasible case"}
@@ -264,20 +237,17 @@ class CertificateExtractor:
         model = self._create_augmented_model(certificate.order_id)
         checks = []
 
-        # Check 1: Set-level soundness - remove all MIS constraints, model should be feasible
+        # Check 1: the cited set itself is jointly sufficient for infeasibility.
         set_level = False
-        remaining_all = [cc for cc in certificate.mis]  # empty list = no MIS constraints
-        if not remaining_all:
-            set_level = True  # empty MIS trivially feasible
-        else:
-            test_model_all = self._build_partial_model(model, certificate.order_id, [])
+        if certificate.mis:
+            test_model_all = self._build_partial_model(model, certificate.order_id, certificate.mis)
             if test_model_all:
                 result_all = test_model_all.solve(time_limit_s=5.0)
-                set_level = result_all.status in ("OPTIMAL", "FEASIBLE")
+                set_level = result_all.status == "INFEASIBLE"
         checks.append({
             "check": "set_level",
             "passed": set_level,
-            "description": "Removing all MIS constraints makes augmented model feasible",
+            "description": "MIS constraints plus forcing are jointly infeasible",
         })
 
         # Check 2: Per-constraint necessity
@@ -294,7 +264,7 @@ class CertificateExtractor:
                 "check": f"per_constraint_{c.name}",
                 "passed": necessary,
                 "constraint": c.name,
-                "description": f"Constraint {c.name} is individually necessary",
+                "description": f"Removing {c.name} from the MIS restores feasibility",
             })
 
         all_passed = all(ch["passed"] for ch in checks)
@@ -316,86 +286,62 @@ class CertificateExtractor:
             return {"valid": True, "notes": "Not infeasible case"}
 
         results = []
-        constraint_kinds = certificate.constraint_kinds
+        constraint_kinds = set(certificate.constraint_kinds)
+        corrected_params = dict(self.params)
+        corrected_passes = list(self.passes)
 
-        # For each constraint kind, derive a correction
-        corrections_made = set()
-
-        for kind in constraint_kinds:
-            if kind == TAG_STORAGE:
-                # Add storage capacity
-                corrected_params = dict(self.params)
-                corrected_params["storage_capacity_gb"] += 2.0  # Add 2 GB
-                corrected_model = SchedulingModel(
-                    orders=self.orders,
-                    passes=self.passes,
-                    parameters=corrected_params,
-                    log_search=False,
-                )
-                result = corrected_model.solve(seed=42)
-                valid = certificate.order_id in result.scheduled_orders
-                results.append({
-                    "kind": TAG_STORAGE,
-                    "correction": "add_storage_2GB",
-                    "valid": valid,
-                })
-                corrections_made.add(TAG_STORAGE)
-
-            elif kind == TAG_DOWNLINK:
-                # Insert a synthetic downlink pass
-                # For the satellite involved, add a pass after the relevant imaging
-                corrected_passes = list(self.passes)
-                # Find the satellite involved in the constraint
-                for c in certificate.mis:
-                    if TAG_DOWNLINK in c.tags:
-                        # Parse satellite from constraint
-                        pass_id = self._parse_pass_id_from_constraint(c)
-                        if pass_id:
-                            sat = self.pass_map[pass_id].satellite
-                            # Add a synthetic downlink pass for this satellite
-                            img_pass = self.pass_map[pass_id]
-                            synth_pass = Pass(
-                                id=f"SYNTH_DL_{len(corrected_passes)}",
-                                satellite=sat,
-                                pass_type="downlink",
-                                start_time=img_pass.end_time + 60,
-                                end_time=img_pass.end_time + 660,
-                                duration_s=600,
-                                ground_station=self.passes[0].ground_station if self.passes else None,
-                                data_volume_gb=2.0,
-                                tags=["DOWNLINK"],
-                            )
-                            corrected_passes.append(synth_pass)
-                            break
-
-                corrected_model = SchedulingModel(
-                    orders=self.orders,
-                    passes=corrected_passes,
-                    parameters=self.params,
-                    log_search=False,
-                )
-                result = corrected_model.solve(seed=42)
-                valid = certificate.order_id in result.scheduled_orders
-                results.append({
-                    "kind": TAG_DOWNLINK,
-                    "correction": "add_synthetic_downlink",
-                    "valid": valid,
-                })
-                corrections_made.add(TAG_DOWNLINK)
-
-        # Also try combined correction
-        if len(corrections_made) > 1:
-            # Combined: apply all corrections
-            corrected_params = dict(self.params)
+        if TAG_STORAGE in constraint_kinds:
             corrected_params["storage_capacity_gb"] += 2.0
-            corrected_passes = list(self.passes)
-            for kind in corrections_made:
-                if kind == TAG_DOWNLINK:
-                    # Add synthetic downlink
-                    pass
+            results.append({
+                "kind": TAG_STORAGE,
+                "correction": "add_storage_2GB",
+                "valid": None,
+            })
 
-        all_valid = all(r["valid"] for r in results)
-        return {"valid": all_valid, "details": results}
+        if TAG_DOWNLINK in constraint_kinds:
+            added = 0
+            for c in certificate.mis:
+                if TAG_DOWNLINK not in c.tags:
+                    continue
+                pass_id = self._parse_pass_id_from_constraint(c)
+                if not pass_id or pass_id not in self.pass_map:
+                    continue
+                img_pass = self.pass_map[pass_id]
+                synth_pass = Pass(
+                    id=f"SYNTH_DL_{certificate.order_id}_{added}",
+                    satellite=img_pass.satellite,
+                    pass_type="downlink",
+                    start_time=img_pass.end_time + 60,
+                    end_time=img_pass.end_time + 660,
+                    duration_s=600,
+                    ground_station=next((p.ground_station for p in self.passes if p.ground_station), None),
+                    data_volume_gb=2.0,
+                    tags=["DOWNLINK"],
+                )
+                corrected_passes.append(synth_pass)
+                added += 1
+            results.append({
+                "kind": TAG_DOWNLINK,
+                "correction": "add_synthetic_downlink",
+                "valid": None,
+            })
+
+        corrected_model = SchedulingModel(
+            orders=self.orders,
+            passes=corrected_passes,
+            parameters=corrected_params,
+            log_search=False,
+            extra_forcing_order=certificate.order_id,
+        )
+        corrected_result = corrected_model.solve(seed=42)
+        valid = (
+            corrected_result.status in ("OPTIMAL", "FEASIBLE")
+            and certificate.order_id in corrected_result.scheduled_orders
+        )
+        for r in results:
+            r["valid"] = valid
+
+        return {"valid": valid, "details": results}
 
     def _parse_pass_id_from_constraint(self, c: TaggedConstraint) -> Optional[str]:
         """Extract pass ID from a constraint's variable names."""

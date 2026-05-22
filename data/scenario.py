@@ -94,8 +94,9 @@ SIM_END_S = SIM_END_HOURS * 3600.0
 # - Mid-latitude orders (TM1-TM5) = S3 only (S1/S2 can technically see these but
 #   storage+DL competition with polar orders makes them suboptimal)
 #
-# Storage: capacity=8.0GB, initial=5.0GB, free=3.0GB, order=1.0GB
-#   -> S3 can fit ~3 orders in free space before DL clears storage
+# Storage follows the paper's test instance: capacity=8.0GB, initial=80%,
+# free=1.6GB, and each order requires 1.8GB.
+#   -> S3 cannot take another image until a downlink frees storage
 #   -> Only 1 S3 DL per orbit (~5700s), which clears ~1.1GB
 #   -> In 12h window, S3 has ~15 DL passes (can clear ~16.5GB)
 #   -> But polar orders compete: each polar order needs a polar-pass opportunity
@@ -106,10 +107,10 @@ SIM_END_S = SIM_END_HOURS * 3600.0
 # To guarantee infeasible certificates: polar orders CANNOT go to S1/S2.
 # S1/S2 have no DL -> polar orders on S1/S2 would be infeasible.
 STORAGE_CAPACITY_GB = 8.0
-STORAGE_INITIAL_FRACTION = 0.625  # 5.0 GB / 8.0 GB
-STORAGE_INITIAL_GB = STORAGE_CAPACITY_GB * STORAGE_INITIAL_FRACTION  # 5.0 GB
-STORAGE_FREE_GB = STORAGE_CAPACITY_GB - STORAGE_INITIAL_GB  # 3.0 GB free
-ORDER_DATA_GB = 1.0  # each order requires 1.0 GB
+STORAGE_INITIAL_FRACTION = 0.8
+STORAGE_INITIAL_GB = STORAGE_CAPACITY_GB * STORAGE_INITIAL_FRACTION
+STORAGE_FREE_GB = STORAGE_CAPACITY_GB - STORAGE_INITIAL_GB
+ORDER_DATA_GB = 1.8
 
 # Downlink parameters
 DOWNLINK_RATE_MBPS = 15.0

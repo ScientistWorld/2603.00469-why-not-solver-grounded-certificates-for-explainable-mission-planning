@@ -1,50 +1,29 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: svalbard_correctness
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+Tests whether explanations for rejected Svalbard-instance orders are faithful,
+compact, actionable, and stable.
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+- **Metric**: `soundness_checks_passed_ratio` (higher is better)
+- **Constraint metrics**: `core_size_avg`, `core_size_median`, and `core_size_max` (lower is better; explanations should remain compact)
+- **Additional metrics**: `counterfactual_validity_ratio`, `stability_jaccard`, and `infeasibility_certificates` (higher is better)
+- **How to run**: `scripts/reproduce.sh`, or run a method that writes `scoring/full_results.json` and then call `scripts/evaluate.sh`
 
-Three kinds of targets:
+## Constraint: baseline_failures
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+Tests whether the certificate-producing system avoids the failure modes exhibited
+by an optimizer-agnostic schedule-state explainer on the same rejected orders.
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
+- **Metric**: `non_causal_attribution_rate` (lower is better)
+- **Constraint metric**: `incomplete_conjunction_rate` (lower is better)
+- **How to run**: `scripts/reproduce.sh`
 
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
+## Constraint: test_instance_timing
 
-Example for a steganography paper:
+Tracks computational overhead on the Svalbard evaluation instance without using
+hardware-dependent wall-clock speed as the main success criterion.
 
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
-
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
-
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
-
-Delete this comment block and fill in your actual targets below.
--->
-
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
-
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+- **Metric**: `certificate_extraction_ms` (lower is better, interpreted only as a rough practicality check)
+- **Additional metrics**: `scheduling_solve_ms`, `soundness_verification_ms`, and `counterfactual_testing_ms` (lower is better)
+- **How to run**: `scripts/reproduce.sh`
