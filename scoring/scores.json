@@ -6,9 +6,9 @@
           "soundness_checks_passed_ratio": 1.0,
           "counterfactual_validity_ratio": 1.0,
           "stability_jaccard": 1.0,
-          "core_size_avg": 8.222222222222221,
-          "core_size_median": 8,
-          "core_size_max": 17,
+          "core_size_avg": 3.7777777777777777,
+          "core_size_median": 2,
+          "core_size_max": 6,
           "infeasibility_certificates": 9.0
         }
       }
@@ -17,7 +17,7 @@
       "results": {
         "posthoc_baseline": {
           "non_causal_attribution_rate": 1.0,
-          "incomplete_conjunction_rate": 0
+          "incomplete_conjunction_rate": 1.0
         },
         "certificate_method": {
           "non_causal_attribution_rate": 0.0,
@@ -28,10 +28,10 @@
     "test_instance_timing": {
       "results": {
         "certificate_method": {
-          "scheduling_solve_ms": 104.0799617767334,
-          "certificate_extraction_ms": 23933.160305023193,
-          "soundness_verification_ms": 357.2812080383301,
-          "counterfactual_testing_ms": 47.05071449279785
+          "scheduling_solve_ms": 101.12690925598145,
+          "certificate_extraction_ms": 22203.458309173584,
+          "soundness_verification_ms": 175.1575469970703,
+          "counterfactual_testing_ms": 48.828840255737305
         }
       }
     }

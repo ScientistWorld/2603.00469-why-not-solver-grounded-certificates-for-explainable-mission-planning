@@ -4,6 +4,11 @@
     "n_orders": 10,
     "storage_capacity_gb": 8.0,
     "storage_initial_gb": 6.4,
+    "satellite_initial_storage_gb": {
+      "S1": 0.0,
+      "S2": 0.0,
+      "S3": 6.4
+    },
     "storage_free_gb": 1.5999999999999996,
     "order_data_gb": 1.8,
     "n_ground_stations": 1,
@@ -14,7 +19,7 @@
     "total_passes": 24,
     "imaging_passes": 20,
     "downlink_passes": 4,
-    "time_ms": 1.0535717010498047,
+    "time_ms": 0.9915828704833984,
     "S1_imaging": 5,
     "S1_downlink": 0,
     "S2_imaging": 5,
@@ -25,7 +30,7 @@
   "scheduling": {
     "status": "OPTIMAL",
     "objective_value": 1201.0,
-    "solve_time_ms": 104.0799617767334,
+    "solve_time_ms": 101.12690925598145,
     "scheduled_orders": [
       "ORD-10"
     ],
@@ -45,7 +50,9 @@
     ],
     "selected_downlink_passes": [
       "P021",
-      "P022"
+      "P022",
+      "P023",
+      "P024"
     ],
     "n_scheduled": 1,
     "n_rejected": 9
@@ -54,12 +61,12 @@
     "total": 9,
     "infeasible": 9,
     "optimality_tradeoff": 0,
-    "extraction_time_ms": 23933.160305023193,
+    "extraction_time_ms": 22203.458309173584,
     "per_order": {
       "ORD-01": {
         "case": "infeasible",
-        "extraction_time_ms": 281.3527584075928,
-        "n_constraints": 6,
+        "extraction_time_ms": 254.54258918762207,
+        "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
         ],
@@ -77,42 +84,18 @@
             "description": "Removing scheduled_indicator_ORD-01 from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_init_S3",
+            "check": "per_constraint_storage_cap_S3_k8",
             "passed": true,
-            "constraint": "storage_init_S3",
-            "description": "Removing storage_init_S3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k1",
-            "passed": true,
-            "constraint": "storage_step_S3_k1",
-            "description": "Removing storage_step_S3_k1 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k2",
-            "passed": true,
-            "constraint": "storage_step_S3_k2",
-            "description": "Removing storage_step_S3_k2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k3",
-            "passed": true,
-            "constraint": "storage_step_S3_k3",
-            "description": "Removing storage_step_S3_k3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k4",
-            "passed": true,
-            "constraint": "storage_step_S3_k4",
-            "description": "Removing storage_step_S3_k4 from the MIS restores feasibility"
+            "constraint": "storage_cap_S3_k8",
+            "description": "Removing storage_cap_S3_k8 from the MIS restores feasibility"
           }
         ],
         "counterfactual_valid": true
       },
       "ORD-02": {
         "case": "infeasible",
-        "extraction_time_ms": 287.08887100219727,
-        "n_constraints": 4,
+        "extraction_time_ms": 260.7274055480957,
+        "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
         ],
@@ -130,30 +113,18 @@
             "description": "Removing scheduled_indicator_ORD-02 from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_init_S3",
+            "check": "per_constraint_storage_cap_S3_k8",
             "passed": true,
-            "constraint": "storage_init_S3",
-            "description": "Removing storage_init_S3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k1",
-            "passed": true,
-            "constraint": "storage_step_S3_k1",
-            "description": "Removing storage_step_S3_k1 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k2",
-            "passed": true,
-            "constraint": "storage_step_S3_k2",
-            "description": "Removing storage_step_S3_k2 from the MIS restores feasibility"
+            "constraint": "storage_cap_S3_k8",
+            "description": "Removing storage_cap_S3_k8 from the MIS restores feasibility"
           }
         ],
         "counterfactual_valid": true
       },
       "ORD-03": {
         "case": "infeasible",
-        "extraction_time_ms": 297.5656986236572,
-        "n_constraints": 8,
+        "extraction_time_ms": 269.58155632019043,
+        "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
         ],
@@ -171,53 +142,17 @@
             "description": "Removing scheduled_indicator_ORD-03 from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_init_S3",
+            "check": "per_constraint_storage_cap_S3_k8",
             "passed": true,
-            "constraint": "storage_init_S3",
-            "description": "Removing storage_init_S3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k1",
-            "passed": true,
-            "constraint": "storage_step_S3_k1",
-            "description": "Removing storage_step_S3_k1 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k2",
-            "passed": true,
-            "constraint": "storage_step_S3_k2",
-            "description": "Removing storage_step_S3_k2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k3",
-            "passed": true,
-            "constraint": "storage_step_S3_k3",
-            "description": "Removing storage_step_S3_k3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k4",
-            "passed": true,
-            "constraint": "storage_step_S3_k4",
-            "description": "Removing storage_step_S3_k4 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k5",
-            "passed": true,
-            "constraint": "storage_step_S3_k5",
-            "description": "Removing storage_step_S3_k5 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k6",
-            "passed": true,
-            "constraint": "storage_step_S3_k6",
-            "description": "Removing storage_step_S3_k6 from the MIS restores feasibility"
+            "constraint": "storage_cap_S3_k8",
+            "description": "Removing storage_cap_S3_k8 from the MIS restores feasibility"
           }
         ],
         "counterfactual_valid": true
       },
       "ORD-04": {
         "case": "infeasible",
-        "extraction_time_ms": 255.03897666931152,
+        "extraction_time_ms": 269.43135261535645,
         "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
@@ -236,18 +171,18 @@
             "description": "Removing scheduled_indicator_ORD-04 from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_init_S3",
+            "check": "per_constraint_storage_cap_S3_k8",
             "passed": true,
-            "constraint": "storage_init_S3",
-            "description": "Removing storage_init_S3 from the MIS restores feasibility"
+            "constraint": "storage_cap_S3_k8",
+            "description": "Removing storage_cap_S3_k8 from the MIS restores feasibility"
           }
         ],
         "counterfactual_valid": true
       },
       "ORD-05": {
         "case": "infeasible",
-        "extraction_time_ms": 298.6600399017334,
-        "n_constraints": 10,
+        "extraction_time_ms": 264.6651268005371,
+        "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
         ],
@@ -265,68 +200,21 @@
             "description": "Removing scheduled_indicator_ORD-05 from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_init_S3",
+            "check": "per_constraint_storage_cap_S3_k8",
             "passed": true,
-            "constraint": "storage_init_S3",
-            "description": "Removing storage_init_S3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k1",
-            "passed": true,
-            "constraint": "storage_step_S3_k1",
-            "description": "Removing storage_step_S3_k1 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k2",
-            "passed": true,
-            "constraint": "storage_step_S3_k2",
-            "description": "Removing storage_step_S3_k2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k3",
-            "passed": true,
-            "constraint": "storage_step_S3_k3",
-            "description": "Removing storage_step_S3_k3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k4",
-            "passed": true,
-            "constraint": "storage_step_S3_k4",
-            "description": "Removing storage_step_S3_k4 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k5",
-            "passed": true,
-            "constraint": "storage_step_S3_k5",
-            "description": "Removing storage_step_S3_k5 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k6",
-            "passed": true,
-            "constraint": "storage_step_S3_k6",
-            "description": "Removing storage_step_S3_k6 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k7",
-            "passed": true,
-            "constraint": "storage_step_S3_k7",
-            "description": "Removing storage_step_S3_k7 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k8",
-            "passed": true,
-            "constraint": "storage_step_S3_k8",
-            "description": "Removing storage_step_S3_k8 from the MIS restores feasibility"
+            "constraint": "storage_cap_S3_k8",
+            "description": "Removing storage_cap_S3_k8 from the MIS restores feasibility"
           }
         ],
         "counterfactual_valid": true
       },
       "ORD-06": {
         "case": "infeasible",
-        "extraction_time_ms": 305.9983253479004,
-        "n_constraints": 9,
+        "extraction_time_ms": 290.3563976287842,
+        "n_constraints": 6,
         "constraint_kinds": [
-          "STORAGE"
+          "STORAGE",
+          "DOWNLINK"
         ],
         "soundness": true,
         "soundness_checks": [
@@ -334,6 +222,18 @@
             "check": "set_level",
             "passed": true,
             "description": "MIS constraints plus forcing are jointly infeasible"
+          },
+          {
+            "check": "per_constraint_pass_usage_ORD-06_P001",
+            "passed": true,
+            "constraint": "pass_usage_ORD-06_P001",
+            "description": "Removing pass_usage_ORD-06_P001 from the MIS restores feasibility"
+          },
+          {
+            "check": "per_constraint_pass_usage_ORD-06_P006",
+            "passed": true,
+            "constraint": "pass_usage_ORD-06_P006",
+            "description": "Removing pass_usage_ORD-06_P006 from the MIS restores feasibility"
           },
           {
             "check": "per_constraint_scheduled_indicator_ORD-06",
@@ -342,62 +242,33 @@
             "description": "Removing scheduled_indicator_ORD-06 from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_init_S1",
+            "check": "per_constraint_downlink_req_P001_none",
             "passed": true,
-            "constraint": "storage_init_S1",
-            "description": "Removing storage_init_S1 from the MIS restores feasibility"
+            "constraint": "downlink_req_P001_none",
+            "description": "Removing downlink_req_P001_none from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_step_S1_k1",
+            "check": "per_constraint_downlink_req_P006_none",
             "passed": true,
-            "constraint": "storage_step_S1_k1",
-            "description": "Removing storage_step_S1_k1 from the MIS restores feasibility"
+            "constraint": "downlink_req_P006_none",
+            "description": "Removing downlink_req_P006_none from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_init_S2",
+            "check": "per_constraint_storage_cap_S3_k8",
             "passed": true,
-            "constraint": "storage_init_S2",
-            "description": "Removing storage_init_S2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S2_k1",
-            "passed": true,
-            "constraint": "storage_step_S2_k1",
-            "description": "Removing storage_step_S2_k1 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_init_S3",
-            "passed": true,
-            "constraint": "storage_init_S3",
-            "description": "Removing storage_init_S3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k1",
-            "passed": true,
-            "constraint": "storage_step_S3_k1",
-            "description": "Removing storage_step_S3_k1 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k2",
-            "passed": true,
-            "constraint": "storage_step_S3_k2",
-            "description": "Removing storage_step_S3_k2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k3",
-            "passed": true,
-            "constraint": "storage_step_S3_k3",
-            "description": "Removing storage_step_S3_k3 from the MIS restores feasibility"
+            "constraint": "storage_cap_S3_k8",
+            "description": "Removing storage_cap_S3_k8 from the MIS restores feasibility"
           }
         ],
         "counterfactual_valid": true
       },
       "ORD-07": {
         "case": "infeasible",
-        "extraction_time_ms": 322.2618103027344,
-        "n_constraints": 13,
+        "extraction_time_ms": 288.0892753601074,
+        "n_constraints": 6,
         "constraint_kinds": [
-          "STORAGE"
+          "STORAGE",
+          "DOWNLINK"
         ],
         "soundness": true,
         "soundness_checks": [
@@ -405,6 +276,18 @@
             "check": "set_level",
             "passed": true,
             "description": "MIS constraints plus forcing are jointly infeasible"
+          },
+          {
+            "check": "per_constraint_pass_usage_ORD-07_P002",
+            "passed": true,
+            "constraint": "pass_usage_ORD-07_P002",
+            "description": "Removing pass_usage_ORD-07_P002 from the MIS restores feasibility"
+          },
+          {
+            "check": "per_constraint_pass_usage_ORD-07_P007",
+            "passed": true,
+            "constraint": "pass_usage_ORD-07_P007",
+            "description": "Removing pass_usage_ORD-07_P007 from the MIS restores feasibility"
           },
           {
             "check": "per_constraint_scheduled_indicator_ORD-07",
@@ -413,86 +296,33 @@
             "description": "Removing scheduled_indicator_ORD-07 from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_init_S1",
+            "check": "per_constraint_downlink_req_P002_none",
             "passed": true,
-            "constraint": "storage_init_S1",
-            "description": "Removing storage_init_S1 from the MIS restores feasibility"
+            "constraint": "downlink_req_P002_none",
+            "description": "Removing downlink_req_P002_none from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_step_S1_k1",
+            "check": "per_constraint_downlink_req_P007_none",
             "passed": true,
-            "constraint": "storage_step_S1_k1",
-            "description": "Removing storage_step_S1_k1 from the MIS restores feasibility"
+            "constraint": "downlink_req_P007_none",
+            "description": "Removing downlink_req_P007_none from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_step_S1_k2",
+            "check": "per_constraint_storage_cap_S3_k8",
             "passed": true,
-            "constraint": "storage_step_S1_k2",
-            "description": "Removing storage_step_S1_k2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_init_S2",
-            "passed": true,
-            "constraint": "storage_init_S2",
-            "description": "Removing storage_init_S2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S2_k1",
-            "passed": true,
-            "constraint": "storage_step_S2_k1",
-            "description": "Removing storage_step_S2_k1 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S2_k2",
-            "passed": true,
-            "constraint": "storage_step_S2_k2",
-            "description": "Removing storage_step_S2_k2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_init_S3",
-            "passed": true,
-            "constraint": "storage_init_S3",
-            "description": "Removing storage_init_S3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k1",
-            "passed": true,
-            "constraint": "storage_step_S3_k1",
-            "description": "Removing storage_step_S3_k1 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k2",
-            "passed": true,
-            "constraint": "storage_step_S3_k2",
-            "description": "Removing storage_step_S3_k2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k3",
-            "passed": true,
-            "constraint": "storage_step_S3_k3",
-            "description": "Removing storage_step_S3_k3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k4",
-            "passed": true,
-            "constraint": "storage_step_S3_k4",
-            "description": "Removing storage_step_S3_k4 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k5",
-            "passed": true,
-            "constraint": "storage_step_S3_k5",
-            "description": "Removing storage_step_S3_k5 from the MIS restores feasibility"
+            "constraint": "storage_cap_S3_k8",
+            "description": "Removing storage_cap_S3_k8 from the MIS restores feasibility"
           }
         ],
         "counterfactual_valid": true
       },
       "ORD-08": {
         "case": "infeasible",
-        "extraction_time_ms": 290.0269031524658,
-        "n_constraints": 5,
+        "extraction_time_ms": 289.9601459503174,
+        "n_constraints": 6,
         "constraint_kinds": [
-          "STORAGE"
+          "STORAGE",
+          "DOWNLINK"
         ],
         "soundness": true,
         "soundness_checks": [
@@ -500,6 +330,18 @@
             "check": "set_level",
             "passed": true,
             "description": "MIS constraints plus forcing are jointly infeasible"
+          },
+          {
+            "check": "per_constraint_pass_usage_ORD-08_P003",
+            "passed": true,
+            "constraint": "pass_usage_ORD-08_P003",
+            "description": "Removing pass_usage_ORD-08_P003 from the MIS restores feasibility"
+          },
+          {
+            "check": "per_constraint_pass_usage_ORD-08_P008",
+            "passed": true,
+            "constraint": "pass_usage_ORD-08_P008",
+            "description": "Removing pass_usage_ORD-08_P008 from the MIS restores feasibility"
           },
           {
             "check": "per_constraint_scheduled_indicator_ORD-08",
@@ -508,38 +350,33 @@
             "description": "Removing scheduled_indicator_ORD-08 from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_init_S1",
+            "check": "per_constraint_downlink_req_P003_none",
             "passed": true,
-            "constraint": "storage_init_S1",
-            "description": "Removing storage_init_S1 from the MIS restores feasibility"
+            "constraint": "downlink_req_P003_none",
+            "description": "Removing downlink_req_P003_none from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_init_S2",
+            "check": "per_constraint_downlink_req_P008_none",
             "passed": true,
-            "constraint": "storage_init_S2",
-            "description": "Removing storage_init_S2 from the MIS restores feasibility"
+            "constraint": "downlink_req_P008_none",
+            "description": "Removing downlink_req_P008_none from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_init_S3",
+            "check": "per_constraint_storage_cap_S3_k8",
             "passed": true,
-            "constraint": "storage_init_S3",
-            "description": "Removing storage_init_S3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k1",
-            "passed": true,
-            "constraint": "storage_step_S3_k1",
-            "description": "Removing storage_step_S3_k1 from the MIS restores feasibility"
+            "constraint": "storage_cap_S3_k8",
+            "description": "Removing storage_cap_S3_k8 from the MIS restores feasibility"
           }
         ],
         "counterfactual_valid": true
       },
       "ORD-09": {
         "case": "infeasible",
-        "extraction_time_ms": 323.05026054382324,
-        "n_constraints": 17,
+        "extraction_time_ms": 293.743371963501,
+        "n_constraints": 6,
         "constraint_kinds": [
-          "STORAGE"
+          "STORAGE",
+          "DOWNLINK"
         ],
         "soundness": true,
         "soundness_checks": [
@@ -549,134 +386,68 @@
             "description": "MIS constraints plus forcing are jointly infeasible"
           },
           {
+            "check": "per_constraint_pass_usage_ORD-09_P004",
+            "passed": true,
+            "constraint": "pass_usage_ORD-09_P004",
+            "description": "Removing pass_usage_ORD-09_P004 from the MIS restores feasibility"
+          },
+          {
+            "check": "per_constraint_pass_usage_ORD-09_P009",
+            "passed": true,
+            "constraint": "pass_usage_ORD-09_P009",
+            "description": "Removing pass_usage_ORD-09_P009 from the MIS restores feasibility"
+          },
+          {
             "check": "per_constraint_scheduled_indicator_ORD-09",
             "passed": true,
             "constraint": "scheduled_indicator_ORD-09",
             "description": "Removing scheduled_indicator_ORD-09 from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_init_S1",
+            "check": "per_constraint_downlink_req_P004_none",
             "passed": true,
-            "constraint": "storage_init_S1",
-            "description": "Removing storage_init_S1 from the MIS restores feasibility"
+            "constraint": "downlink_req_P004_none",
+            "description": "Removing downlink_req_P004_none from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_step_S1_k1",
+            "check": "per_constraint_downlink_req_P009_none",
             "passed": true,
-            "constraint": "storage_step_S1_k1",
-            "description": "Removing storage_step_S1_k1 from the MIS restores feasibility"
+            "constraint": "downlink_req_P009_none",
+            "description": "Removing downlink_req_P009_none from the MIS restores feasibility"
           },
           {
-            "check": "per_constraint_storage_step_S1_k2",
+            "check": "per_constraint_storage_cap_S3_k8",
             "passed": true,
-            "constraint": "storage_step_S1_k2",
-            "description": "Removing storage_step_S1_k2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S1_k3",
-            "passed": true,
-            "constraint": "storage_step_S1_k3",
-            "description": "Removing storage_step_S1_k3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_init_S2",
-            "passed": true,
-            "constraint": "storage_init_S2",
-            "description": "Removing storage_init_S2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S2_k1",
-            "passed": true,
-            "constraint": "storage_step_S2_k1",
-            "description": "Removing storage_step_S2_k1 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S2_k2",
-            "passed": true,
-            "constraint": "storage_step_S2_k2",
-            "description": "Removing storage_step_S2_k2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S2_k3",
-            "passed": true,
-            "constraint": "storage_step_S2_k3",
-            "description": "Removing storage_step_S2_k3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_init_S3",
-            "passed": true,
-            "constraint": "storage_init_S3",
-            "description": "Removing storage_init_S3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k1",
-            "passed": true,
-            "constraint": "storage_step_S3_k1",
-            "description": "Removing storage_step_S3_k1 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k2",
-            "passed": true,
-            "constraint": "storage_step_S3_k2",
-            "description": "Removing storage_step_S3_k2 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k3",
-            "passed": true,
-            "constraint": "storage_step_S3_k3",
-            "description": "Removing storage_step_S3_k3 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k4",
-            "passed": true,
-            "constraint": "storage_step_S3_k4",
-            "description": "Removing storage_step_S3_k4 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k5",
-            "passed": true,
-            "constraint": "storage_step_S3_k5",
-            "description": "Removing storage_step_S3_k5 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k6",
-            "passed": true,
-            "constraint": "storage_step_S3_k6",
-            "description": "Removing storage_step_S3_k6 from the MIS restores feasibility"
-          },
-          {
-            "check": "per_constraint_storage_step_S3_k7",
-            "passed": true,
-            "constraint": "storage_step_S3_k7",
-            "description": "Removing storage_step_S3_k7 from the MIS restores feasibility"
+            "constraint": "storage_cap_S3_k8",
+            "description": "Removing storage_cap_S3_k8 from the MIS restores feasibility"
           }
         ],
         "counterfactual_valid": true
       }
     },
-    "core_size_avg": 8.222222222222221,
-    "core_size_median": 8,
-    "core_size_max": 17,
+    "core_size_avg": 3.7777777777777777,
+    "core_size_median": 2,
+    "core_size_max": 6,
     "soundness_checks_passed": 9,
     "soundness_checks_total": 9,
     "counterfactual_valid": 9,
     "counterfactual_total": 9,
-    "soundness_verification_ms": 357.2812080383301,
-    "counterfactual_testing_ms": 47.05071449279785,
+    "soundness_verification_ms": 175.1575469970703,
+    "counterfactual_testing_ms": 48.828840255737305,
     "stability_jaccard_avg": 1.0
   },
   "baseline": {
     "non_causal_attribution_count": 9,
     "non_causal_attribution_rate": 1.0,
-    "incomplete_conjunction_count": 0,
-    "incomplete_conjunction_rate": 0,
-    "conjunction_orders_count": 0
+    "incomplete_conjunction_count": 4,
+    "incomplete_conjunction_rate": 1.0,
+    "conjunction_orders_count": 4
   },
   "evaluation": {},
   "timing": {
-    "pass_generation_ms": 1.0535717010498047,
-    "scheduling_solve_ms": 104.0799617767334,
-    "certificate_extraction_ms": 23933.160305023193,
-    "total_ms": 24038.293838500977
+    "pass_generation_ms": 0.9915828704833984,
+    "scheduling_solve_ms": 101.12690925598145,
+    "certificate_extraction_ms": 22203.458309173584,
+    "total_ms": 22305.57680130005
   }
 }
