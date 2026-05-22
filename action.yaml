@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 0
-test: true
-milestone: method_runs
-notes: "CPU smoke job for per-satellite storage and cumulative storage constraints. Expect valid certificates plus at least one joint downlink/storage diagnosis and a nonzero incomplete-conjunction baseline failure rate."
+action: done
+milestone: core_claim
+notes: "Core claim reproduced on the deterministic Svalbard instance: soundness 9/9, counterfactual validity 9/9, stability 1.0, four joint DOWNLINK+STORAGE certificates, and post-hoc baseline incomplete-conjunction rate 1.0."

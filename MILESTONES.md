@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -14,6 +14,12 @@
 - CPU smoke test completed successfully with 9 infeasibility certificates
 - Verified artifact scoring, soundness 9/9, counterfactual validity 9/9, and stability Jaccard 1.0
 - Did not advance to `core_claim` yet because the sparse instance cited storage alone; adjusted per-satellite initial storage and cumulative storage constraints to test the paper's joint downlink/storage diagnosis next
+
+### [2026-05-22 03:04] - core_claim
+- Re-ran the deterministic Svalbard instance with per-satellite initial storage
+- Achieved soundness 9/9, counterfactual validity 9/9, and stability Jaccard 1.0
+- Recovered the paper's joint-cause behavior: 4 rejected mid-latitude orders cite both `DOWNLINK` and `STORAGE`
+- Post-hoc baseline missed all joint conjunctions (`incomplete_conjunction_rate=1.0`) while the certificate method reports zero baseline-style failure rates
 
 ### [2026-04-13 21:30] - method_runs
 - Previous implementation has all code written: scheduling model, certificates, baseline, evaluation

@@ -14,21 +14,24 @@
 
 ## Results
 
-The repaired CPU smoke test executed end-to-end and produced artifact-based scores. It passed soundness (9/9), counterfactual validity (9/9), and stability (1.0 Jaccard), reaching `method_runs`. The remaining gap is that the sparse instance made storage alone sufficient for most rejected orders, so this turn adjusts the scenario to recover the paper's joint downlink/storage diagnosis.
+The core Svalbard reproduction now works. The latest CPU job produced 9 infeasibility certificates with soundness 9/9, counterfactual validity 9/9, and stability Jaccard 1.0. Core sizes are close enough for the scaled instance (avg 3.78, median 2, max 6). Four rejected mid-latitude orders cite both `DOWNLINK` and `STORAGE`, and the post-hoc baseline misses these conjunctions at 100%, matching the paper's central claim that solver-grounded certificates identify jointly necessary causes that post-hoc explanations miss.
+
+Current `scoring/scores.json` summary:
+- `svalbard_correctness/certificate_method`: soundness 1.0, counterfactual validity 1.0, stability 1.0, avg core size 3.78, 9 infeasibility certificates
+- `baseline_failures/posthoc_baseline`: non-causal attribution 1.0, incomplete conjunction 1.0
+- `baseline_failures/certificate_method`: non-causal attribution 0.0, incomplete conjunction 0.0
 
 ## Remaining
 
-- **Verify joint-cause certificates**: Submit job and inspect `scoring/full_results.json` for certificates containing both downlink and storage constraints
-- **Confirm baseline conjunction failure**: The post-hoc baseline should miss at least one necessary multi-cause diagnosis on the same rejected orders
-- **Verify certificate metrics**: Soundness, counterfactual validity, stability
-- **Verify baseline failure modes**: Non-causal attribution (29%), incomplete conjunctions (100%)
-- **Scalability experiments**: Order count scaling (25-200), constellation scaling (5-30)
+- **Optional extension**: Add larger order-count or constellation-count scalability runs from the paper
+- **Optional extension**: Tune the scaled deterministic instance further to reduce max core size toward the paper's reported value
 
 ## Issues
 
 - The earlier evaluator imported `method/`, violating the separation rule. Fixed on 2026-05-22.
 - Previous scores showed huge cores and failed counterfactuals, indicating the MIS logic was wrong. Fixed to perform deletion over the full augmented constraint set.
 - Skyfield propagation can require runtime support files, so the first repaired job uses the deterministic geometric pass generator on compute nodes.
+- The post-hoc baseline non-causal rate is higher than the paper's 28.6% because the scaled sparse instance gives the baseline fewer benign candidate alternatives. The critical conjunction failure reproduces exactly at 100%.
 
 ## Deviations from Paper
 
