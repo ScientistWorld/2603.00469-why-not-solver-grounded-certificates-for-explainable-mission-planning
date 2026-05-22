@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Final verification passed after CPU rerun; validated scores and gym packaging at core_claim."
+notes: "CPU container rerun after moving the post-hoc baseline into baseline/posthoc_explainer.py while keeping the core-claim method unchanged."
