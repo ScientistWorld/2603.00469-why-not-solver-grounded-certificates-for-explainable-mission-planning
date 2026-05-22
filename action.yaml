@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 0
-test: false
+test: true
 milestone: method_runs
-notes: "Force pass regeneration: run.sh now always deletes passes.json cache before loading. Previous job used stale 0.5GB cache. This job will regenerate with 1.0GB orders, 5.0GB initial (3.0GB free) for infeasible certificates."
+notes: "CPU smoke job for repaired pipeline: generate sparse deterministic Svalbard passes, run method/run_pipeline.py to write full_results.json, then score artifacts through eval/evaluate.py without importing method."
