@@ -22,10 +22,6 @@ This paper addresses explainability for integrated Earth observation satellite s
 
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
 Earth observation (EO) satellite operators need to understand scheduling decisions: why a request was selected, why it was rejected, and what changes would make a rejected request schedulable. The challenge is that scheduling involves coupled constraints — imaging decisions interact with downlink availability and onboard storage — and these interactions can span multiple constraint types simultaneously.
@@ -100,8 +96,6 @@ The baseline implements the optimizer-agnostic explanation pattern: inspect sche
 
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocol for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
 ### Intrinsic Correctness Metrics
@@ -118,15 +112,13 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 6. **Core Size**: Average, median, and maximum number of cited constraints per infeasibility explanation. Smaller cores are better — easier for operators to understand and act on.
 
-### Baseline Comparison Metrics
+### Reference Comparison Metrics
 
 7. **Non-causal Attribution Rate**: Fraction of orders where the explanation cites a constraint that is not actually necessary for the infeasibility proof.
 
 8. **Incomplete Conjunction Rate**: Fraction of orders where multiple constraint kinds are jointly necessary but the explanation reports only a subset.
 
-## Baselines and Targets
-
-The primary baseline is an optimizer-agnostic post-hoc explanation layer that inspects schedule state (temporal conflicts, downlink availability, storage trajectory) without access to solver internals. It evaluates each imaging candidate independently and selects the one with fewest blocking reasons.
+## Reference Targets
 
 Target performance (paper-reported numbers as benchmarks):
 - Soundness: 15/15 checks passed
@@ -183,9 +175,9 @@ Apply to cloned instance, re-solve, verify the order becomes schedulable.
 
 Re-run scheduling with 8 different solver random seeds. Compare explanation item sets across all 28 seed pairs using Jaccard similarity. Ideal: Jaccard = 1.0.
 
-### Baseline Comparison
+### Reference Comparison
 
-Run the post-hoc baseline on the same instance. Compare its explanations against independently checked solver-model ground truth. Measure non-causal attribution rate and incomplete conjunction rate.
+Compare submitted explanations against independently checked scheduling-model ground truth. Measure non-causal attribution rate and incomplete conjunction rate.
 
 ---
 
@@ -418,6 +410,40 @@ Run the post-hoc baseline on the same instance. Compare its explanations against
 - CPU test job `9ff4d61d-969` completed successfully with the current code.
 - Regenerated artifacts report 34/34 per-cited-constraint soundness checks, 9/9 counterfactual validity, stability Jaccard 1.0, and 100% post-hoc baseline failure on conjunction cases.
 - Core claim remains reproduced; no additional job is needed for the minimum reusable environment.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
+- **Jobs**: 15 total (14 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-22 03:14] - core_claim
+- Verified the implemented CP-SAT integrated EO scheduling model, semantic constraint tags, deletion-based MIS extraction, counterfactual re-solving, stability checks, and post-hoc baseline comparison.
+- Latest completed compute job `c2ee3010-48c` ran `scripts/run.sh` successfully with 24 generated passes, 1 scheduled order, 9 rejected orders, and 9 infeasibility certificates.
+- Reproduced the paper's central claim on the structured Svalbard instance: certificate explanations passed soundness, counterfactual validity, and stability checks, while the post-hoc baseline missed all multi-cause conjunction cases.
+
+### [2026-05-22 03:14] - core_claim
+- Added audit fixes for the latency objective term, per-cited-constraint soundness aggregation, and context-only count metrics.
+- Submitting a CPU test rerun to regenerate artifacts with these fixes while preserving the already reached `core_claim` milestone.
+
+### [2026-05-22 03:18] - core_claim
+- CPU test job `9ff4d61d-969` completed successfully with the current code.
+- Regenerated artifacts report 34/34 per-cited-constraint soundness checks, 9/9 counterfactual validity, stability Jaccard 1.0, and 100% post-hoc baseline failure on conjunction cases.
+- Core claim remains reproduced; no additional job is needed for the minimum reusable environment.
+
+### [2026-05-22 03:41] - core_claim
+- Fixed an audit issue in baseline scoring by normalizing post-hoc reason labels onto the certificate semantic taxonomy before comparing causes.
+- Made MIS deletion conservative on `UNKNOWN` or invalid subset solves so time limits cannot incorrectly remove constraints.
+- Submitting a CPU test rerun to regenerate method and scoring artifacts with these fixes.
+
+### [2026-05-22 03:46] - core_claim
+- CPU test job `2701e8a2-307` completed successfully with the final audited pipeline.
+- Regenerated artifacts report 34/34 cited-constraint soundness checks, 9/9 counterfactual validity, stability Jaccard 1.0, and the expected post-hoc baseline failure on conjunction cases.
+- Final verification passed with `python3 validate.py --compare`; the workspace is ready for gym use at `core_claim`.
 
 </details>
 
