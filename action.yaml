@@ -1,4 +1,5 @@
-action: done
+action: submit
 gpus: 0
 test: false
-notes: "Alternating rejected-order train/test split; 17 train numeric values and 17 test numeric values; Svalbard compactness differs modestly (avg core 3.6 train vs 4.0 test) while correctness/coverage constraints remain 1.0; baseline_failures is global fallback and identical across slices."
+milestone: core_claim
+notes: "Fresh CPU end-to-end run of the actual certificate method, standard scoring, and train/test split scoring to record core_claim explicitly."
