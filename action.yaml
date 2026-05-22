@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Validation fixed and passing. Primary metrics now differentiate train/test: core_size_avg for Svalbard (3.6 train vs 4.0 test) and missed_conjunction_burden for baseline failures (0.4 train vs 0.5 test for posthoc baseline); correctness and coverage constraints remain scored."
+notes: "Packaging audit passed: no external artifacts or shared paths are required, download.sh is executable and validation passes."
