@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-test: true
-milestone: core_claim
-notes: "Audit complete after reset. Fixed stale attribution-fraction fallback and method-agnostic briefing leakage; standalone evaluation and validate.py --compare pass with the core claim reproduced."
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
