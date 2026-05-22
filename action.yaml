@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Packaging audit passed: no external artifacts or shared paths are required, download.sh is executable and validation passes."
+notes: "CPU test rerun after audit fixes: normalize baseline reason labels, retain MIS constraints on inconclusive subset solves, regenerate method artifacts and train/test scores."
