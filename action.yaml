@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against existing final artifact; populate scores_train/test.json for first real split check."
+notes: "Alternating rejected-order train/test split; 17 train numeric values and 17 test numeric values; Svalbard compactness differs modestly (avg core 3.6 train vs 4.0 test) while correctness/coverage constraints remain 1.0; baseline_failures is global fallback and identical across slices."

@@ -24,3 +24,11 @@
 - The held-out split is still small: the current Svalbard artifact has nine rejected orders, so train/test coverage will be based on five and four orders. The split is now harder to game by omission, but variance remains high.
 - `baseline_failures` can only become per-slice when method artifacts include `baseline.per_order`. The existing artifact does not, so those baseline metrics fall back to global values and are weaker anti-shortcut signals than the certificate metrics.
 - Soundness and counterfactual rates are still averaged over emitted infeasibility certificates. The new coverage metric penalizes missing certificates, but runners should watch for methods that emit malformed certificates with enough fields to count as covered while avoiding meaningful checks.
+
+## First Runtime Pass
+
+- Job `63885058-cb0` completed successfully on CPU and wrote both `scoring/scores_train.json` and `scoring/scores_test.json`.
+- Both files cover the same experiments as `scoring/scores.json`, with matching method identifier sets and no null metric values.
+- The split is not byte-identical: Svalbard compactness differs between train and test (`core_size_avg` 3.6 vs 4.0, `core_size_median` 2.0 vs 4.0), while soundness, counterfactual validity, stability, and rejected-order coverage remain at 1.0 on both slices.
+- The saturated 1.0 values are retained as constraint checks for the certificate method; future improvements should primarily move compactness downward without lowering correctness, stability, or coverage.
+- `baseline_failures` remains identical across train and test for this artifact because only global baseline metrics are available. This is documented as a weak anti-shortcut signal rather than a failed run.
