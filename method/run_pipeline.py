@@ -215,7 +215,8 @@ def run_test_instance(
 
         all_core_sizes = []
         all_constraint_kinds = []
-        all_soundness_checks = []
+        soundness_checks_passed = 0
+        soundness_checks_total = 0
         all_counterfactual_valid = []
         soundness_verification_ms = 0.0
         counterfactual_testing_ms = 0.0
@@ -236,11 +237,16 @@ def run_test_instance(
                     soundness_verification_ms += (time.time() - sound_start) * 1000.0
                     cert_data["soundness"] = soundness["sound"]
                     cert_data["soundness_checks"] = soundness["checks"]
-                    all_soundness_checks.append(soundness["sound"])
+                    cited_constraint_checks = [
+                        ch for ch in soundness["checks"]
+                        if ch["check"].startswith("per_constraint_")
+                    ]
+                    soundness_checks_passed += sum(1 for ch in cited_constraint_checks if ch["passed"])
+                    soundness_checks_total += len(cited_constraint_checks)
                 except Exception as e:
                     print(f"    Soundness check failed for {oid}: {e}")
                     cert_data["soundness"] = False
-                    all_soundness_checks.append(False)
+                    soundness_checks_total += len(cert.mis)
 
                 # Verify counterfactual
                 try:
@@ -269,10 +275,9 @@ def run_test_instance(
             results["certificates"]["core_size_median"] = 0
             results["certificates"]["core_size_max"] = 0
 
-        n_sound = sum(1 for ch in all_soundness_checks if ch)
         n_cf = sum(1 for v in all_counterfactual_valid if v)
-        results["certificates"]["soundness_checks_passed"] = n_sound
-        results["certificates"]["soundness_checks_total"] = len(all_soundness_checks)
+        results["certificates"]["soundness_checks_passed"] = soundness_checks_passed
+        results["certificates"]["soundness_checks_total"] = soundness_checks_total
         results["certificates"]["counterfactual_valid"] = n_cf
         results["certificates"]["counterfactual_total"] = len(all_counterfactual_valid)
         results["certificates"]["soundness_verification_ms"] = soundness_verification_ms

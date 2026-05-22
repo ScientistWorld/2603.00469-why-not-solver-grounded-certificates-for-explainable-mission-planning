@@ -27,6 +27,10 @@ Update 2026-05-22 03:09 UTC: added attribution-level non-causal fraction and con
 
 Audit update 2026-05-22 03:09 UTC: after the continuation reset, reviewed `method/`, `eval/`, `data/`, scripts, scoring files, and briefing files. The implementation is a real CP-SAT integrated scheduling model with semantic constraints and solver-derived rejection explanations, while `eval/` remains artifact-based and does not import `method/`. Fixed two audit issues: older artifacts without attribution-level counters no longer score as a perfect zero fraction, and method-agnostic briefing text no longer prescribes the extraction algorithm. `python3 validate.py --compare` passes with reproduced soundness/counterfactual/stability all at 1.0 and the post-hoc baseline still failing every conjunction case.
 
+Final update 2026-05-22 03:14 UTC: confirmed the latest completed compute job (`c2ee3010-48c`) ran the current pipeline successfully and wrote the checked `scoring/full_results.json` and `scoring/scores.json` artifacts. `MILESTONES.md` now records `core_claim`; no further productive work is required for the minimum reusable gym.
+
+Audit follow-up 2026-05-22 03:14 UTC: tightened two issues before close-out. The objective now includes the paper's latency penalty term when `eta` is nonzero, and soundness aggregation now counts cited-constraint checks rather than one boolean per certificate. Certificate and conjunction counts were reclassified as context metrics so future agents cannot improve scores by changing the number of rejected or multi-cause orders. A CPU test job is being submitted to regenerate artifacts with these changes.
+
 ## Remaining
 
 - **Optional extension**: Add larger order-count or constellation-count scalability runs from the paper

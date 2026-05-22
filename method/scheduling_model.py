@@ -373,6 +373,21 @@ class SchedulingModel:
                 cloud_penalty = int(mu * order.value * W * SCALE * pass_obj.cloud_cover)
                 terms.append(-cloud_penalty * x_var)
 
+                if eta:
+                    downlinks = self.D_of_p.get(p_id, [])
+                    if downlinks:
+                        earliest_downlink_start = min(q.start_time for q in downlinks)
+                        horizon = max(
+                            1.0,
+                            float(self.params.get("sim_end_s", SIM_END_S))
+                            - float(self.params.get("sim_start_s", SIM_START_S)),
+                        )
+                        latency = max(0.0, earliest_downlink_start - pass_obj.end_time) / horizon
+                    else:
+                        latency = 1.0
+                    latency_penalty = int(eta * order.value * W * SCALE * latency)
+                    terms.append(-latency_penalty * x_var)
+
         self.cp_model.maximize(sum(terms))
 
     def _create_storage_constraints(self):

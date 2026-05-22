@@ -11,7 +11,7 @@
         "core_size_avg": {"higher_is_better": false, "coefficient": -0.5},
         "core_size_median": {"higher_is_better": false, "coefficient": -0.5},
         "core_size_max": {"higher_is_better": false, "coefficient": -0.5},
-        "infeasibility_certificates": {"higher_is_better": true, "coefficient": 0.3}
+        "infeasibility_certificates": {"higher_is_better": true, "coefficient": 0.0}
       },
       "results": {
         "certificate_method": {
@@ -33,7 +33,7 @@
       "metrics": {
         "non_causal_attribution_rate": {"higher_is_better": false, "coefficient": -1.0},
         "non_causal_attribution_fraction": {"higher_is_better": false, "coefficient": -0.5},
-        "conjunction_orders": {"higher_is_better": true, "coefficient": 0.1},
+        "conjunction_orders": {"higher_is_better": true, "coefficient": 0.0},
         "incomplete_conjunction_rate": {"higher_is_better": false, "coefficient": -1.0}
       },
       "results": {
