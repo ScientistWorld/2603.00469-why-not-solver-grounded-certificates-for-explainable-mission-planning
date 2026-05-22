@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim
-notes: "CPU test rerun after audit fixes: normalize baseline reason labels, retain MIS constraints on inconclusive subset solves, regenerate method artifacts and train/test scores."
+notes: "Final verification passed after CPU rerun; validated scores and gym packaging at core_claim."

@@ -22,3 +22,8 @@
 - Fixed an audit issue in baseline scoring by normalizing post-hoc reason labels onto the certificate semantic taxonomy before comparing causes.
 - Made MIS deletion conservative on `UNKNOWN` or invalid subset solves so time limits cannot incorrectly remove constraints.
 - Submitting a CPU test rerun to regenerate method and scoring artifacts with these fixes.
+
+### [2026-05-22 03:46] - core_claim
+- CPU test job `2701e8a2-307` completed successfully with the final audited pipeline.
+- Regenerated artifacts report 34/34 cited-constraint soundness checks, 9/9 counterfactual validity, stability Jaccard 1.0, and the expected post-hoc baseline failure on conjunction cases.
+- Final verification passed with `python3 validate.py --compare`; the workspace is ready for gym use at `core_claim`.

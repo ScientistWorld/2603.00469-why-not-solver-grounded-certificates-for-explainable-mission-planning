@@ -35,6 +35,8 @@ Final audit rerun 2026-05-22 03:18 UTC: CPU job `9ff4d61d-969` completed success
 
 Audit follow-up 2026-05-22 03:41 UTC: fixed baseline/certificate cause comparison to normalize labels such as `NO_DOWNLINK` to `DOWNLINK` and `STORAGE_OVERFLOW` to `STORAGE` before scoring. The method artifact now records per-order baseline explanations for split evaluators. MIS extraction also now retains a constraint when a subset solve returns `UNKNOWN` or another inconclusive status, instead of treating that as proof of infeasibility. A CPU test rerun is being submitted to regenerate artifacts after these changes.
 
+Final verification 2026-05-22 03:46 UTC: CPU test job `2701e8a2-307` completed successfully with the final audited code. The regenerated container-run artifacts match the intended sparse Svalbard instance: 24 passes, 1 scheduled order, 9 rejected orders, 9 infeasibility certificates, 34/34 cited-constraint soundness checks, 9/9 counterfactual validity, stability Jaccard 1.0, and post-hoc baseline conjunction failure on both train and test splits. `python3 validate.py --compare` passes, so the workspace is ready for gym use at `core_claim`.
+
 ## Remaining
 
 - **Optional extension**: Add larger order-count or constellation-count scalability runs from the paper
