@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim
-notes: "Improvements: anchored train/test slices to scheduler-rejected orders, added scored coverage metric, completed metric descriptions and adjusted weights. Notes: baseline per-order fallback remains a weaker signal; see DESIGN_NOTES.md."
+notes: "Run evaluate_train.sh and evaluate_test.sh against existing final artifact; populate scores_train/test.json for first real split check."

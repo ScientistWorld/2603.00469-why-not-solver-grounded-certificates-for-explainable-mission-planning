@@ -1,86 +1,29 @@
 #!/bin/bash
-# Main job script — runs inside the compute container.
-set -e
+# Train/test evaluation job for the existing final method artifact.
+set -euo pipefail
 
 cd /home/user
 
-echo "=== Step 1: Verify packages ==="
-python3 -c "
-import sys
-sys.path.insert(0, '/home/user')
-from ortools.sat.python import cp_model
-from skyfield.api import load
-import numpy, pandas
-print(f'  ortools: OK')
-print(f'  skyfield: OK')
-print(f'  numpy: {numpy.__version__}')
-print(f'  pandas: {pandas.__version__}')
-print('  All packages verified!')
-"
+echo "=== Evaluate visible train split ==="
+bash /home/user/scripts/evaluate_train.sh /home/user/checkpoints
 
-echo "=== Step 2: Generate passes (always regenerate to match current scenario) ==="
-python3 -c "
-import sys, os
-sys.path.insert(0, '/home/user')
-from data.scenario import create_svalbard_scenario
-from data.passes import generate_passes_for_scenario, _save_passes
-from data.geometric_passes import generate_geometric_passes
+echo ""
+echo "=== Evaluate held-out test split ==="
+bash /home/user/scripts/evaluate_test.sh /home/user/checkpoints
+
+echo ""
+echo "=== Score files ==="
+python3 - <<'PY'
+import json
 from pathlib import Path
 
-# Always force regeneration to match current scenario parameters
-cache_path = Path('/home/user/data/passes.json')
-if cache_path.exists():
-    os.remove(str(cache_path))
-    print('  Removed stale passes cache')
-
-scenario = create_svalbard_scenario()
-params = scenario['parameters']
-print(f'  Scenario: initial={params[\"storage_initial_gb\"]:.1f}GB, order={params[\"order_data_gb\"]:.1f}GB, free={params[\"storage_free_gb\"]:.1f}GB')
-print(f'  Per-satellite initial storage: {params.get(\"satellite_initial_storage_gb\", {})}')
-
-passes = generate_geometric_passes(scenario, params)
-method = 'geometric'
-
-print(f'  Total passes: {len(passes)}')
-for sat in ['S1', 'S2', 'S3']:
-    sat_p = [p for p in passes if p.satellite == sat]
-    img = [p for p in sat_p if p.pass_type == 'imaging']
-    dl = [p for p in sat_p if p.pass_type == 'downlink']
-    print(f'  {sat}: {len(img)} img, {len(dl)} dl')
-
-data_vols = sorted(set(round(p.data_volume_gb, 3) for p in passes if p.pass_type == 'imaging' and p.data_volume_gb > 0))
-print(f'  Imaging data volumes: {data_vols} GB')
-
-_save_passes(passes, cache_path)
-print(f'  Method: {method}, saved to {cache_path}')
-"
-
-echo ""
-echo "=== Step 3: Run certificate method ==="
-python3 /home/user/method/run_pipeline.py \
-    --passes /home/user/data/passes.json \
-    --output-results /home/user/scoring/full_results.json \
-    --time-limit 300.0
-
-echo ""
-echo "=== Step 4: Score method artifacts ==="
-bash /home/user/scripts/evaluate.sh
-
-echo ""
-echo "=== Summary ==="
-python3 -c "
-import json
-with open('/home/user/scoring/full_results.json') as f:
-    r = json.load(f)
-sched = r.get('scheduling', {})
-cert = r.get('certificates', {})
-print(f'  Status: {sched.get(\"status\", \"?\")}')
-print(f'  Scheduled: {sched.get(\"n_scheduled\", \"?\")}, Rejected: {sched.get(\"n_rejected\", \"?\")}')
-print(f'  Infeasible certs: {cert.get(\"infeasible\", 0)}')
-print(f'  Optimality tradeoff: {cert.get(\"optimality_tradeoff\", 0)}')
-err = r.get('error', '')
-if err:
-    print(f'  ERROR: {err}')
-else:
-    print('  No errors')
-"
+for name in ["scores_train.json", "scores_test.json"]:
+    path = Path("/home/user/scoring") / name
+    data = json.loads(path.read_text())
+    experiments = data.get("experiments", {})
+    metric_count = 0
+    for exp in experiments.values():
+        for metrics in exp.get("results", {}).values():
+            metric_count += sum(isinstance(v, (int, float)) for v in metrics.values())
+    print(f"  {name}: {len(experiments)} experiments, {metric_count} numeric metric values")
+PY
