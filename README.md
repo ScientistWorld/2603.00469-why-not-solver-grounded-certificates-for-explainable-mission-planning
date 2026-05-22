@@ -281,4 +281,7 @@ Run the post-hoc baseline on the same instance. Compare its explanations against
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
+
+## Stop Justification
+- Completed at milestone `method_runs`.

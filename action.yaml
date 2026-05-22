@@ -1,6 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-milestone: core_claim
-notes: "Validation fixed and passing. Core claim reproduced on the deterministic Svalbard instance: soundness 9/9, counterfactual validity 9/9, stability 1.0, four joint DOWNLINK+STORAGE certificates, and post-hoc baseline incomplete-conjunction rate 1.0."
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
