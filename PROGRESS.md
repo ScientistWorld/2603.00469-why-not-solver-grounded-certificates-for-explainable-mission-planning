@@ -31,6 +31,8 @@ Final update 2026-05-22 03:14 UTC: confirmed the latest completed compute job (`
 
 Audit follow-up 2026-05-22 03:14 UTC: tightened two issues before close-out. The objective now includes the paper's latency penalty term when `eta` is nonzero, and soundness aggregation now counts cited-constraint checks rather than one boolean per certificate. Certificate and conjunction counts were reclassified as context metrics so future agents cannot improve scores by changing the number of rejected or multi-cause orders. A CPU test job is being submitted to regenerate artifacts with these changes.
 
+Final audit rerun 2026-05-22 03:18 UTC: CPU job `9ff4d61d-969` completed successfully with the tightened objective and scoring contract. The regenerated artifacts report 34/34 per-cited-constraint soundness checks, 9/9 counterfactual validity, stability Jaccard 1.0, average core size 3.78, and 100% post-hoc baseline failure on conjunction cases. `python3 validate.py --compare` passes, so the environment is usable at `core_claim`.
+
 ## Remaining
 
 - **Optional extension**: Add larger order-count or constellation-count scalability runs from the paper
