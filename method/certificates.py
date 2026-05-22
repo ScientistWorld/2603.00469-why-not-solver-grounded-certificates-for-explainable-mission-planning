@@ -175,12 +175,16 @@ class CertificateExtractor:
 
             if test_model is not None:
                 result = test_model.solve(time_limit_s=5.0)
-                if result.status in ("OPTIMAL", "FEASIBLE"):
-                    # Constraint is necessary, keep it
-                    pass
-                else:
-                    # Constraint is redundant, remove it
+                if result.status == "INFEASIBLE":
+                    # Constraint is redundant for this infeasibility and can be
+                    # deleted. Unknown/time-limited subset solves are kept
+                    # conservatively so extraction does not fabricate an IIS.
                     remaining.discard(c.cid)
+                else:
+                    # Feasible means the constraint is necessary. UNKNOWN,
+                    # MODEL_INVALID, or any other status is treated as
+                    # inconclusive and the constraint is retained.
+                    pass
             else:
                 # Couldn't build partial model, keep constraint
                 pass

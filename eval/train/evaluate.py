@@ -17,6 +17,23 @@ from typing import Any
 
 SLICE_NAME = "train"
 OUTPUT_NAME = "scores_train.json"
+BASELINE_REASON_TO_TAG = {
+    "NO_DOWNLINK": "DOWNLINK",
+    "DOWNLINK_CONFLICT": "DOWNLINK",
+    "STORAGE_OVERFLOW": "STORAGE",
+    "TEMPORAL_CONFLICT": "TEMPORAL",
+    "CLOUD": "CLOUD",
+    "DEADLINE": "DEADLINE",
+}
+
+
+def normalize_baseline_reasons(reasons: list[str]) -> list[str]:
+    normalized = []
+    for reason in reasons:
+        tag = BASELINE_REASON_TO_TAG.get(reason, reason)
+        if tag not in normalized:
+            normalized.append(tag)
+    return normalized
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -150,7 +167,7 @@ def aggregate_baseline(results: dict[str, Any]) -> dict[str, float]:
         for oid, baseline_data in zip([oid for oid in selected_ids if oid in per_order], selected):
             cert_data = cert_per_order.get(oid, {})
             cert_kinds = set(cert_data.get("constraint_kinds", []))
-            baseline_kinds = set(baseline_data.get("blocking_reasons", []))
+            baseline_kinds = set(normalize_baseline_reasons(baseline_data.get("blocking_reasons", [])))
             total_attributions += len(baseline_kinds)
             extras = baseline_kinds - cert_kinds
             if extras:

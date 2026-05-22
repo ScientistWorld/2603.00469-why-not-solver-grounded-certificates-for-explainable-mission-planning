@@ -27,6 +27,26 @@ from method.certificates import CertificateExtractor, run_certificates_on_instan
 from method.baseline_explainer import PostHocExplainer, run_baseline_on_instance
 
 
+BASELINE_REASON_TO_TAG = {
+    "NO_DOWNLINK": "DOWNLINK",
+    "DOWNLINK_CONFLICT": "DOWNLINK",
+    "STORAGE_OVERFLOW": "STORAGE",
+    "TEMPORAL_CONFLICT": "TEMPORAL",
+    "CLOUD": "CLOUD",
+    "DEADLINE": "DEADLINE",
+}
+
+
+def normalize_baseline_reasons(reasons: list[str]) -> list[str]:
+    """Map post-hoc reason labels onto the certificate semantic taxonomy."""
+    normalized = []
+    for reason in reasons:
+        tag = BASELINE_REASON_TO_TAG.get(reason, reason)
+        if tag not in normalized:
+            normalized.append(tag)
+    return normalized
+
+
 def run_test_instance(
     passes_path: Path = None,
     output_dir: Path = None,
@@ -296,6 +316,7 @@ def run_test_instance(
                 rejected_orders=base_result.rejected_orders, base_result=base_result,
             )
             baseline_explanations = baseline_results["explanations"]
+            baseline_per_order = {}
 
             non_causal_count = 0
             non_causal_attributions = 0
@@ -310,7 +331,15 @@ def run_test_instance(
                 baseline_exp = baseline_explanations.get(oid)
                 if baseline_exp is None:
                     continue
-                baseline_kinds = set(baseline_exp.blocking_reasons)
+                normalized_reasons = normalize_baseline_reasons(baseline_exp.blocking_reasons)
+                baseline_per_order[oid] = {
+                    "case": baseline_exp.case,
+                    "blocking_reasons": normalized_reasons,
+                    "raw_blocking_reasons": baseline_exp.blocking_reasons,
+                    "selected_candidate": baseline_exp.selected_candidate,
+                    "all_candidates": baseline_exp.all_candidates,
+                }
+                baseline_kinds = set(normalized_reasons)
                 total_baseline_attributions += len(baseline_kinds)
 
                 if len(cert_kinds) > 1:
@@ -337,6 +366,7 @@ def run_test_instance(
                     if conjunction_orders else 0
                 ),
                 "conjunction_orders_count": len(conjunction_orders),
+                "per_order": baseline_per_order,
             }
         except Exception as e:
             print(f"  Baseline evaluation failed: {e}")
@@ -378,6 +408,7 @@ def results_to_scores(results: dict) -> dict:
     cert = results.get("certificates", {})
     baseline = results.get("baseline", {})
     timing = results.get("timing", {})
+    scheduling = results.get("scheduling", {})
 
     soundness_ratio = (
         cert.get("soundness_checks_passed", 0) / cert.get("soundness_checks_total", 1)
@@ -391,6 +422,10 @@ def results_to_scores(results: dict) -> dict:
     non_causal_fraction = baseline.get("non_causal_attribution_fraction")
     if non_causal_fraction is None:
         non_causal_fraction = baseline.get("non_causal_attribution_rate", 0.0)
+    rejected_count = len(scheduling.get("rejected_orders", []))
+    infeasible_count = float(cert.get("infeasible", 0))
+    conjunction_count = float(baseline.get("conjunction_orders_count", 0.0))
+    incomplete_rate = baseline.get("incomplete_conjunction_rate", 0.0)
 
     scores = {
         "experiments": {
@@ -402,21 +437,30 @@ def results_to_scores(results: dict) -> dict:
                     "core_size_avg": cert.get("core_size_avg", 0.0),
                     "core_size_median": cert.get("core_size_median", 0.0),
                     "core_size_max": cert.get("core_size_max", 0.0),
-                    "infeasibility_certificates": float(cert.get("infeasible", 0)),
+                    "infeasibility_certificates": infeasible_count,
+                    "rejected_order_coverage_ratio": (
+                        infeasible_count / rejected_count if rejected_count else 0.0
+                    ),
+                    "selected_rejected_orders": float(rejected_count),
                 },
             },
             "baseline_failures": {
                 "posthoc_baseline": {
                     "non_causal_attribution_rate": baseline.get("non_causal_attribution_rate", 0.0),
                     "non_causal_attribution_fraction": non_causal_fraction,
-                    "conjunction_orders": float(baseline.get("conjunction_orders_count", 0.0)),
-                    "incomplete_conjunction_rate": baseline.get("incomplete_conjunction_rate", 0.0),
+                    "conjunction_orders": conjunction_count,
+                    "incomplete_conjunction_rate": incomplete_rate,
+                    "missed_conjunction_burden": (
+                        conjunction_count * incomplete_rate / rejected_count
+                        if rejected_count else 0.0
+                    ),
                 },
                 "certificate_method": {
                     "non_causal_attribution_rate": 0.0,
                     "non_causal_attribution_fraction": 0.0,
-                    "conjunction_orders": float(baseline.get("conjunction_orders_count", 0.0)),
+                    "conjunction_orders": conjunction_count,
                     "incomplete_conjunction_rate": 0.0,
+                    "missed_conjunction_burden": 0.0,
                 },
             },
             "test_instance_timing": {

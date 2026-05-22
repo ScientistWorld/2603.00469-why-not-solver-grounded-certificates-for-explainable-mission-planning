@@ -15,14 +15,14 @@ import sys
 sys.path.insert(0, '/home/user')
 import json
 from data.scenario import create_svalbard_scenario
-from data.passes import generate_passes_for_scenario
+from data.geometric_passes import generate_geometric_passes
 from method.scheduling_model import SchedulingModel
 from method.baseline_explainer import run_baseline_on_instance
 
 scenario = create_svalbard_scenario()
 params = scenario['parameters']
 orders = scenario['orders']
-passes = generate_passes_for_scenario(scenario)
+passes = generate_geometric_passes(scenario, params)
 
 # Solve base model
 base_model = SchedulingModel(orders, passes, params, log_search=False)

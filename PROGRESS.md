@@ -33,6 +33,8 @@ Audit follow-up 2026-05-22 03:14 UTC: tightened two issues before close-out. The
 
 Final audit rerun 2026-05-22 03:18 UTC: CPU job `9ff4d61d-969` completed successfully with the tightened objective and scoring contract. The regenerated artifacts report 34/34 per-cited-constraint soundness checks, 9/9 counterfactual validity, stability Jaccard 1.0, average core size 3.78, and 100% post-hoc baseline failure on conjunction cases. `python3 validate.py --compare` passes, so the environment is usable at `core_claim`.
 
+Audit follow-up 2026-05-22 03:41 UTC: fixed baseline/certificate cause comparison to normalize labels such as `NO_DOWNLINK` to `DOWNLINK` and `STORAGE_OVERFLOW` to `STORAGE` before scoring. The method artifact now records per-order baseline explanations for split evaluators. MIS extraction also now retains a constraint when a subset solve returns `UNKNOWN` or another inconclusive status, instead of treating that as proof of infeasibility. A CPU test rerun is being submitted to regenerate artifacts after these changes.
+
 ## Remaining
 
 - **Optional extension**: Add larger order-count or constellation-count scalability runs from the paper
@@ -44,6 +46,7 @@ Final audit rerun 2026-05-22 03:18 UTC: CPU job `9ff4d61d-969` completed success
 - Previous scores showed huge cores and failed counterfactuals, indicating the MIS logic was wrong. Fixed to perform deletion over the full augmented constraint set.
 - Skyfield propagation can require runtime support files, so the first repaired job uses the deterministic geometric pass generator on compute nodes.
 - The post-hoc baseline non-causal rate is higher than the paper's 28.6% because the scaled sparse instance gives the baseline fewer benign candidate alternatives. The critical conjunction failure reproduces exactly at 100%.
+- Previous baseline-failure scoring compared raw baseline labels against certificate tags. Fixed on 2026-05-22 by normalizing baseline labels before comparison and writing per-order baseline records.
 
 ## Deviations from Paper
 

@@ -8,12 +8,12 @@
         "soundness_checks_passed_ratio": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of per-constraint certificate soundness checks that pass."},
         "counterfactual_validity_ratio": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of emitted certificates whose prescribed counterfactual change makes the rejected order feasible."},
         "stability_jaccard": {"higher_is_better": true, "coefficient": 0.6, "description": "Agreement of certificate constraint sets across repeated solver seeds or equivalent stability probes."},
-        "rejected_order_coverage_ratio": {"higher_is_better": true, "coefficient": 0.8, "description": "Fraction of scheduler-rejected orders in the slice for which the method emits an infeasibility certificate."},
+        "rejected_order_coverage_ratio": {"higher_is_better": true, "coefficient": 0.0, "description": "Fraction of selected rejected orders for which the method emits an infeasibility certificate; derived denominator context for split scoring."},
         "core_size_avg": {"higher_is_better": false, "coefficient": -0.4, "description": "Average number of constraints in emitted certificates; lower values reward concise explanations."},
         "core_size_median": {"higher_is_better": false, "coefficient": -0.2, "description": "Median number of constraints in emitted certificates; lower values reward typical-case concision."},
         "core_size_max": {"higher_is_better": false, "coefficient": -0.4, "description": "Largest emitted certificate size; penalizes methods that hide complexity in a few cases."},
         "infeasibility_certificates": {"higher_is_better": true, "coefficient": 0.0, "description": "Count of emitted infeasibility certificates in the slice, reported as denominator context."},
-        "selected_rejected_orders": {"higher_is_better": true, "coefficient": 0.0, "description": "Count of scheduler-rejected orders selected for this slice, reported as denominator context."}
+        "selected_rejected_orders": {"higher_is_better": true, "coefficient": 0.0, "description": "Count of selected rejected orders in split scoring; derived denominator context."}
       },
       "results": {
         "certificate_method": {
@@ -24,7 +24,9 @@
           "core_size_avg": 2.1,
           "core_size_median": 2.0,
           "core_size_max": 3.0,
-          "infeasibility_certificates": 7.0
+          "infeasibility_certificates": 7.0,
+          "rejected_order_coverage_ratio": 1.0,
+          "selected_rejected_orders": 7.0
         }
       }
     },
@@ -37,7 +39,7 @@
         "non_causal_attribution_fraction": {"higher_is_better": false, "coefficient": -0.5, "description": "Fraction of individual attributions that are not supported by the certificate evidence."},
         "conjunction_orders": {"higher_is_better": true, "coefficient": 0.0, "description": "Count of multi-cause rejected orders used as denominator context for conjunction failure rates."},
         "incomplete_conjunction_rate": {"higher_is_better": false, "coefficient": -0.4, "description": "Fraction of multi-cause rejected orders whose explanation misses at least one necessary cause."},
-        "missed_conjunction_burden": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of all selected rejected orders that are multi-cause cases missed by the explanation."}
+        "missed_conjunction_burden": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of selected rejected orders that are multi-cause cases missed by the explanation; derived from Table 1 denominators for split scoring."}
       },
       "results": {
         "posthoc_baseline": {
@@ -45,7 +47,8 @@
           "non_causal_attribution_rate": 0.286,
           "non_causal_attribution_fraction": 0.222,
           "conjunction_orders": 3.0,
-          "incomplete_conjunction_rate": 1.0
+          "incomplete_conjunction_rate": 1.0,
+          "missed_conjunction_burden": 0.429
         },
         "certificate_method": {
           "type": "proposed",

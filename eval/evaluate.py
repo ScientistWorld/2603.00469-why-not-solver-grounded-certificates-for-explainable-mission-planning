@@ -24,6 +24,7 @@ def load_results(path: Path) -> dict:
 def results_to_scores(results: dict) -> dict:
     cert = results.get("certificates", {})
     baseline = results.get("baseline", {})
+    scheduling = results.get("scheduling", {})
     sound_total = cert.get("soundness_checks_total", 0)
     cf_total = cert.get("counterfactual_total", 0)
     soundness_ratio = cert.get("soundness_checks_passed", 0) / sound_total if sound_total else 0.0
@@ -33,6 +34,10 @@ def results_to_scores(results: dict) -> dict:
         # Older method artifacts predate attribution-level counters. Fall back
         # to the order-level rate instead of reporting an artificial perfect 0.
         non_causal_fraction = baseline.get("non_causal_attribution_rate", 0.0)
+    rejected_count = len(scheduling.get("rejected_orders", []))
+    infeasible_count = float(cert.get("infeasible", 0))
+    conjunction_count = float(baseline.get("conjunction_orders_count", 0.0))
+    incomplete_rate = baseline.get("incomplete_conjunction_rate", 0.0)
 
     return {
         "experiments": {
@@ -45,7 +50,11 @@ def results_to_scores(results: dict) -> dict:
                         "core_size_avg": cert.get("core_size_avg", 0.0),
                         "core_size_median": cert.get("core_size_median", 0.0),
                         "core_size_max": cert.get("core_size_max", 0.0),
-                        "infeasibility_certificates": float(cert.get("infeasible", 0)),
+                        "infeasibility_certificates": infeasible_count,
+                        "rejected_order_coverage_ratio": (
+                            infeasible_count / rejected_count if rejected_count else 0.0
+                        ),
+                        "selected_rejected_orders": float(rejected_count),
                     }
                 }
             },
@@ -54,14 +63,19 @@ def results_to_scores(results: dict) -> dict:
                     "posthoc_baseline": {
                         "non_causal_attribution_rate": baseline.get("non_causal_attribution_rate", 0.0),
                         "non_causal_attribution_fraction": non_causal_fraction,
-                        "conjunction_orders": float(baseline.get("conjunction_orders_count", 0.0)),
-                        "incomplete_conjunction_rate": baseline.get("incomplete_conjunction_rate", 0.0),
+                        "conjunction_orders": conjunction_count,
+                        "incomplete_conjunction_rate": incomplete_rate,
+                        "missed_conjunction_burden": (
+                            conjunction_count * incomplete_rate / rejected_count
+                            if rejected_count else 0.0
+                        ),
                     },
                     "certificate_method": {
                         "non_causal_attribution_rate": 0.0,
                         "non_causal_attribution_fraction": 0.0,
-                        "conjunction_orders": float(baseline.get("conjunction_orders_count", 0.0)),
+                        "conjunction_orders": conjunction_count,
                         "incomplete_conjunction_rate": 0.0,
+                        "missed_conjunction_burden": 0.0,
                     },
                 }
             },

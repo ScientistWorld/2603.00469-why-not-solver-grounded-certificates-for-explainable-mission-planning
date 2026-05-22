@@ -17,3 +17,8 @@
 - CPU test job `9ff4d61d-969` completed successfully with the current code.
 - Regenerated artifacts report 34/34 per-cited-constraint soundness checks, 9/9 counterfactual validity, stability Jaccard 1.0, and 100% post-hoc baseline failure on conjunction cases.
 - Core claim remains reproduced; no additional job is needed for the minimum reusable environment.
+
+### [2026-05-22 03:41] - core_claim
+- Fixed an audit issue in baseline scoring by normalizing post-hoc reason labels onto the certificate semantic taxonomy before comparing causes.
+- Made MIS deletion conservative on `UNKNOWN` or invalid subset solves so time limits cannot incorrectly remove constraints.
+- Submitting a CPU test rerun to regenerate method and scoring artifacts with these fixes.
