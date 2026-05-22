@@ -2,16 +2,18 @@
   "experiments": {
     "svalbard_correctness": {
       "description": "Main correctness evaluation on Svalbard test instance (3 satellites, 1 ground station, 10 orders, 12-hour window). Certificate-based method achieves perfect soundness, counterfactual validity, and stability.",
-      "weight": 0.7,
+      "weight": 0.8,
       "primary_metric": "soundness_checks_passed_ratio",
       "metrics": {
-        "soundness_checks_passed_ratio": {"higher_is_better": true, "coefficient": 1.0},
-        "counterfactual_validity_ratio": {"higher_is_better": true, "coefficient": 1.0},
-        "stability_jaccard": {"higher_is_better": true, "coefficient": 1.0},
-        "core_size_avg": {"higher_is_better": false, "coefficient": -0.5},
-        "core_size_median": {"higher_is_better": false, "coefficient": -0.5},
-        "core_size_max": {"higher_is_better": false, "coefficient": -0.5},
-        "infeasibility_certificates": {"higher_is_better": true, "coefficient": 0.0}
+        "soundness_checks_passed_ratio": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of per-constraint certificate soundness checks that pass."},
+        "counterfactual_validity_ratio": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of emitted certificates whose prescribed counterfactual change makes the rejected order feasible."},
+        "stability_jaccard": {"higher_is_better": true, "coefficient": 0.6, "description": "Agreement of certificate constraint sets across repeated solver seeds or equivalent stability probes."},
+        "rejected_order_coverage_ratio": {"higher_is_better": true, "coefficient": 0.8, "description": "Fraction of scheduler-rejected orders in the slice for which the method emits an infeasibility certificate."},
+        "core_size_avg": {"higher_is_better": false, "coefficient": -0.4, "description": "Average number of constraints in emitted certificates; lower values reward concise explanations."},
+        "core_size_median": {"higher_is_better": false, "coefficient": -0.2, "description": "Median number of constraints in emitted certificates; lower values reward typical-case concision."},
+        "core_size_max": {"higher_is_better": false, "coefficient": -0.4, "description": "Largest emitted certificate size; penalizes methods that hide complexity in a few cases."},
+        "infeasibility_certificates": {"higher_is_better": true, "coefficient": 0.0, "description": "Count of emitted infeasibility certificates in the slice, reported as denominator context."},
+        "selected_rejected_orders": {"higher_is_better": true, "coefficient": 0.0, "description": "Count of scheduler-rejected orders selected for this slice, reported as denominator context."}
       },
       "results": {
         "certificate_method": {
@@ -28,13 +30,13 @@
     },
     "baseline_failures": {
       "description": "Post-hoc baseline failure modes compared to certificate ground truth. Baseline cannot reason about joint constraint structure.",
-      "weight": 0.3,
+      "weight": 0.2,
       "primary_metric": "incomplete_conjunction_rate",
       "metrics": {
-        "non_causal_attribution_rate": {"higher_is_better": false, "coefficient": -1.0},
-        "non_causal_attribution_fraction": {"higher_is_better": false, "coefficient": -0.5},
-        "conjunction_orders": {"higher_is_better": true, "coefficient": 0.0},
-        "incomplete_conjunction_rate": {"higher_is_better": false, "coefficient": -1.0}
+        "non_causal_attribution_rate": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of orders whose explanation includes at least one attribution not supported by the certificate evidence."},
+        "non_causal_attribution_fraction": {"higher_is_better": false, "coefficient": -0.5, "description": "Fraction of individual attributions that are not supported by the certificate evidence."},
+        "conjunction_orders": {"higher_is_better": true, "coefficient": 0.0, "description": "Count of multi-cause rejected orders used as denominator context for conjunction failure rates."},
+        "incomplete_conjunction_rate": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of multi-cause rejected orders whose explanation misses at least one necessary cause."}
       },
       "results": {
         "posthoc_baseline": {

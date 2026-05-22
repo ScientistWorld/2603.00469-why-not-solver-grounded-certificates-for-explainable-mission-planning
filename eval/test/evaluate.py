@@ -64,9 +64,10 @@ def method_name_for(path: Path, artifact: dict[str, Any]) -> str:
     return path.stem
 
 
-def ordered_slice_ids(per_order: dict[str, Any]) -> list[str]:
-    """Deterministically select the held-out half of rejected-order records."""
-    order_ids = sorted(per_order)
+def ordered_slice_ids(results: dict[str, Any], per_order: dict[str, Any]) -> list[str]:
+    """Deterministically select the held-out half of scheduler-rejected orders."""
+    rejected_orders = results.get("scheduling", {}).get("rejected_orders")
+    order_ids = sorted(rejected_orders) if rejected_orders else sorted(per_order)
     if not order_ids:
         return []
     return [oid for idx, oid in enumerate(order_ids) if idx % 2 == 1]
@@ -89,8 +90,12 @@ def soundness_counts(cert_data: dict[str, Any]) -> tuple[int, int]:
 def aggregate_certificates(results: dict[str, Any]) -> dict[str, float]:
     cert = results.get("certificates", {})
     per_order = cert.get("per_order", {})
-    selected_ids = ordered_slice_ids(per_order)
-    selected = [per_order[oid] for oid in selected_ids if per_order.get(oid, {}).get("case") == "infeasible"]
+    selected_ids = ordered_slice_ids(results, per_order)
+    selected = [
+        per_order[oid]
+        for oid in selected_ids
+        if per_order.get(oid, {}).get("case") == "infeasible"
+    ]
 
     sound_passed = 0
     sound_total = 0
@@ -124,6 +129,8 @@ def aggregate_certificates(results: dict[str, Any]) -> dict[str, float]:
         "core_size_median": float(median(core_sizes)) if core_sizes else 0.0,
         "core_size_max": max(core_sizes) if core_sizes else 0.0,
         "infeasibility_certificates": float(len(selected)),
+        "rejected_order_coverage_ratio": len(selected) / len(selected_ids) if selected_ids else 0.0,
+        "selected_rejected_orders": float(len(selected_ids)),
     }
 
 
@@ -132,7 +139,7 @@ def aggregate_baseline(results: dict[str, Any]) -> dict[str, float]:
     baseline = results.get("baseline", {})
     per_order = baseline.get("per_order")
     cert_per_order = results.get("certificates", {}).get("per_order", {})
-    selected_ids = ordered_slice_ids(cert_per_order)
+    selected_ids = ordered_slice_ids(results, cert_per_order)
 
     if isinstance(per_order, dict):
         selected = [per_order[oid] for oid in selected_ids if oid in per_order]
