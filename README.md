@@ -397,6 +397,30 @@ Run the post-hoc baseline on the same instance. Compare its explanations against
 
 </details>
 
+### Iteration 7: gpt-5.5 (packager)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 2m | **GPU**: 0.0h
+- **Jobs**: 14 total (13 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-22 03:14] - core_claim
+- Verified the implemented CP-SAT integrated EO scheduling model, semantic constraint tags, deletion-based MIS extraction, counterfactual re-solving, stability checks, and post-hoc baseline comparison.
+- Latest completed compute job `c2ee3010-48c` ran `scripts/run.sh` successfully with 24 generated passes, 1 scheduled order, 9 rejected orders, and 9 infeasibility certificates.
+- Reproduced the paper's central claim on the structured Svalbard instance: certificate explanations passed soundness, counterfactual validity, and stability checks, while the post-hoc baseline missed all multi-cause conjunction cases.
+
+### [2026-05-22 03:14] - core_claim
+- Added audit fixes for the latency objective term, per-cited-constraint soundness aggregation, and context-only count metrics.
+- Submitting a CPU test rerun to regenerate artifacts with these fixes while preserving the already reached `core_claim` milestone.
+
+### [2026-05-22 03:18] - core_claim
+- CPU test job `9ff4d61d-969` completed successfully with the current code.
+- Regenerated artifacts report 34/34 per-cited-constraint soundness checks, 9/9 counterfactual validity, stability Jaccard 1.0, and 100% post-hoc baseline failure on conjunction cases.
+- Core claim remains reproduced; no additional job is needed for the minimum reusable environment.
+
+</details>
+
 
 ---
 
