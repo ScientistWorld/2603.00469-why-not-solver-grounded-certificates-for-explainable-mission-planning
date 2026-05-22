@@ -12,8 +12,3 @@ across solver seeds.
 Compares the explanation outputs against an optimizer-agnostic baseline on the
 same rejected orders, measuring whether the baseline adds non-causal reasons or
 misses necessary multi-cause diagnoses.
-
-## test_instance_timing
-
-Records the practical cost of solving the small Svalbard instance, extracting
-explanations, and running offline validation checks.

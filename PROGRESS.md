@@ -21,6 +21,8 @@ Current `scoring/scores.json` summary:
 - `baseline_failures/posthoc_baseline`: non-causal attribution 1.0, incomplete conjunction 1.0
 - `baseline_failures/certificate_method`: non-causal attribution 0.0, incomplete conjunction 0.0
 
+The scoring contract ranks the baseline comparison by incomplete conjunction rate, the paper's central multi-cause failure mode. Wall-clock timing and scalability values are documented as paper context but excluded from `reference.json`/`scores.json` because hardware-dependent runtime is not a valid optimization target for the gym.
+
 ## Remaining
 
 - **Optional extension**: Add larger order-count or constellation-count scalability runs from the paper

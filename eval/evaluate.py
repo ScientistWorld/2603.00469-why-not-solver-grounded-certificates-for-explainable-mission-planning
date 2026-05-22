@@ -24,8 +24,6 @@ def load_results(path: Path) -> dict:
 def results_to_scores(results: dict) -> dict:
     cert = results.get("certificates", {})
     baseline = results.get("baseline", {})
-    timing = results.get("timing", {})
-
     sound_total = cert.get("soundness_checks_total", 0)
     cf_total = cert.get("counterfactual_total", 0)
     soundness_ratio = cert.get("soundness_checks_passed", 0) / sound_total if sound_total else 0.0
@@ -56,16 +54,6 @@ def results_to_scores(results: dict) -> dict:
                         "non_causal_attribution_rate": 0.0,
                         "incomplete_conjunction_rate": 0.0,
                     },
-                }
-            },
-            "test_instance_timing": {
-                "results": {
-                    "certificate_method": {
-                        "scheduling_solve_ms": timing.get("scheduling_solve_ms", 0.0),
-                        "certificate_extraction_ms": timing.get("certificate_extraction_ms", 0.0),
-                        "soundness_verification_ms": cert.get("soundness_verification_ms", 0.0),
-                        "counterfactual_testing_ms": cert.get("counterfactual_testing_ms", 0.0),
-                    }
                 }
             },
         }

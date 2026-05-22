@@ -15,15 +15,6 @@ compact, actionable, and stable.
 Tests whether the certificate-producing system avoids the failure modes exhibited
 by an optimizer-agnostic schedule-state explainer on the same rejected orders.
 
-- **Metric**: `non_causal_attribution_rate` (lower is better)
-- **Constraint metric**: `incomplete_conjunction_rate` (lower is better)
-- **How to run**: `scripts/reproduce.sh`
-
-## Constraint: test_instance_timing
-
-Tracks computational overhead on the Svalbard evaluation instance without using
-hardware-dependent wall-clock speed as the main success criterion.
-
-- **Metric**: `certificate_extraction_ms` (lower is better, interpreted only as a rough practicality check)
-- **Additional metrics**: `scheduling_solve_ms`, `soundness_verification_ms`, and `counterfactual_testing_ms` (lower is better)
+- **Metric**: `incomplete_conjunction_rate` (lower is better)
+- **Additional metric**: `non_causal_attribution_rate` (lower is better; tracked as a secondary failure mode because it is sensitive to the scaled instance's candidate mix)
 - **How to run**: `scripts/reproduce.sh`

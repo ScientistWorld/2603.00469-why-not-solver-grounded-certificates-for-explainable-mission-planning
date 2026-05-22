@@ -3,4 +3,4 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 milestone: core_claim
-notes: "Core claim reproduced on the deterministic Svalbard instance: soundness 9/9, counterfactual validity 9/9, stability 1.0, four joint DOWNLINK+STORAGE certificates, and post-hoc baseline incomplete-conjunction rate 1.0."
+notes: "Validation fixed and passing. Core claim reproduced on the deterministic Svalbard instance: soundness 9/9, counterfactual validity 9/9, stability 1.0, four joint DOWNLINK+STORAGE certificates, and post-hoc baseline incomplete-conjunction rate 1.0."

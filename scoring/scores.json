@@ -24,16 +24,6 @@
           "incomplete_conjunction_rate": 0.0
         }
       }
-    },
-    "test_instance_timing": {
-      "results": {
-        "certificate_method": {
-          "scheduling_solve_ms": 101.12690925598145,
-          "certificate_extraction_ms": 22203.458309173584,
-          "soundness_verification_ms": 175.1575469970703,
-          "counterfactual_testing_ms": 48.828840255737305
-        }
-      }
     }
   }
 }
