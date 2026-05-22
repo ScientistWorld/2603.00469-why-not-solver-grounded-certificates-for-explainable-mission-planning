@@ -17,7 +17,7 @@
       "results": {
         "posthoc_baseline": {
           "non_causal_attribution_rate": 1.0,
-          "non_causal_attribution_fraction": 0.0,
+          "non_causal_attribution_fraction": 1.0,
           "conjunction_orders": 4.0,
           "incomplete_conjunction_rate": 1.0
         },

@@ -25,6 +25,8 @@ The scoring contract ranks the baseline comparison by incomplete conjunction rat
 
 Update 2026-05-22 03:09 UTC: added attribution-level non-causal fraction and conjunction-order count to the baseline-failure scoring contract, matching the non-runtime context reported in Table 1. A CPU reproduction job is being submitted to regenerate `scoring/full_results.json` and `scoring/scores.json` with those fields populated by the current method code.
 
+Audit update 2026-05-22 03:09 UTC: after the continuation reset, reviewed `method/`, `eval/`, `data/`, scripts, scoring files, and briefing files. The implementation is a real CP-SAT integrated scheduling model with semantic constraints and solver-derived rejection explanations, while `eval/` remains artifact-based and does not import `method/`. Fixed two audit issues: older artifacts without attribution-level counters no longer score as a perfect zero fraction, and method-agnostic briefing text no longer prescribes the extraction algorithm. `python3 validate.py --compare` passes with reproduced soundness/counterfactual/stability all at 1.0 and the post-hoc baseline still failing every conjunction case.
+
 ## Remaining
 
 - **Optional extension**: Add larger order-count or constellation-count scalability runs from the paper

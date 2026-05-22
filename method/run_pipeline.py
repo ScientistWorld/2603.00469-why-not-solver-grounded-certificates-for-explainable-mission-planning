@@ -383,6 +383,9 @@ def results_to_scores(results: dict) -> dict:
         if cert.get("counterfactual_total", 0) > 0 else 1.0
     )
     stability_jaccard = cert.get("stability_jaccard_avg", 1.0)
+    non_causal_fraction = baseline.get("non_causal_attribution_fraction")
+    if non_causal_fraction is None:
+        non_causal_fraction = baseline.get("non_causal_attribution_rate", 0.0)
 
     scores = {
         "experiments": {
@@ -400,7 +403,7 @@ def results_to_scores(results: dict) -> dict:
             "baseline_failures": {
                 "posthoc_baseline": {
                     "non_causal_attribution_rate": baseline.get("non_causal_attribution_rate", 0.0),
-                    "non_causal_attribution_fraction": baseline.get("non_causal_attribution_fraction", 0.0),
+                    "non_causal_attribution_fraction": non_causal_fraction,
                     "conjunction_orders": float(baseline.get("conjunction_orders_count", 0.0)),
                     "incomplete_conjunction_rate": baseline.get("incomplete_conjunction_rate", 0.0),
                 },

@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
 milestone: core_claim
-notes: "CPU reproduction job: regenerate deterministic Svalbard passes, run CP-SAT scheduler, deletion-based MIS certificates, baseline comparison, and scores with added Table 1 context metrics."
+notes: "Audit complete after reset. Fixed stale attribution-fraction fallback and method-agnostic briefing leakage; standalone evaluation and validate.py --compare pass with the core claim reproduced."

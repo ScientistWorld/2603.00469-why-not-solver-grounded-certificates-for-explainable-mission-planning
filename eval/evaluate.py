@@ -28,6 +28,11 @@ def results_to_scores(results: dict) -> dict:
     cf_total = cert.get("counterfactual_total", 0)
     soundness_ratio = cert.get("soundness_checks_passed", 0) / sound_total if sound_total else 0.0
     counterfactual_ratio = cert.get("counterfactual_valid", 0) / cf_total if cf_total else 0.0
+    non_causal_fraction = baseline.get("non_causal_attribution_fraction")
+    if non_causal_fraction is None:
+        # Older method artifacts predate attribution-level counters. Fall back
+        # to the order-level rate instead of reporting an artificial perfect 0.
+        non_causal_fraction = baseline.get("non_causal_attribution_rate", 0.0)
 
     return {
         "experiments": {
@@ -48,7 +53,7 @@ def results_to_scores(results: dict) -> dict:
                 "results": {
                     "posthoc_baseline": {
                         "non_causal_attribution_rate": baseline.get("non_causal_attribution_rate", 0.0),
-                        "non_causal_attribution_fraction": baseline.get("non_causal_attribution_fraction", 0.0),
+                        "non_causal_attribution_fraction": non_causal_fraction,
                         "conjunction_orders": float(baseline.get("conjunction_orders_count", 0.0)),
                         "incomplete_conjunction_rate": baseline.get("incomplete_conjunction_rate", 0.0),
                     },

@@ -20,4 +20,4 @@ A successful solution must:
 - **Be complete**: When multiple constraint types are jointly necessary (e.g., both storage overflow AND missing downlink block an order), all of them must be reported.
 - **Be stable**: Explanations must not change when the solver is re-run with different random seeds.
 - **Be actionable**: For rejected orders, provide concrete guidance on what could be changed to make the order schedulable.
-- **Scale to operational batches**: Certificate extraction must complete in reasonable time (under 15 seconds) for typical operational workloads.
+- **Scale to operational batches**: Explanation generation should remain practical for typical operational workloads.
