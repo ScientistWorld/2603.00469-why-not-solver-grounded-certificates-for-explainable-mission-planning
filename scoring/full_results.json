@@ -19,7 +19,7 @@
     "total_passes": 24,
     "imaging_passes": 20,
     "downlink_passes": 4,
-    "time_ms": 1.6634464263916016,
+    "time_ms": 1.1076927185058594,
     "S1_imaging": 5,
     "S1_downlink": 0,
     "S2_imaging": 5,
@@ -30,7 +30,7 @@
   "scheduling": {
     "status": "OPTIMAL",
     "objective_value": 1201.0,
-    "solve_time_ms": 107.24306106567383,
+    "solve_time_ms": 198.88734817504883,
     "scheduled_orders": [
       "ORD-10"
     ],
@@ -61,11 +61,11 @@
     "total": 9,
     "infeasible": 9,
     "optimality_tradeoff": 0,
-    "extraction_time_ms": 32534.80815887451,
+    "extraction_time_ms": 31467.35405921936,
     "per_order": {
       "ORD-01": {
         "case": "infeasible",
-        "extraction_time_ms": 359.10606384277344,
+        "extraction_time_ms": 369.7857856750488,
         "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
@@ -94,7 +94,7 @@
       },
       "ORD-02": {
         "case": "infeasible",
-        "extraction_time_ms": 384.48452949523926,
+        "extraction_time_ms": 368.0546283721924,
         "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
@@ -123,7 +123,7 @@
       },
       "ORD-03": {
         "case": "infeasible",
-        "extraction_time_ms": 367.9542541503906,
+        "extraction_time_ms": 366.1215305328369,
         "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
@@ -152,7 +152,7 @@
       },
       "ORD-04": {
         "case": "infeasible",
-        "extraction_time_ms": 363.50321769714355,
+        "extraction_time_ms": 366.8191432952881,
         "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
@@ -181,7 +181,7 @@
       },
       "ORD-05": {
         "case": "infeasible",
-        "extraction_time_ms": 441.0817623138428,
+        "extraction_time_ms": 369.16232109069824,
         "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
@@ -210,11 +210,11 @@
       },
       "ORD-06": {
         "case": "infeasible",
-        "extraction_time_ms": 467.39673614501953,
+        "extraction_time_ms": 396.9886302947998,
         "n_constraints": 6,
         "constraint_kinds": [
-          "STORAGE",
-          "DOWNLINK"
+          "DOWNLINK",
+          "STORAGE"
         ],
         "soundness": true,
         "soundness_checks": [
@@ -264,11 +264,11 @@
       },
       "ORD-07": {
         "case": "infeasible",
-        "extraction_time_ms": 420.99738121032715,
+        "extraction_time_ms": 404.6330451965332,
         "n_constraints": 6,
         "constraint_kinds": [
-          "STORAGE",
-          "DOWNLINK"
+          "DOWNLINK",
+          "STORAGE"
         ],
         "soundness": true,
         "soundness_checks": [
@@ -318,11 +318,11 @@
       },
       "ORD-08": {
         "case": "infeasible",
-        "extraction_time_ms": 426.1300563812256,
+        "extraction_time_ms": 402.1899700164795,
         "n_constraints": 6,
         "constraint_kinds": [
-          "STORAGE",
-          "DOWNLINK"
+          "DOWNLINK",
+          "STORAGE"
         ],
         "soundness": true,
         "soundness_checks": [
@@ -372,11 +372,11 @@
       },
       "ORD-09": {
         "case": "infeasible",
-        "extraction_time_ms": 419.34704780578613,
+        "extraction_time_ms": 417.10448265075684,
         "n_constraints": 6,
         "constraint_kinds": [
-          "STORAGE",
-          "DOWNLINK"
+          "DOWNLINK",
+          "STORAGE"
         ],
         "soundness": true,
         "soundness_checks": [
@@ -432,25 +432,170 @@
     "soundness_checks_total": 34,
     "counterfactual_valid": 9,
     "counterfactual_total": 9,
-    "soundness_verification_ms": 190.5372142791748,
-    "counterfactual_testing_ms": 56.32829666137695,
+    "soundness_verification_ms": 230.59558868408203,
+    "counterfactual_testing_ms": 75.16074180603027,
     "stability_jaccard_avg": 1.0
   },
   "baseline": {
     "non_causal_attribution_count": 9,
     "non_causal_attribution_rate": 1.0,
-    "non_causal_attributions": 18,
+    "non_causal_attributions": 9,
     "total_baseline_attributions": 18,
-    "non_causal_attribution_fraction": 1.0,
+    "non_causal_attribution_fraction": 0.5,
     "incomplete_conjunction_count": 4,
     "incomplete_conjunction_rate": 1.0,
-    "conjunction_orders_count": 4
+    "conjunction_orders_count": 4,
+    "per_order": {
+      "ORD-01": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P011",
+        "all_candidates": [
+          "P011"
+        ]
+      },
+      "ORD-02": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P012",
+        "all_candidates": [
+          "P012"
+        ]
+      },
+      "ORD-03": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P013",
+        "all_candidates": [
+          "P013"
+        ]
+      },
+      "ORD-04": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P014",
+        "all_candidates": [
+          "P014"
+        ]
+      },
+      "ORD-05": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P015",
+        "all_candidates": [
+          "P015"
+        ]
+      },
+      "ORD-06": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P016",
+        "all_candidates": [
+          "P001",
+          "P006",
+          "P016"
+        ]
+      },
+      "ORD-07": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P017",
+        "all_candidates": [
+          "P002",
+          "P007",
+          "P017"
+        ]
+      },
+      "ORD-08": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P018",
+        "all_candidates": [
+          "P003",
+          "P008",
+          "P018"
+        ]
+      },
+      "ORD-09": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P019",
+        "all_candidates": [
+          "P004",
+          "P009",
+          "P019"
+        ]
+      }
+    }
   },
   "evaluation": {},
   "timing": {
-    "pass_generation_ms": 1.6634464263916016,
-    "scheduling_solve_ms": 107.24306106567383,
-    "certificate_extraction_ms": 32534.80815887451,
-    "total_ms": 32643.714666366577
+    "pass_generation_ms": 1.1076927185058594,
+    "scheduling_solve_ms": 198.88734817504883,
+    "certificate_extraction_ms": 31467.35405921936,
+    "total_ms": 31667.349100112915
   }
 }

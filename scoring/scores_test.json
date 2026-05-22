@@ -8,7 +8,7 @@
       "certificate_method": "/home/user/scoring/full_results.json"
     },
     "artifact_digests": {
-      "certificate_method": "21b0c03ea9a7be8b"
+      "certificate_method": "0d251f1e5ddd2253"
     }
   },
   "experiments": {
@@ -38,7 +38,7 @@
         },
         "posthoc_baseline": {
           "non_causal_attribution_rate": 1.0,
-          "non_causal_attribution_fraction": 1.0,
+          "non_causal_attribution_fraction": 0.5,
           "conjunction_orders": 2.0,
           "incomplete_conjunction_rate": 1.0,
           "missed_conjunction_burden": 0.5
