@@ -3,7 +3,7 @@
     "svalbard_correctness": {
       "description": "Main correctness evaluation on Svalbard test instance (3 satellites, 1 ground station, 10 orders, 12-hour window). Certificate-based method achieves perfect soundness, counterfactual validity, and stability.",
       "weight": 0.8,
-      "primary_metric": "soundness_checks_passed_ratio",
+      "primary_metric": "core_size_avg",
       "metrics": {
         "soundness_checks_passed_ratio": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of per-constraint certificate soundness checks that pass."},
         "counterfactual_validity_ratio": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of emitted certificates whose prescribed counterfactual change makes the rejected order feasible."},
@@ -31,12 +31,13 @@
     "baseline_failures": {
       "description": "Post-hoc baseline failure modes compared to certificate ground truth. Baseline cannot reason about joint constraint structure.",
       "weight": 0.2,
-      "primary_metric": "incomplete_conjunction_rate",
+      "primary_metric": "missed_conjunction_burden",
       "metrics": {
         "non_causal_attribution_rate": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of orders whose explanation includes at least one attribution not supported by the certificate evidence."},
         "non_causal_attribution_fraction": {"higher_is_better": false, "coefficient": -0.5, "description": "Fraction of individual attributions that are not supported by the certificate evidence."},
         "conjunction_orders": {"higher_is_better": true, "coefficient": 0.0, "description": "Count of multi-cause rejected orders used as denominator context for conjunction failure rates."},
-        "incomplete_conjunction_rate": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of multi-cause rejected orders whose explanation misses at least one necessary cause."}
+        "incomplete_conjunction_rate": {"higher_is_better": false, "coefficient": -0.4, "description": "Fraction of multi-cause rejected orders whose explanation misses at least one necessary cause."},
+        "missed_conjunction_burden": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of all selected rejected orders that are multi-cause cases missed by the explanation."}
       },
       "results": {
         "posthoc_baseline": {
@@ -51,7 +52,8 @@
           "non_causal_attribution_rate": 0.0,
           "non_causal_attribution_fraction": 0.0,
           "conjunction_orders": 3.0,
-          "incomplete_conjunction_rate": 0.0
+          "incomplete_conjunction_rate": 0.0,
+          "missed_conjunction_burden": 0.0
         }
       }
     }

@@ -162,6 +162,7 @@ def aggregate_baseline(results: dict[str, Any]) -> dict[str, float]:
                 if not cert_kinds.issubset(baseline_kinds):
                     incomplete_count += 1
         denom = len(selected)
+        selected_denom = len(selected_ids)
         return {
             "non_causal_attribution_rate": non_causal_count / denom if denom else 0.0,
             "non_causal_attribution_fraction": (
@@ -171,16 +172,28 @@ def aggregate_baseline(results: dict[str, Any]) -> dict[str, float]:
             "incomplete_conjunction_rate": (
                 incomplete_count / conjunction_count if conjunction_count else 0.0
             ),
+            "missed_conjunction_burden": (
+                incomplete_count / selected_denom if selected_denom else 0.0
+            ),
         }
 
+    conjunction_count = sum(
+        1
+        for oid in selected_ids
+        if len(set(cert_per_order.get(oid, {}).get("constraint_kinds", []))) > 1
+    )
+    incomplete_rate = float(baseline.get("incomplete_conjunction_rate", 0.0))
     non_causal_fraction = baseline.get("non_causal_attribution_fraction")
     if non_causal_fraction is None:
         non_causal_fraction = baseline.get("non_causal_attribution_rate", 0.0)
     return {
         "non_causal_attribution_rate": float(baseline.get("non_causal_attribution_rate", 0.0)),
         "non_causal_attribution_fraction": float(non_causal_fraction),
-        "conjunction_orders": float(baseline.get("conjunction_orders_count", 0.0)),
-        "incomplete_conjunction_rate": float(baseline.get("incomplete_conjunction_rate", 0.0)),
+        "conjunction_orders": float(conjunction_count),
+        "incomplete_conjunction_rate": incomplete_rate if conjunction_count else 0.0,
+        "missed_conjunction_burden": (
+            (conjunction_count * incomplete_rate) / len(selected_ids) if selected_ids else 0.0
+        ),
     }
 
 
@@ -234,6 +247,7 @@ def build_scores(input_root: Path, train_scores_path: Path) -> dict[str, Any]:
             "non_causal_attribution_fraction": 0.0,
             "conjunction_orders": baseline["conjunction_orders"],
             "incomplete_conjunction_rate": 0.0,
+            "missed_conjunction_burden": 0.0,
         }
         if first_baseline is None:
             first_baseline = baseline

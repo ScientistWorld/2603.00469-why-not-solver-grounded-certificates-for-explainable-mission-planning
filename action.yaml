@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Fresh CPU end-to-end run of the actual certificate method, standard scoring, and train/test split scoring to record core_claim explicitly."
+notes: "Validation fixed and passing. Primary metrics now differentiate train/test: core_size_avg for Svalbard (3.6 train vs 4.0 test) and missed_conjunction_burden for baseline failures (0.4 train vs 0.5 test for posthoc baseline); correctness and coverage constraints remain scored."

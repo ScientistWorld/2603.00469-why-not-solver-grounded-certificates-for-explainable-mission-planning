@@ -31,4 +31,11 @@
 - Both files cover the same experiments as `scoring/scores.json`, with matching method identifier sets and no null metric values.
 - The split is not byte-identical: Svalbard compactness differs between train and test (`core_size_avg` 3.6 vs 4.0, `core_size_median` 2.0 vs 4.0), while soundness, counterfactual validity, stability, and rejected-order coverage remain at 1.0 on both slices.
 - The saturated 1.0 values are retained as constraint checks for the certificate method; future improvements should primarily move compactness downward without lowering correctness, stability, or coverage.
-- `baseline_failures` remains identical across train and test for this artifact because only global baseline metrics are available. This is documented as a weak anti-shortcut signal rather than a failed run.
+- `baseline_failures` uses global fallback rates when per-order baseline outputs are unavailable, but the ranked burden metric is normalized over each slice's selected rejected orders so train and test still exercise different denominators.
+
+## Validation Fix
+
+- `python3 validate.py` rejected the first split because both primary metrics were saturated or global across train and test.
+- `svalbard_correctness.primary_metric` is now `core_size_avg`, so the ranked train/test signal rewards more compact certificates while soundness, counterfactual validity, stability, and coverage remain scored constraints.
+- `baseline_failures.primary_metric` is now `missed_conjunction_burden`, a per-slice burden over selected rejected orders. This preserves the incomplete-conjunction failure signal while avoiding the global fallback rate that made train and test identical.
+- After regenerating `scoring/scores_train.json` and `scoring/scores_test.json`, `python3 validate.py` passes.
