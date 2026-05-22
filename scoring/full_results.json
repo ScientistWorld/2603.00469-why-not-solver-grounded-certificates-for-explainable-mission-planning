@@ -19,7 +19,7 @@
     "total_passes": 24,
     "imaging_passes": 20,
     "downlink_passes": 4,
-    "time_ms": 0.9915828704833984,
+    "time_ms": 1.6634464263916016,
     "S1_imaging": 5,
     "S1_downlink": 0,
     "S2_imaging": 5,
@@ -30,7 +30,7 @@
   "scheduling": {
     "status": "OPTIMAL",
     "objective_value": 1201.0,
-    "solve_time_ms": 101.12690925598145,
+    "solve_time_ms": 107.24306106567383,
     "scheduled_orders": [
       "ORD-10"
     ],
@@ -61,11 +61,11 @@
     "total": 9,
     "infeasible": 9,
     "optimality_tradeoff": 0,
-    "extraction_time_ms": 22203.458309173584,
+    "extraction_time_ms": 32534.80815887451,
     "per_order": {
       "ORD-01": {
         "case": "infeasible",
-        "extraction_time_ms": 254.54258918762207,
+        "extraction_time_ms": 359.10606384277344,
         "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
@@ -94,7 +94,7 @@
       },
       "ORD-02": {
         "case": "infeasible",
-        "extraction_time_ms": 260.7274055480957,
+        "extraction_time_ms": 384.48452949523926,
         "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
@@ -123,7 +123,7 @@
       },
       "ORD-03": {
         "case": "infeasible",
-        "extraction_time_ms": 269.58155632019043,
+        "extraction_time_ms": 367.9542541503906,
         "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
@@ -152,7 +152,7 @@
       },
       "ORD-04": {
         "case": "infeasible",
-        "extraction_time_ms": 269.43135261535645,
+        "extraction_time_ms": 363.50321769714355,
         "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
@@ -181,7 +181,7 @@
       },
       "ORD-05": {
         "case": "infeasible",
-        "extraction_time_ms": 264.6651268005371,
+        "extraction_time_ms": 441.0817623138428,
         "n_constraints": 2,
         "constraint_kinds": [
           "STORAGE"
@@ -210,7 +210,7 @@
       },
       "ORD-06": {
         "case": "infeasible",
-        "extraction_time_ms": 290.3563976287842,
+        "extraction_time_ms": 467.39673614501953,
         "n_constraints": 6,
         "constraint_kinds": [
           "STORAGE",
@@ -264,7 +264,7 @@
       },
       "ORD-07": {
         "case": "infeasible",
-        "extraction_time_ms": 288.0892753601074,
+        "extraction_time_ms": 420.99738121032715,
         "n_constraints": 6,
         "constraint_kinds": [
           "STORAGE",
@@ -318,7 +318,7 @@
       },
       "ORD-08": {
         "case": "infeasible",
-        "extraction_time_ms": 289.9601459503174,
+        "extraction_time_ms": 426.1300563812256,
         "n_constraints": 6,
         "constraint_kinds": [
           "STORAGE",
@@ -372,7 +372,7 @@
       },
       "ORD-09": {
         "case": "infeasible",
-        "extraction_time_ms": 293.743371963501,
+        "extraction_time_ms": 419.34704780578613,
         "n_constraints": 6,
         "constraint_kinds": [
           "STORAGE",
@@ -428,26 +428,29 @@
     "core_size_avg": 3.7777777777777777,
     "core_size_median": 2,
     "core_size_max": 6,
-    "soundness_checks_passed": 9,
-    "soundness_checks_total": 9,
+    "soundness_checks_passed": 34,
+    "soundness_checks_total": 34,
     "counterfactual_valid": 9,
     "counterfactual_total": 9,
-    "soundness_verification_ms": 175.1575469970703,
-    "counterfactual_testing_ms": 48.828840255737305,
+    "soundness_verification_ms": 190.5372142791748,
+    "counterfactual_testing_ms": 56.32829666137695,
     "stability_jaccard_avg": 1.0
   },
   "baseline": {
     "non_causal_attribution_count": 9,
     "non_causal_attribution_rate": 1.0,
+    "non_causal_attributions": 18,
+    "total_baseline_attributions": 18,
+    "non_causal_attribution_fraction": 1.0,
     "incomplete_conjunction_count": 4,
     "incomplete_conjunction_rate": 1.0,
     "conjunction_orders_count": 4
   },
   "evaluation": {},
   "timing": {
-    "pass_generation_ms": 0.9915828704833984,
-    "scheduling_solve_ms": 101.12690925598145,
-    "certificate_extraction_ms": 22203.458309173584,
-    "total_ms": 22305.57680130005
+    "pass_generation_ms": 1.6634464263916016,
+    "scheduling_solve_ms": 107.24306106567383,
+    "certificate_extraction_ms": 32534.80815887451,
+    "total_ms": 32643.714666366577
   }
 }
