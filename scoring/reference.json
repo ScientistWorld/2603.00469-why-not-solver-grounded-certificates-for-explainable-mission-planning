@@ -32,17 +32,23 @@
       "primary_metric": "incomplete_conjunction_rate",
       "metrics": {
         "non_causal_attribution_rate": {"higher_is_better": false, "coefficient": -1.0},
+        "non_causal_attribution_fraction": {"higher_is_better": false, "coefficient": -0.5},
+        "conjunction_orders": {"higher_is_better": true, "coefficient": 0.1},
         "incomplete_conjunction_rate": {"higher_is_better": false, "coefficient": -1.0}
       },
       "results": {
         "posthoc_baseline": {
           "type": "baseline",
           "non_causal_attribution_rate": 0.286,
+          "non_causal_attribution_fraction": 0.222,
+          "conjunction_orders": 3.0,
           "incomplete_conjunction_rate": 1.0
         },
         "certificate_method": {
           "type": "proposed",
           "non_causal_attribution_rate": 0.0,
+          "non_causal_attribution_fraction": 0.0,
+          "conjunction_orders": 3.0,
           "incomplete_conjunction_rate": 0.0
         }
       }

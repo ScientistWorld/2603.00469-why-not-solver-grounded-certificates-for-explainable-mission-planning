@@ -48,10 +48,14 @@ def results_to_scores(results: dict) -> dict:
                 "results": {
                     "posthoc_baseline": {
                         "non_causal_attribution_rate": baseline.get("non_causal_attribution_rate", 0.0),
+                        "non_causal_attribution_fraction": baseline.get("non_causal_attribution_fraction", 0.0),
+                        "conjunction_orders": float(baseline.get("conjunction_orders_count", 0.0)),
                         "incomplete_conjunction_rate": baseline.get("incomplete_conjunction_rate", 0.0),
                     },
                     "certificate_method": {
                         "non_causal_attribution_rate": 0.0,
+                        "non_causal_attribution_fraction": 0.0,
+                        "conjunction_orders": float(baseline.get("conjunction_orders_count", 0.0)),
                         "incomplete_conjunction_rate": 0.0,
                     },
                 }

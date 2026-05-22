@@ -16,5 +16,6 @@ Tests whether the certificate-producing system avoids the failure modes exhibite
 by an optimizer-agnostic schedule-state explainer on the same rejected orders.
 
 - **Metric**: `incomplete_conjunction_rate` (lower is better)
-- **Additional metric**: `non_causal_attribution_rate` (lower is better; tracked as a secondary failure mode because it is sensitive to the scaled instance's candidate mix)
+- **Additional metrics**: `non_causal_attribution_rate` and `non_causal_attribution_fraction` (lower is better; tracked as secondary failure modes because they are sensitive to the scaled instance's candidate mix)
+- **Context metric**: `conjunction_orders` records the number of multi-cause cases used as the denominator for incomplete-conjunction scoring
 - **How to run**: `scripts/reproduce.sh`

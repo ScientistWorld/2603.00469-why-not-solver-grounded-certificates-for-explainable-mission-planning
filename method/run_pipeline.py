@@ -293,6 +293,8 @@ def run_test_instance(
             baseline_explanations = baseline_results["explanations"]
 
             non_causal_count = 0
+            non_causal_attributions = 0
+            total_baseline_attributions = 0
             incomplete_conjunction_count = 0
             conjunction_orders = []
 
@@ -304,6 +306,7 @@ def run_test_instance(
                 if baseline_exp is None:
                     continue
                 baseline_kinds = set(baseline_exp.blocking_reasons)
+                total_baseline_attributions += len(baseline_kinds)
 
                 if len(cert_kinds) > 1:
                     conjunction_orders.append(oid)
@@ -311,11 +314,18 @@ def run_test_instance(
                         incomplete_conjunction_count += 1
                 if baseline_kinds - cert_kinds:
                     non_causal_count += 1
+                    non_causal_attributions += len(baseline_kinds - cert_kinds)
 
             n_infeasible = len(infeasible_certs)
             results["baseline"] = {
                 "non_causal_attribution_count": non_causal_count,
                 "non_causal_attribution_rate": non_causal_count / n_infeasible if n_infeasible > 0 else 0,
+                "non_causal_attributions": non_causal_attributions,
+                "total_baseline_attributions": total_baseline_attributions,
+                "non_causal_attribution_fraction": (
+                    non_causal_attributions / total_baseline_attributions
+                    if total_baseline_attributions else 0
+                ),
                 "incomplete_conjunction_count": incomplete_conjunction_count,
                 "incomplete_conjunction_rate": (
                     incomplete_conjunction_count / len(conjunction_orders)
@@ -328,6 +338,9 @@ def run_test_instance(
             results["baseline"] = {
                 "non_causal_attribution_count": 0,
                 "non_causal_attribution_rate": 0,
+                "non_causal_attributions": 0,
+                "total_baseline_attributions": 0,
+                "non_causal_attribution_fraction": 0,
                 "incomplete_conjunction_count": 0,
                 "incomplete_conjunction_rate": 0,
             }
@@ -339,6 +352,8 @@ def run_test_instance(
         }
         results["baseline"] = {
             "non_causal_attribution_count": 0, "non_causal_attribution_rate": 0,
+            "non_causal_attributions": 0, "total_baseline_attributions": 0,
+            "non_causal_attribution_fraction": 0,
             "incomplete_conjunction_count": 0, "incomplete_conjunction_rate": 0,
         }
 
@@ -385,10 +400,14 @@ def results_to_scores(results: dict) -> dict:
             "baseline_failures": {
                 "posthoc_baseline": {
                     "non_causal_attribution_rate": baseline.get("non_causal_attribution_rate", 0.0),
+                    "non_causal_attribution_fraction": baseline.get("non_causal_attribution_fraction", 0.0),
+                    "conjunction_orders": float(baseline.get("conjunction_orders_count", 0.0)),
                     "incomplete_conjunction_rate": baseline.get("incomplete_conjunction_rate", 0.0),
                 },
                 "certificate_method": {
                     "non_causal_attribution_rate": 0.0,
+                    "non_causal_attribution_fraction": 0.0,
+                    "conjunction_orders": float(baseline.get("conjunction_orders_count", 0.0)),
                     "incomplete_conjunction_rate": 0.0,
                 },
             },

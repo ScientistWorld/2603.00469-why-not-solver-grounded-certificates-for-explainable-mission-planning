@@ -18,10 +18,12 @@ The core Svalbard reproduction now works. The latest CPU job produced 9 infeasib
 
 Current `scoring/scores.json` summary:
 - `svalbard_correctness/certificate_method`: soundness 1.0, counterfactual validity 1.0, stability 1.0, avg core size 3.78, 9 infeasibility certificates
-- `baseline_failures/posthoc_baseline`: non-causal attribution 1.0, incomplete conjunction 1.0
+- `baseline_failures/posthoc_baseline`: non-causal attribution 1.0, incomplete conjunction 1.0, with conjunction-count context now tracked explicitly
 - `baseline_failures/certificate_method`: non-causal attribution 0.0, incomplete conjunction 0.0
 
 The scoring contract ranks the baseline comparison by incomplete conjunction rate, the paper's central multi-cause failure mode. Wall-clock timing and scalability values are documented as paper context but excluded from `reference.json`/`scores.json` because hardware-dependent runtime is not a valid optimization target for the gym.
+
+Update 2026-05-22 03:09 UTC: added attribution-level non-causal fraction and conjunction-order count to the baseline-failure scoring contract, matching the non-runtime context reported in Table 1. A CPU reproduction job is being submitted to regenerate `scoring/full_results.json` and `scoring/scores.json` with those fields populated by the current method code.
 
 ## Remaining
 

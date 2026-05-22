@@ -10,7 +10,7 @@
 - [x] `scoring/reference.json` — paper's reported numbers
 - [x] Workspace validated via `python validate.py`
 - [x] `scoring/scores.json` — reproduced numbers from method-running smoke test
-- [x] `scoring/TARGETS.md` — primary and constraint targets
+- [x] `scoring/TARGETS.md` — primary, constraint, and baseline-context targets
 - [x] `scoring/CONSTRAINTS.md` — what a scientist must hold fixed
 - [x] `scoring/DIRECTION.md` — research direction scope for scientist
 
