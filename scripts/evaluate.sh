@@ -16,4 +16,4 @@ mkdir -p scoring data
 # Run the evaluation pipeline
 python3 /home/user/eval/evaluate.py \
     --input /home/user/scoring/full_results.json \
-    --output /home/user/scoring/scores.json \
+    --output /home/user/scoring/scores.json

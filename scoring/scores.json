@@ -9,7 +9,9 @@
           "core_size_avg": 3.7777777777777777,
           "core_size_median": 2,
           "core_size_max": 6,
-          "infeasibility_certificates": 9.0
+          "infeasibility_certificates": 9.0,
+          "rejected_order_coverage_ratio": 1.0,
+          "selected_rejected_orders": 9.0
         }
       }
     },
@@ -19,13 +21,15 @@
           "non_causal_attribution_rate": 1.0,
           "non_causal_attribution_fraction": 1.0,
           "conjunction_orders": 4.0,
-          "incomplete_conjunction_rate": 1.0
+          "incomplete_conjunction_rate": 1.0,
+          "missed_conjunction_burden": 0.4444444444444444
         },
         "certificate_method": {
           "non_causal_attribution_rate": 0.0,
           "non_causal_attribution_fraction": 0.0,
           "conjunction_orders": 4.0,
-          "incomplete_conjunction_rate": 0.0
+          "incomplete_conjunction_rate": 0.0,
+          "missed_conjunction_burden": 0.0
         }
       }
     }

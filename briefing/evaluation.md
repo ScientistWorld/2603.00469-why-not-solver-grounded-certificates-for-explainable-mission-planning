@@ -1,7 +1,5 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocol for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
 ### Intrinsic Correctness Metrics
@@ -18,15 +16,13 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 
 6. **Core Size**: Average, median, and maximum number of cited constraints per infeasibility explanation. Smaller cores are better — easier for operators to understand and act on.
 
-### Baseline Comparison Metrics
+### Reference Comparison Metrics
 
 7. **Non-causal Attribution Rate**: Fraction of orders where the explanation cites a constraint that is not actually necessary for the infeasibility proof.
 
 8. **Incomplete Conjunction Rate**: Fraction of orders where multiple constraint kinds are jointly necessary but the explanation reports only a subset.
 
-## Baselines and Targets
-
-The primary baseline is an optimizer-agnostic post-hoc explanation layer that inspects schedule state (temporal conflicts, downlink availability, storage trajectory) without access to solver internals. It evaluates each imaging candidate independently and selects the one with fewest blocking reasons.
+## Reference Targets
 
 Target performance (paper-reported numbers as benchmarks):
 - Soundness: 15/15 checks passed
@@ -83,6 +79,6 @@ Apply to cloned instance, re-solve, verify the order becomes schedulable.
 
 Re-run scheduling with 8 different solver random seeds. Compare explanation item sets across all 28 seed pairs using Jaccard similarity. Ideal: Jaccard = 1.0.
 
-### Baseline Comparison
+### Reference Comparison
 
-Run the post-hoc baseline on the same instance. Compare its explanations against independently checked solver-model ground truth. Measure non-causal attribution rate and incomplete conjunction rate.
+Compare submitted explanations against independently checked scheduling-model ground truth. Measure non-causal attribution rate and incomplete conjunction rate.

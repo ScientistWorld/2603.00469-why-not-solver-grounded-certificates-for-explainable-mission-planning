@@ -7,7 +7,7 @@
 #   - Working directory is /home/user
 #
 # This script:
-#   1. Generates passes using Skyfield orbital propagation
+#   1. Generates deterministic Svalbard passes
 #   2. Solves the scheduling model
 #   3. Extracts certificates for rejected orders
 #   4. Runs the post-hoc baseline
