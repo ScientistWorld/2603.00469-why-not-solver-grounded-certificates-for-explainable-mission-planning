@@ -1,3 +1,5 @@
+> Historical (pre-hardening). The current verification evidence is in `HARDENING.md` and `redteam/hardening/results/`.
+
 # Verification Report
 
 ## Initial Assessment

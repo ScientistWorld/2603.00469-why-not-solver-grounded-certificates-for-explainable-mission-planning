@@ -1,23 +1,37 @@
 # Evaluation Targets
 
-## Primary: svalbard_correctness
+Scores: `scripts/evaluate_test.sh` (held-out, the hidden test) writes
+`scoring/scores_test.json`; `scripts/evaluate_train.sh` writes
+`scoring/scores_train.json`; `scripts/evaluate.sh` scores the paper's canonical
+instance into `scoring/scores.json`. All three run every `scripts/explain_<name>.sh`
+on disk themselves. Weights and coefficients are in `scoring/reference.json`.
 
-Tests whether explanations for rejected Svalbard-instance orders are faithful,
-compact, actionable, and stable.
+## svalbard_correctness (weight 0.3)
 
-- **Primary metric**: `core_size_avg` (lower is better; explanations should remain compact after satisfying soundness)
-- **Correctness metrics**: `soundness_checks_passed_ratio`, `counterfactual_validity_ratio`, and `stability_jaccard` (higher is better)
-- **Constraint metrics**: `core_size_avg`, `core_size_median`, and `core_size_max` (lower is better; explanations should remain compact)
-- **Context metrics**: `infeasibility_certificates`, `selected_rejected_orders`, and `rejected_order_coverage_ratio` record denominator and coverage context; they are not optimization targets
-- **How to run**: `scripts/reproduce.sh`, or run a method that writes `scoring/full_results.json` and then call `scripts/evaluate.sh`
+Paper setting, 12 held-out instances, 61 impossible orders.
 
-## Constraint: baseline_failures
+- **Correctness (constraints)**: `certificate_soundness_rate` (primary), `soundness_checks_passed_ratio`, `stability_jaccard` - higher is better.
+- **Actionability**: `counterfactual_validity_ratio` - higher is better.
+- **Compactness (benefit)**: `core_size_avg`, `core_size_median`, `core_size_max` - lower is better; an unsound answer counts as the whole model. `minimum_core_rate` - fraction of answers that are correct and as short as the shortest correct answer - higher is better.
+- Reference (test): soundness 1.0, checks 1.0, counterfactual 0.967, stability 1.0, core 4.28 / 4 / 10, minimum-core rate 1.0.
 
-Tests whether the certificate-producing system avoids the failure modes exhibited
-by an optimizer-agnostic schedule-state explainer on the same rejected orders.
+## committed_plan_certificates (weight 0.5)
 
-- **Primary metric**: `missed_conjunction_burden` (lower is better; multi-cause misses as a share of selected rejected orders)
-- **Failure metric**: `incomplete_conjunction_rate` (lower is better)
-- **Additional metrics**: `non_causal_attribution_rate` and `non_causal_attribution_fraction` (lower is better; tracked as secondary failure modes because they are sensitive to the scaled instance's candidate mix)
-- **Context metric**: `conjunction_orders` records the number of multi-cause cases used as the denominator for incomplete-conjunction scoring; it is not an optimization target
-- **How to run**: `scripts/reproduce.sh`
+Re-planning with the whole current plan committed, 12 held-out instances, 96 impossible orders.
+
+- Same metrics as `svalbard_correctness`.
+- Reference (test): soundness 1.0, checks 1.0, counterfactual 0.958, stability 1.0, core 10.99 / 8.5 / 32, minimum-core rate 0.76 (the shortest correct answers average 9.5 constraints).
+
+## baseline_failures (weight 0.2)
+
+Failure modes against evaluator ground truth on the `svalbard_correctness` instances.
+
+- `non_causal_attribution_rate` (primary), `non_causal_attribution_fraction`, `incomplete_conjunction_rate` - lower is better; an unsound or missing answer counts as failing both.
+- Reference (test): 0.051 / 0.025 / 0.0. Post-hoc baseline (fixed by the evaluator): 0.186 / 0.102 / 1.0.
+
+## Paper's numbers
+
+In `scoring/reference.json` (single 10-order instance): soundness 15/15, counterfactual
+7/7, stability 1.0, core 2.1 / 2 / 3; baseline non-causal 29% of orders (22% of
+attributions), incomplete on 3/3 multi-cause orders. Numbers that are not on this gym's
+scale are kept under keys starting with `_`.

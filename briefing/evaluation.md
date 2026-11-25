@@ -67,10 +67,11 @@ experiment gets its worst value. `scripts/evaluate_test.sh` deletes any old
 | experiment | instances | what is measured |
 |---|---|---|
 | `svalbard_correctness` | paper setting: 3 SAR satellites (two 53-degree, one sun-synchronous), Svalbard as the only station, 10 orders, 12 h, randomised geometry and storage | soundness, per-item checks, counterfactual validity, stability, core size (avg / median / max), minimum-core rate |
-| `committed_plan_certificates` | re-planning: 12 orders, sometimes a mid-latitude station, 2-3 orders of the current plan committed | same metrics |
+| `committed_plan_certificates` | re-planning: 14 orders, a mid-latitude second station in about half the instances, the whole current plan committed (every query asks why the order cannot be inserted into it) | same metrics |
 | `baseline_failures` | the `svalbard_correctness` instances | non-causal attribution rate and fraction, incomplete-conjunction rate, for every method and for the evaluator's post-hoc baseline |
 
-The held-out test instances exist only in `eval/test/`. The visible train slice
+The held-out test set has 12 instances of each family (61 and 96 infeasible queried orders);
+its instances exist only in `eval/test/`. The visible train slice
 (`scripts/evaluate_train.sh`, instances in `eval/train/instances.json`) contains the paper's
 canonical 10-order Svalbard instance plus instances from the same two families;
 `scripts/make_train_queries.sh` writes its query files. `scripts/evaluate.sh` scores the

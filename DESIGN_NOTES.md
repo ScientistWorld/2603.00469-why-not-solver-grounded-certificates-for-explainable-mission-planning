@@ -1,3 +1,6 @@
+> Superseded: these notes describe the earlier artifact-based split (odd/even halves of one instance).
+> The current train/test design is described in `HARDENING.md` and `briefing/evaluation.md`.
+
 # Train/Test Evaluation Design Notes
 
 ## Checked

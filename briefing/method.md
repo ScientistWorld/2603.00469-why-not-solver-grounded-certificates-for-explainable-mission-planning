@@ -18,11 +18,16 @@ The scheduling problem is formulated as a mixed-integer program (MIP) using OR-T
 
 The model includes assignment constraints (each order to at most one pass), pass-usage linking, imaging-downlink coupling (downlink requirement for each imaging pass), temporal exclusion (overlapping passes), and a storage reservoir (onboard storage evolution across passes). All constraints carry semantic tags: VISIBILITY, DEADLINE, CLOUD, STORAGE, DOWNLINK, TEMPORAL, ENERGY, POLICY.
 
+In this gym the model is part of the problem: the evaluator builds it and hands it to the
+method as an explicit list of named, tagged constraints (see `briefing/evaluation.md`). The
+reference implementation (`method/certificates.py`, entry point `method/explain.py`, run by
+`scripts/explain_certificate_method.sh`) works on that list.
+
 ### 2. Why-Not Certificates (Rejected Orders)
 
 For a rejected order `a`, the method creates an augmented problem `M_a` by adding constraint `a_a = 1` (forcing the order to be scheduled).
 
-**Case 1 — infeasible**: No feasible schedule exists with `a`. The explanation is a **Minimal Infeasible Subset (MIS)** — an irreducible set of constraints that together prove infeasibility. The MIS is computed via a **deletion-based algorithm**: iterate over each constraint, temporarily remove it, solve, and retain only those constraints where removal restores feasibility. The remaining set is the MIS.
+**Case 1 — infeasible**: No feasible schedule exists with `a`. The explanation is a **Minimal Infeasible Subset (MIS)** — an irreducible set of constraints that together prove infeasibility. The MIS is computed via a **deletion-based algorithm**: iterate over each constraint, temporarily remove it, solve, and retain only those constraints where removal restores feasibility. The remaining set is the MIS. The reference visits the constraints once, in the order the model lists them, and decides every subset with an exact CP-SAT solve (one worker, no time limit, one enforcement literal per constraint so a subset check is a solve under assumptions). The result is irreducible but not necessarily the smallest infeasible subset.
 
 **Case 2 — feasible but not selected**: A schedule with `a` exists but was not chosen. The explanation is a **contrastive certificate**: the orders displaced by forcing `a` in, with objective differences. Minimality is ensured by checking each displaced order individually.
 

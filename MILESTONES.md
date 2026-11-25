@@ -35,3 +35,8 @@
 ### [2026-05-22 03:52] - core_claim
 - Completed final verification of structure, method/problem separation, scoring coefficients, train/test evaluator wiring, and download portability.
 - `python3 validate.py --compare` passes; no critical issues were found.
+
+### [2026-11-25] - core_claim
+- Hardening (final iteration): the hidden test now runs every method on disk on 24 held-out instances and re-verifies every cited constraint set against its own model (sufficiency, per-item necessity, counterfactual, stability); failures get worst values.
+- Reference (deletion-based MIS, paper Section 4.2) on the paper's canonical instance: 9 sound certificates, counterfactual 9/9, stability 1.0, cores 3.78 / 2 / 6; post-hoc baseline incomplete on every multi-cause order. Held-out: soundness 1.0 on 157 infeasible orders.
+- New `committed_plan_certificates` experiment gives headroom: exact minimum cores beat the reference (z = 3.7 per order); every shortcut from REDTEAM.md now scores far below the reference. Details in HARDENING.md.

@@ -69,3 +69,12 @@ The implementation follows the paper's algorithm faithfully:
 3. Semantic constraint tagging for operator-readable explanations
 4. Post-hoc baseline with same inspection strategy
 5. Same evaluation metrics (soundness, counterfactual validity, stability)
+
+## Hardening update (2026-11-25)
+
+The gym was rebuilt around a verifying hidden test (see `HARDENING.md`):
+- Methods implement `scripts/explain_<name>.sh <queries> <answers> <seed>`; query files carry the explicit tagged model, the evaluator's plan and the why-not queries.
+- `eval/train` and `eval/test` each hold a self-contained copy of the problem (instances, model, exact CP-SAT oracle, minimum cores, decisive kinds, counterfactual levers, post-hoc baseline). Test instance seeds exist only in `eval/test/instances.json`.
+- The reference reads the explicit model and runs the paper's deletion-based MIS with exact, time-limit-free subset checks; `method/run_pipeline.py`, `method/scheduling_model.py` and the `scoring/full_results.json` artifact flow were removed.
+- Experiments: `svalbard_correctness` (0.3), new `committed_plan_certificates` (0.5), `baseline_failures` (0.2, now measured for every method against evaluator ground truth).
+- Verification job outputs: `redteam/hardening/results/`.

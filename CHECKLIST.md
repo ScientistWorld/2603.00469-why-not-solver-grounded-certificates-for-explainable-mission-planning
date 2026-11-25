@@ -15,18 +15,16 @@
 - [x] `scoring/DIRECTION.md` — research direction scope for scientist
 
 ## Code
-- [x] `eval/evaluate.py` — evaluation pipeline
-- [x] `method/run_pipeline.py` — method-side artifact writer
-- [x] `method/scheduling_model.py` — CP-SAT model with semantic constraint tags
-- [x] `method/certificates.py` — certificate extraction (MIS, contrastive, counterfactual)
-- [x] `baseline/posthoc_explainer.py` — post-hoc baseline
-- [x] `method/baseline_explainer.py` — compatibility shim for old imports
-- [x] `data/tle_data.py` — satellite TLE definitions
-- [x] `data/scenario.py` — test instance scenario
-- [x] `data/passes.py` — Skyfield pass generation
+- [x] `eval/train/`, `eval/test/` — self-contained problem copies (instances, tagged model, exact verification) and evaluators
+- [x] `eval/evaluate.py` — paper-instance evaluation (scores.json)
+- [x] `method/certificates.py`, `method/explain.py` — reference: deletion-based MIS (+ contrastive case) over the explicit model
+- [x] `scripts/explain_certificate_method.sh` — method interface used by every evaluator
+- [x] `baseline/posthoc_explainer.py` — public copy of the post-hoc baseline (the scored copy lives in eval/)
+- [x] `data/` — original canonical-instance generator (TLEs, scenario, geometric/Skyfield passes); documentation only
+- [x] `HARDENING.md`, `redteam/hardening/` — hardening report and verification job
 
 ## Scripts
-- [x] `scripts/evaluate.sh`
+- [x] `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, `scripts/make_train_queries.sh`
 - [x] `scripts/reproduce.sh`
 - [x] `scripts/download.sh`
 - [x] `scripts/baseline.sh`

@@ -4,13 +4,13 @@ set -e
 
 echo "Installing Python packages..."
 
-# OR-Tools CP-SAT solver
-# Skyfield for orbital mechanics
-# numpy for numerical computation
-# pandas for data handling
+# OR-Tools CP-SAT solver, pinned to the version the stored reference scores were
+# produced with (scores are exact and deterministic, but the evaluator's tie-broken
+# plan S* should not drift with solver releases).
+# Skyfield (optional orbital propagation of the canonical instance), numpy, pandas.
 
 uv pip install --system --break-system-packages \
-    ortools \
+    ortools==9.15.6755 \
     skyfield \
     numpy \
     pandas

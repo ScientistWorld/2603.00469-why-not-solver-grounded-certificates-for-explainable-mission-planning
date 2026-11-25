@@ -1,7 +1,7 @@
 {
   "experiments": {
     "svalbard_correctness": {
-      "description": "Paper setting (Table 1, top): why-not explanations for the orders rejected on Svalbard-type instances (three SAR satellites, Svalbard as the only ground station, 10 orders, 12-hour window, randomised geometry and storage). Scored on held-out instances the method has never seen; every number is recomputed by the evaluator from the cited constraint names. The paper's numbers below come from its single 10-order instance; soundness, counterfactual validity and stability are scale-free claims, the core sizes are on the paper's instance only.",
+      "description": "Paper setting (Table 1, top): why-not explanations for the orders rejected on Svalbard-type instances (three SAR satellites, two at 53 degrees with no access to the only ground station, Svalbard; one sun-synchronous; 10 orders; 12-hour window; randomised geometry, storage levels and order sizes). Scored on 12 held-out instances (61 infeasible queried orders) the method has never seen; every number is recomputed by the evaluator from the cited constraint names. The paper's numbers come from its single 10-order instance: soundness, counterfactual validity and stability are scale-free claims; the core sizes are for that instance only (the gym's canonical copy of it, scored in scores.json, gives 3.78 / 2 / 6).",
       "weight": 0.3,
       "primary_metric": "certificate_soundness_rate",
       "metrics": {
@@ -63,7 +63,7 @@
       }
     },
     "committed_plan_certificates": {
-      "description": "Extension where the paper's single-instance study falls short: the same why-not question on re-planning instances (12 orders, sometimes a second mid-latitude station, and 2-3 orders of the current plan committed by policy). Rejections now interact with committed acquisitions through storage, downlink and timing, so an order typically has several valid infeasibility proofs of different sizes. Same metrics and verification as svalbard_correctness. The paper reports no numbers for this setting; the scale-free claims (sound, valid, stable certificates) are listed, the paper's single-instance core sizes are kept under _paper_table1_single_instance.",
+      "description": "Extension where the paper's single-instance study falls short: re-planning instances (14 orders, a mid-latitude second station in about half of them) where the whole current plan is committed by policy, so every query asks why the order cannot be inserted into the committed plan. Rejections interact with committed acquisitions through storage, downlink and timing, so an order typically has several valid infeasibility proofs of different sizes (12 held-out instances, 96 infeasible queried orders; exact minimum core 9.5 constraints on average). The family was chosen among three re-planning settings by a fixed calibration rule on disjoint seeds (most orders where a deletion-based certificate exceeds the exact minimum). Same metrics and verification as svalbard_correctness. The paper reports no numbers for this setting: the scale-free claims are listed; the paper's single-instance core sizes are kept under _paper_table1_single_instance and are not a target here.",
       "weight": 0.5,
       "primary_metric": "certificate_soundness_rate",
       "metrics": {
@@ -123,14 +123,15 @@
           "type": "proposed",
           "core_size_avg": 2.1,
           "core_size_median": 2.0,
-          "core_size_max": 3.0
+          "core_size_max": 3.0,
+          "certificate_soundness_rate": 1.0
         }
       }
     },
     "baseline_failures": {
-      "description": "Paper Table 1 (bottom): failure modes of explanations on the svalbard_correctness instances, measured for every method and for the evaluator's optimizer-agnostic post-hoc baseline against evaluator ground truth. A constraint kind is decisive for an order when lifting all constraints of that kind makes the order schedulable. Non-causal attribution: the explanation names a kind that is not decisive (over orders that have at least one decisive kind). Incomplete conjunction: an order with two or more decisive kinds whose explanation misses one. An unsound or missing certificate counts as both failures.",
+      "description": "Paper Table 1 (bottom): failure modes of explanations on the svalbard_correctness instances, measured for every method and for the evaluator's optimizer-agnostic post-hoc baseline against evaluator ground truth. A constraint kind is decisive for an order when lifting all constraints of that kind makes the order schedulable. Non-causal attribution: the explanation names a kind that is not decisive (over orders with at least one decisive kind). Incomplete conjunction: an order with two or more decisive kinds whose explanation misses one. An unsound or missing certificate counts as both failures. The paper's baseline non-causal numbers (2/7 orders, 2/9 attributions) are specific to its instance; on the randomised instances the baseline's rate depends on the candidate mix (train 0.06, test 0.19), so they are kept under _paper_posthoc_baseline. Its 100% incomplete-conjunction rate is reproduced on every slice.",
       "weight": 0.2,
-      "primary_metric": "incomplete_conjunction_rate",
+      "primary_metric": "non_causal_attribution_rate",
       "metrics": {
         "non_causal_attribution_rate": {
           "higher_is_better": false,
@@ -140,7 +141,7 @@
         "non_causal_attribution_fraction": {
           "higher_is_better": false,
           "coefficient": -0.5,
-          "description": "Per-order share of named kinds that are not decisive, averaged over the same orders."
+          "description": "Per-order share of named kinds that are not decisive, averaged over the same orders (the paper pools it over attributions: 2/9)."
         },
         "incomplete_conjunction_rate": {
           "higher_is_better": false,
@@ -151,8 +152,6 @@
       "results": {
         "posthoc_baseline": {
           "type": "baseline",
-          "non_causal_attribution_rate": 0.286,
-          "non_causal_attribution_fraction": 0.222,
           "incomplete_conjunction_rate": 1.0
         },
         "certificate_method": {
@@ -160,6 +159,12 @@
           "non_causal_attribution_rate": 0.0,
           "non_causal_attribution_fraction": 0.0,
           "incomplete_conjunction_rate": 0.0
+        },
+        "_paper_posthoc_baseline": {
+          "type": "baseline",
+          "non_causal_attribution_rate": 0.286,
+          "non_causal_attribution_fraction": 0.222,
+          "incomplete_conjunction_rate": 1.0
         }
       }
     }
