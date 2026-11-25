@@ -1,19 +1,6 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
-#
-# Self-contained: runs code in eval/ to produce scoring/scores.json.
-# Can be called from run.sh or independently.
-#
-# OUTPUT CONTRACT: writes scoring/scores.json with results per experiment
-# matching the structure of scoring/reference.json.
-
+# Paper-instance evaluation: run every method on disk (scripts/explain_<name>.sh)
+# on the paper's canonical 10-order Svalbard instance and write scoring/scores.json.
 set -e
-
 cd /home/user
-
-mkdir -p scoring data
-
-# Run the evaluation pipeline
-python3 /home/user/eval/evaluate.py \
-    --input /home/user/scoring/full_results.json \
-    --output /home/user/scoring/scores.json
+python3 /home/user/eval/evaluate.py --output /home/user/scoring/scores.json

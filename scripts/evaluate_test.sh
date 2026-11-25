@@ -1,17 +1,10 @@
 #!/bin/bash
-# Held-out test-slice evaluation entry point.
-#
-# OUTPUT CONTRACT: reads the same pre-generated method artifacts as the train
-# slice and writes scoring/scores_test.json. When scores_train.json exists, this
-# scores the exact same method keys on the held-out eval/test/ code path.
-
+# Held-out test evaluation (the hidden test). Runs with no arguments: deletes any
+# old scoring/scores_test.json, runs every method on disk (scripts/explain_<name>.sh,
+# two solver seeds) on instances only eval/test/ holds, verifies every cited
+# constraint set with the evaluator's own model, and writes scoring/scores_test.json.
+# A failed or missing method gets the worst value of every scored metric.
 set -e
-
 cd /home/user
-
 mkdir -p scoring
-
-python3 /home/user/eval/test/evaluate.py \
-    --input-root /home/user/scoring \
-    --train-scores /home/user/scoring/scores_train.json \
-    --output /home/user/scoring/scores_test.json
+python3 /home/user/eval/test/evaluate.py --output /home/user/scoring/scores_test.json "$@"

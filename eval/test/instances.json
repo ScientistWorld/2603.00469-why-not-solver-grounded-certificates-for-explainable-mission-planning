@@ -1,0 +1,130 @@
+{
+ "slice": "test",
+ "method_seeds": [
+  11,
+  23
+ ],
+ "timeout_s": 3600,
+ "instances": [
+  {
+   "id": "test_01",
+   "family": "svalbard",
+   "seed": 985617
+  },
+  {
+   "id": "test_02",
+   "family": "svalbard",
+   "seed": 109972
+  },
+  {
+   "id": "test_03",
+   "family": "svalbard",
+   "seed": 430356
+  },
+  {
+   "id": "test_04",
+   "family": "svalbard",
+   "seed": 574653
+  },
+  {
+   "id": "test_05",
+   "family": "svalbard",
+   "seed": 687998
+  },
+  {
+   "id": "test_06",
+   "family": "svalbard",
+   "seed": 356837
+  },
+  {
+   "id": "test_07",
+   "family": "svalbard",
+   "seed": 138782
+  },
+  {
+   "id": "test_08",
+   "family": "svalbard",
+   "seed": 646456
+  },
+  {
+   "id": "test_09",
+   "family": "svalbard",
+   "seed": 515983
+  },
+  {
+   "id": "test_10",
+   "family": "svalbard",
+   "seed": 290379
+  },
+  {
+   "id": "test_11",
+   "family": "svalbard",
+   "seed": 801409
+  },
+  {
+   "id": "test_12",
+   "family": "svalbard",
+   "seed": 603094
+  },
+  {
+   "id": "test_13",
+   "family": "committed",
+   "seed": 901913
+  },
+  {
+   "id": "test_14",
+   "family": "committed",
+   "seed": 229439
+  },
+  {
+   "id": "test_15",
+   "family": "committed",
+   "seed": 411765
+  },
+  {
+   "id": "test_16",
+   "family": "committed",
+   "seed": 754811
+  },
+  {
+   "id": "test_17",
+   "family": "committed",
+   "seed": 574524
+  },
+  {
+   "id": "test_18",
+   "family": "committed",
+   "seed": 983708
+  },
+  {
+   "id": "test_19",
+   "family": "committed",
+   "seed": 887871
+  },
+  {
+   "id": "test_20",
+   "family": "committed",
+   "seed": 156682
+  },
+  {
+   "id": "test_21",
+   "family": "committed",
+   "seed": 741122
+  },
+  {
+   "id": "test_22",
+   "family": "committed",
+   "seed": 992683
+  },
+  {
+   "id": "test_23",
+   "family": "committed",
+   "seed": 765385
+  },
+  {
+   "id": "test_24",
+   "family": "committed",
+   "seed": 893294
+  }
+ ]
+}

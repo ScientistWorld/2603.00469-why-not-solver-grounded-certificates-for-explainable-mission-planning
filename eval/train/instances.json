@@ -1,0 +1,74 @@
+{
+ "slice": "train",
+ "method_seeds": [
+  0,
+  1
+ ],
+ "timeout_s": 3600,
+ "instances": [
+  {
+   "id": "canonical_svalbard",
+   "family": "canonical"
+  },
+  {
+   "id": "train_01",
+   "family": "svalbard",
+   "seed": 426291
+  },
+  {
+   "id": "train_02",
+   "family": "svalbard",
+   "seed": 769702
+  },
+  {
+   "id": "train_03",
+   "family": "svalbard",
+   "seed": 995734
+  },
+  {
+   "id": "train_04",
+   "family": "svalbard",
+   "seed": 878351
+  },
+  {
+   "id": "train_05",
+   "family": "svalbard",
+   "seed": 145555
+  },
+  {
+   "id": "train_06",
+   "family": "svalbard",
+   "seed": 126436
+  },
+  {
+   "id": "train_07",
+   "family": "committed",
+   "seed": 747580
+  },
+  {
+   "id": "train_08",
+   "family": "committed",
+   "seed": 398703
+  },
+  {
+   "id": "train_09",
+   "family": "committed",
+   "seed": 860225
+  },
+  {
+   "id": "train_10",
+   "family": "committed",
+   "seed": 787677
+  },
+  {
+   "id": "train_11",
+   "family": "committed",
+   "seed": 693139
+  },
+  {
+   "id": "train_12",
+   "family": "committed",
+   "seed": 285431
+  }
+ ]
+}

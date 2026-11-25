@@ -1,84 +1,84 @@
 # Evaluation
 
-## Metrics
+## What a method receives and returns
 
-### Intrinsic Correctness Metrics
+A method is a script `scripts/explain_<name>.sh` called as
 
-1. **Soundness (set-level)**: For infeasibility explanations, the cited set of constraints must be jointly sufficient to prove infeasibility. Verified by checking that relaxing the cited set makes the augmented problem feasible.
+```
+bash scripts/explain_<name>.sh <queries_dir> <answers_dir> <seed>
+```
 
-2. **Soundness (per-constraint)**: Each individual constraint in the cited set must be necessary — removing it individually and re-solving must yield a feasible witness where that constraint is violated.
+For every query file `<queries_dir>/<instance>.json` it must write
+`<answers_dir>/<instance>.json`. The method under test is
+`scripts/explain_certificate_method.sh`; any other `explain_<name>.sh` on disk is
+scored as an extra row.
 
-3. **Minimality**: The cited constraint set must be irreducible — no proper subset suffices. Verified by checking that removing any single constraint from the set makes feasibility restoration possible.
+A query file (`"format": "eo-whynot-query/v1"`) contains:
 
-4. **Counterfactual Validity**: For each infeasibility explanation, derive a targeted correction from the constraint kinds (e.g., adding storage capacity when STORAGE is cited, adding downlink when DOWNLINK is cited), apply to a cloned instance, re-solve, and verify the previously rejected order becomes schedulable.
+- `model.variables`: the decision variables (`x_<order>_<pass>`, `y_<pass>`, `d_<pass>`, `a_<order>`, all binary).
+- `model.constraints`: the scheduling model as an ordered list of linear constraints
+  `lb <= sum(coef * var) <= ub` (`null` = unbounded), each with a unique `name` and a semantic
+  `tag` (ASSIGNMENT, DOWNLINK, TEMPORAL, STORAGE, POLICY). Names follow the formulation:
+  `assignment_single_<o>`, `pass_usage_<o>_<p>`, `scheduled_indicator_<o>`, `pass_activation_<p>`,
+  `downlink_req_<p>` / `downlink_req_<p>_none`, `temporal_excl_<p1>_<p2>`,
+  `storage_cap_<sat>_k<step>`, `storage_nonnegative_<sat>_k<step>`, `committed_<o>`.
+- `model.objective`: the mission-value objective (maximised).
+- `schedule`: the evaluator's optimal plan S* (scheduled orders, assignments, selected downlinks, objective value).
+- `queries`: one why-not query per order S* rejects; the query's augmentation is `a_<order> = 1`.
+- `context`: orders, passes, satellites (capacity, initial storage) and committed orders, for presentation.
 
-5. **Stability**: Re-running the scheduling instance with different solver random seeds must produce identical explanation sets. Measured via Jaccard similarity between explanation sets across seed pairs.
+An answer file is `{"answers": {"<order>": {...}}}`. For an order that cannot be scheduled
+under any plan, the answer must be `{"case": "infeasible", "constraints": [<constraint names>]}`.
+For other rejected orders the answer is `{"case": "optimality_tradeoff", ...}` (not scored).
+Only `case` and the list of names are read; any other field (sizes, flags, self-checks) is ignored.
 
-6. **Core Size**: Average, median, and maximum number of cited constraints per infeasibility explanation. Smaller cores are better — easier for operators to understand and act on.
+## How answers are scored
 
-### Reference Comparison Metrics
+The evaluator rebuilds every instance and model itself and verifies each answer with an exact
+solver after the method has returned:
 
-7. **Non-causal Attribution Rate**: Fraction of orders where the explanation cites a constraint that is not actually necessary for the infeasibility proof.
+1. **Soundness** (paper Section 3.3). The cited names must be constraints of the model; together
+   with `a_<order> = 1` they must be infeasible (set-level sufficiency); removing any single cited
+   constraint must make them feasible (per-item necessity). An answer that is missing, malformed,
+   labelled with the wrong case, empty, or fails any check is unsound.
+2. **Counterfactual validity** (paper Section 5.2). From a sound answer the evaluator derives the
+   operator correction of every cited constraint and re-solves the corrected instance with the
+   order forced in: a storage bound adds 4 GB capacity on that satellite; a non-negativity bound
+   allows partial dumps on that satellite's downlinks; a downlink requirement adds a 600 s ground
+   contact right after that imaging pass; a temporal exclusion waives that slew conflict; a
+   commitment releases that committed order. Assignment links have no lever.
+3. **Stability** (paper Section 5.2). The method is run twice with different seeds; the Jaccard
+   similarity of the two cited sets is taken per order.
+4. **Compactness.** Number of cited constraints per order; an unsound answer counts as the size of
+   the whole model. The evaluator also computes the exact smallest infeasible subset of every
+   order to report how often an answer is as small as possible.
+5. **Failure modes against ground truth** (paper Table 1, bottom). A constraint kind is decisive
+   for an order when lifting every constraint of that kind makes the order schedulable. An
+   explanation is non-causal when it names a non-decisive kind, and an incomplete conjunction
+   when the order has two or more decisive kinds and it misses one.
 
-8. **Incomplete Conjunction Rate**: Fraction of orders where multiple constraint kinds are jointly necessary but the explanation reports only a subset.
+A run that exits non-zero, times out (safety limit 1 hour per run, far above what a
+solver-based method needs) or writes nothing is failed: every scored metric of every
+experiment gets its worst value. `scripts/evaluate_test.sh` deletes any old
+`scoring/scores_test.json` before it starts.
 
-## Reference Targets
+## Experiments
 
-Target performance (paper-reported numbers as benchmarks):
-- Soundness: 15/15 checks passed
-- Counterfactual validity: 7/7
-- Stability: Jaccard = 1.0
-- Core size: avg 2.1, median 2.0, max 3
-- Non-causal attribution: 0% (baseline: 29%)
-- Incomplete conjunctions: 0% (baseline: 100%)
+| experiment | instances | what is measured |
+|---|---|---|
+| `svalbard_correctness` | paper setting: 3 SAR satellites (two 53-degree, one sun-synchronous), Svalbard as the only station, 10 orders, 12 h, randomised geometry and storage | soundness, per-item checks, counterfactual validity, stability, core size (avg / median / max), minimum-core rate |
+| `committed_plan_certificates` | re-planning: 12 orders, sometimes a mid-latitude station, 2-3 orders of the current plan committed | same metrics |
+| `baseline_failures` | the `svalbard_correctness` instances | non-causal attribution rate and fraction, incomplete-conjunction rate, for every method and for the evaluator's post-hoc baseline |
 
-## Evaluation Protocol
+The held-out test instances exist only in `eval/test/`. The visible train slice
+(`scripts/evaluate_train.sh`, instances in `eval/train/instances.json`) contains the paper's
+canonical 10-order Svalbard instance plus instances from the same two families;
+`scripts/make_train_queries.sh` writes its query files. `scripts/evaluate.sh` scores the
+canonical instance alone (`scoring/scores.json`).
 
-### Test Instance Construction
+## Paper reference values (single 10-order instance)
 
-Construct a scheduling instance with the following characteristics:
-- **Constellation**: 3 SAR satellites with real two-line element (TLE) orbital parameters:
-  - Two spacecraft at ~53° inclination (cannot reach polar ground stations)
-  - One spacecraft at ~97.7° sun-synchronous orbit (polar coverage)
-- **Ground station**: Single polar station (Svalbard-like, ~78°N). The 53° inclination spacecraft cannot reach it.
-- **Storage**: 8.0 GB capacity, initial 80% full (1.6 GB free)
-- **Order size**: 1.8 GB per order (exceeds free storage alone)
-- **Orders**: 10 imaging orders placed on verified ground tracks
-- **Window**: 12-hour simulation horizon
-- **Pass generation**: Via orbital propagation (Skyfield/SGP4). 38 passes total (34 imaging + 4 downlink)
-
-This design produces structural asymmetry: orders on the 53° spacecraft are blocked by missing downlink, while orders on the sun-synchronous spacecraft are blocked by storage overflow.
-
-### Expected Outcome
-
-Of 10 orders: 1 scheduled, 2 rejected by optimality trade-offs, 7 constraint-infeasible. The 7 infeasible orders yield structured rejection explanations.
-
-### Rejection Explanation Artifacts
-
-For each rejected order, the evaluated system must produce an explanation artifact
-that identifies the blocking model facts or the objective trade-off responsible
-for rejection. The artifact must be checkable against the scheduling model and
-must expose enough structured information for the evaluator to test soundness,
-minimality, counterfactual validity, and stability. The evaluation does not
-prescribe how a submitted system obtains these artifacts.
-
-### Soundness Verification
-
-For each infeasibility explanation:
-1. Set-level check: verify the cited blocking facts are jointly sufficient to explain infeasibility under the scheduling model.
-2. Per-item check: verify each cited item is necessary by testing whether relaxing it restores a feasible witness.
-
-### Counterfactual Testing
-
-For each infeasibility explanation, derive a correction based on the constraint kinds cited:
-- STORAGE UPPER BOUND cited → add storage capacity
-- NO DOWNLINK cited → insert a synthetic downlink pass
-Apply to cloned instance, re-solve, verify the order becomes schedulable.
-
-### Stability Testing
-
-Re-run scheduling with 8 different solver random seeds. Compare explanation item sets across all 28 seed pairs using Jaccard similarity. Ideal: Jaccard = 1.0.
-
-### Reference Comparison
-
-Compare submitted explanations against independently checked scheduling-model ground truth. Measure non-causal attribution rate and incomplete conjunction rate.
+- Soundness checks passed 15/15, counterfactual validity 7/7, stability Jaccard 1.0 (28 seed pairs).
+- Core size avg 2.1, median 2.0, max 3.
+- Post-hoc baseline: non-causal attribution in 2/7 orders (29%), 2/9 attributions (22%);
+  incomplete on 3/3 multi-cause orders (100%).

@@ -1,452 +1,163 @@
-"""
-Certificate extraction for why-not, why, and what-if queries.
+"""Solver-grounded why-not certificates (paper Section 4.2).
 
-Implements the certificate-based explanation methods from the paper:
-- Why-Not: Minimal Infeasible Subsets (MIS) via deletion-based algorithm
-- Why: Tight constraints and contrastive dominance
-- What-If: Minimal corrections via inverse optimization
+Works on the explicit, semantically tagged scheduling model handed over in a
+query file (see briefing/evaluation.md for the format).
+
+* Case 1 -- the augmented model M_a (model plus a_a = 1) is infeasible: the
+  certificate is a minimal infeasible subset (MIS) computed with the paper's
+  deletion-based algorithm. Every constraint of M_a is visited once, in model
+  order; it is removed for good if the remaining constraints plus the forcing
+  constraint stay infeasible, and kept otherwise.
+* Case 2 -- M_a is feasible but a was not selected: a contrastive certificate,
+  the orders of S* displaced by the optimal schedule with a forced, pruned to
+  the necessary displacements, plus the objective difference.
+
+Subset feasibility checks are exact CP-SAT solves (single worker, no time
+limit), so certificates do not depend on machine load or solver seed.
 """
 
 from __future__ import annotations
-import time
-import copy
-from dataclasses import dataclass, field
-from typing import Optional
+
+from typing import Iterable
+
 from ortools.sat.python import cp_model
 
-from data.scenario import Order, Pass
-from data.passes import get_downlink_passes_after, get_temporal_exclusion_pairs
-from method.scheduling_model import (
-    SchedulingModel, SchedulingResult,
-    TaggedConstraint, TAG_DOWNLINK, TAG_STORAGE, TAG_TEMPORAL, TAG_ASSIGNMENT,
-)
+TAG_ASSIGNMENT = "ASSIGNMENT"
 
 
-@dataclass
-class WhyNotCertificate:
-    """Certificate for why an order was not scheduled."""
-    order_id: str
-    case: str  # "infeasible" or "optimality_tradeoff"
-    mis: list[TaggedConstraint] = field(default_factory=list)
-    # For infeasible: MIS of constraints proving infeasibility
-    # For optimality: displaced orders with objective differences
-    displaced_orders: list = field(default_factory=list)
-    objective_difference: float = 0.0
-    constraint_kinds: list[str] = field(default_factory=list)  # e.g., ["DOWNLINK", "STORAGE"]
-    extraction_time_ms: float = 0.0
+def _call(obj, snake: str, camel: str, *args):
+    fn = getattr(obj, snake, None) or getattr(obj, camel)
+    return fn(*args)
 
 
-@dataclass
-class WhyCertificate:
-    """Certificate for why an order was selected."""
-    order_id: str
-    tight_constraints: list[TaggedConstraint] = field(default_factory=list)
-    dominated_alternatives: list = field(default_factory=list)  # (order_id, obj_diff)
-    extraction_time_ms: float = 0.0
+class ConstraintModel:
+    """CP-SAT view of the explicit model with one enforcement literal per constraint."""
 
+    def __init__(self, model_json: dict, seed: int = 0, with_objective: bool = False):
+        self.seed = seed
+        self.m = cp_model.CpModel()
+        self.bounds = {v["name"]: (int(v["lb"]), int(v["ub"])) for v in model_json["variables"]}
+        self.var = {}
+        for name, (lo, hi) in self.bounds.items():
+            self.var[name] = self.m.new_bool_var(name) if (lo, hi) == (0, 1) else self.m.new_int_var(lo, hi, name)
+        self.constraints = model_json["constraints"]
+        self.names = [c["name"] for c in self.constraints]
+        self.tag = {c["name"]: c["tag"] for c in self.constraints}
+        self.lit = {}
+        for c in self.constraints:
+            expr = sum(int(coef) * self.var[v] for v, coef in c["terms"])
+            lo = sum(min(int(coef) * self.bounds[v][0], int(coef) * self.bounds[v][1]) for v, coef in c["terms"])
+            hi = sum(max(int(coef) * self.bounds[v][0], int(coef) * self.bounds[v][1]) for v, coef in c["terms"])
+            lb = lo if c["lb"] is None else int(c["lb"])
+            ub = hi if c["ub"] is None else int(c["ub"])
+            ct = _call(self.m, "add_linear_constraint", "AddLinearConstraint", expr, lb, ub)
+            lit = self.m.new_bool_var(f"en__{c['name']}")
+            _call(ct, "only_enforce_if", "OnlyEnforceIf", lit)
+            self.lit[c["name"]] = lit
+        self.objective = None
+        if with_objective:
+            terms = model_json.get("objective", {}).get("terms", [])
+            self.objective = sum(int(coef) * self.var[v] for v, coef in terms)
+            self.m.maximize(self.objective)
 
-@dataclass
-class WhyIfCertificate:
-    """Certificate for what-if queries (minimal corrections)."""
-    order_id: str
-    corrections: list = field(default_factory=list)  # [(parameter, original_val, new_val, cost)]
-    total_cost: float = 0.0
-    validated: bool = False
-    validation_result: Optional[SchedulingResult] = None
+    def _solver(self) -> cp_model.CpSolver:
+        s = cp_model.CpSolver()
+        s.parameters.num_workers = 1
+        s.parameters.random_seed = self.seed
+        return s
+
+    def _assume(self, enabled: Iterable[str], forced: dict[str, int]) -> None:
+        assumptions = [self.lit[n] for n in enabled]
+        for v, val in forced.items():
+            assumptions.append(self.var[v] if val else self.var[v].Not())
+        _call(self.m, "clear_assumptions", "ClearAssumptions")
+        _call(self.m, "add_assumptions", "AddAssumptions", assumptions)
+
+    def status(self, enabled: Iterable[str], forced: dict[str, int]) -> str:
+        """'INFEASIBLE' / 'FEASIBLE' for the kept constraints plus forced values."""
+        self._assume(enabled, forced)
+        st = self._solver().solve(self.m)
+        _call(self.m, "clear_assumptions", "ClearAssumptions")
+        if st == cp_model.INFEASIBLE:
+            return "INFEASIBLE"
+        if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            return "FEASIBLE"
+        return "UNKNOWN"
+
+    def optimize(self, forced: dict[str, int]) -> tuple[str, float | None, dict[str, int]]:
+        """Optimal schedule with all constraints and the forced values (needs with_objective)."""
+        self._assume(self.names, forced)
+        s = self._solver()
+        st = s.solve(self.m)
+        _call(self.m, "clear_assumptions", "ClearAssumptions")
+        if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            return ("INFEASIBLE" if st == cp_model.INFEASIBLE else "UNKNOWN"), None, {}
+        values = {n: int(s.value(v)) for n, v in self.var.items() if n.startswith("a_")}
+        return "OPTIMAL", float(s.objective_value), values
 
 
 class CertificateExtractor:
-    """
-    Extracts solver-grounded certificates for scheduling explanations.
+    """Why-not certificates for the rejected orders of one query file."""
 
-    Uses a deletion-based algorithm to find Minimal Infeasible Subsets (MIS)
-    for why-not queries, and contrastive analysis for why queries.
-    """
+    def __init__(self, query: dict, seed: int = 0):
+        self.query = query
+        self.seed = seed
+        self.feas = ConstraintModel(query["model"], seed=seed)
+        self._opt = None
+        self.schedule = query.get("schedule", {})
 
-    def __init__(
-        self,
-        base_model: SchedulingModel,
-        orders: list[Order],
-        passes: list[Pass],
-        parameters: dict,
-    ):
-        self.base_model = base_model
-        self.orders = orders
-        self.passes = passes
-        self.params = parameters
-        self.pass_map = {p.id: p for p in passes}
+    @property
+    def opt(self) -> ConstraintModel:
+        if self._opt is None:
+            self._opt = ConstraintModel(self.query["model"], seed=self.seed, with_objective=True)
+        return self._opt
 
-    def explain_why_not(self, order_id: str, seed: int = 42) -> WhyNotCertificate:
-        """
-        Explain why order_id is not in the schedule.
+    def explain_why_not(self, order_id: str) -> dict:
+        forced = {f"a_{order_id}": 1}
+        st = self.feas.status(self.feas.names, forced)
+        if st == "INFEASIBLE":
+            mis = self._extract_mis(forced)
+            kinds = sorted({self.feas.tag[n] for n in mis} - {TAG_ASSIGNMENT})
+            return {"case": "infeasible", "constraints": mis, "constraint_kinds": kinds}
+        if st == "FEASIBLE":
+            return self._contrastive(order_id)
+        return {"case": "unknown"}
 
-        Creates an augmented model M_a by forcing a_a = 1 and extracts:
-        - If infeasible: a Minimal Infeasible Subset (MIS)
-        - If feasible but not optimal: contrastive certificate
-        """
-        start_time = time.time()
-
-        # Clone the base model
-        model = self._create_augmented_model(order_id)
-
-        # Solve the augmented model
-        result = model.solve(seed=seed)
-
-        certificate = WhyNotCertificate(order_id=order_id, case="unknown")
-
-        if result.status == "INFEASIBLE":
-            # Case 1: infeasible → extract MIS
-            certificate.case = "infeasible"
-            mis = self._extract_mis(model, order_id)
-            certificate.mis = mis
-            certificate.constraint_kinds = list(set(
-                tag for c in mis for tag in c.tags
-                if tag not in (TAG_ASSIGNMENT,)
-            ))
-        elif result.status in ("OPTIMAL", "FEASIBLE"):
-            # Case 2: feasible but not selected → contrastive
-            certificate.case = "optimality_tradeoff"
-            # Compare with base schedule
-            base_result = self.base_model.solve(seed=seed)
-            certificate.objective_difference = (
-                (base_result.objective_value or 0) - (result.objective_value or 0)
-            )
-            # Find displaced orders
-            displaced = [
-                o_id for o_id in base_result.scheduled_orders
-                if o_id not in result.scheduled_orders
-            ]
-            certificate.displaced_orders = displaced
-        else:
-            certificate.case = "unknown"
-
-        certificate.extraction_time_ms = (time.time() - start_time) * 1000.0
-        return certificate
-
-    def _create_augmented_model(self, order_id: str) -> SchedulingModel:
-        """Create an augmented scheduling model with a_o = 1."""
-        model = SchedulingModel(
-            orders=self.orders,
-            passes=self.passes,
-            parameters=self.params,
-            name=f"Augmented_{order_id}",
-            log_search=False,
-            extra_forcing_order=order_id,
-        )
-        return model
-
-    def _extract_mis(
-        self,
-        model: SchedulingModel,
-        order_id: str,
-    ) -> list[TaggedConstraint]:
-        """
-        Extract a Minimal Infeasible Subset using the deletion-based algorithm.
-
-        Starting from all constraints in the infeasible model, iteratively
-        remove each constraint and check if the relaxed problem is still
-        infeasible. If yes, the constraint is redundant and permanently removed.
-        If no, the constraint is necessary and retained.
-
-        The remaining set after processing all constraints is the MIS.
-        """
-        # The paper's deletion-based MIS algorithm starts from the whole
-        # augmented constraint set, then removes constraints that are redundant
-        # for the infeasibility. Do not pre-filter by tag or variable name here:
-        # that would make the certificate a heuristic explanation rather than an
-        # irreducible infeasible subsystem of the solver model.
-        candidate_constraints = [c for c in model.constraints if not c.is_forcing]
-
-        # Deletion-based MIS algorithm
-        remaining = set(c.cid for c in candidate_constraints)
-
-        for c in candidate_constraints:
-            if c.cid not in remaining:
+    def _extract_mis(self, forced: dict[str, int]) -> list[str]:
+        """Deletion-based MIS (paper Section 4.2): one pass over M_a in model order."""
+        remaining = list(self.feas.names)
+        for c in list(self.feas.names):
+            candidate = [n for n in remaining if n != c]
+            if not candidate:
                 continue
+            if self.feas.status(candidate, forced) == "INFEASIBLE":
+                remaining = candidate  # c is redundant for this infeasibility
+        return remaining
 
-            # Try removing this constraint from the current infeasible subset.
-            mis_candidate = [cc for cc in candidate_constraints if cc.cid in remaining and cc.cid != c.cid]
-
-            if not mis_candidate:
-                continue
-
-            # Create a temporary model with only the candidate MIS
-            test_model = self._build_partial_model(model, order_id, mis_candidate)
-
-            if test_model is not None:
-                result = test_model.solve(time_limit_s=5.0)
-                if result.status == "INFEASIBLE":
-                    # Constraint is redundant for this infeasibility and can be
-                    # deleted. Unknown/time-limited subset solves are kept
-                    # conservatively so extraction does not fabricate an IIS.
-                    remaining.discard(c.cid)
-                else:
-                    # Feasible means the constraint is necessary. UNKNOWN,
-                    # MODEL_INVALID, or any other status is treated as
-                    # inconclusive and the constraint is retained.
-                    pass
-            else:
-                # Couldn't build partial model, keep constraint
-                pass
-
-        # Build the final MIS
-        mis = [c for c in candidate_constraints if c.cid in remaining]
-        return mis
-
-    def _build_partial_model(
-        self,
-        original_model: SchedulingModel,
-        order_id: str,
-        constraints_to_keep: list[TaggedConstraint],
-    ) -> Optional[SchedulingModel]:
-        """
-        Build a model with a subset of constraints from the original.
-        Used for MIS extraction: remove one constraint at a time and test feasibility.
-        """
-        try:
-            keep_names = {c.name for c in constraints_to_keep}
-            # Get all non-forcing constraint names from original model
-            all_names = {c.name for c in original_model.constraints if not c.is_forcing}
-            disabled = all_names - keep_names
-
-            model = SchedulingModel(
-                orders=self.orders,
-                passes=self.passes,
-                parameters=self.params,
-                name="Partial_MIS_Test",
-                log_search=False,
-                disabled_constraint_names=disabled,
-                extra_forcing_order=order_id,
-            )
-            return model
-        except Exception as e:
-            print(f"    _build_partial_model failed: {e}")
-            return None
-
-    def verify_soundness(
-        self,
-        certificate: WhyNotCertificate,
-        seed: int = 42,
-    ) -> dict:
-        """
-        Verify soundness of an infeasibility certificate.
-
-        Two IIS checks:
-        1. Set-level: the cited constraints plus the forcing constraint are infeasible.
-        2. Per-constraint: removing any cited constraint from that set makes it feasible.
-        """
-        if certificate.case != "infeasible":
-            return {"sound": True, "checks": [], "notes": "Not infeasible case"}
-
-        model = self._create_augmented_model(certificate.order_id)
-        checks = []
-
-        # Check 1: the cited set itself is jointly sufficient for infeasibility.
-        set_level = False
-        if certificate.mis:
-            test_model_all = self._build_partial_model(model, certificate.order_id, certificate.mis)
-            if test_model_all:
-                result_all = test_model_all.solve(time_limit_s=5.0)
-                set_level = result_all.status == "INFEASIBLE"
-        checks.append({
-            "check": "set_level",
-            "passed": set_level,
-            "description": "MIS constraints plus forcing are jointly infeasible",
-        })
-
-        # Check 2: Per-constraint necessity
-        for c in certificate.mis:
-            # Temporarily remove this constraint
-            remaining = [cc for cc in certificate.mis if cc.cid != c.cid]
-            test_model = self._build_partial_model(model, certificate.order_id, remaining)
-            if test_model:
-                result = test_model.solve(time_limit_s=5.0)
-                necessary = result.status in ("OPTIMAL", "FEASIBLE")
-            else:
-                necessary = True  # Conservative: assume necessary
-            checks.append({
-                "check": f"per_constraint_{c.name}",
-                "passed": necessary,
-                "constraint": c.name,
-                "description": f"Removing {c.name} from the MIS restores feasibility",
-            })
-
-        all_passed = all(ch["passed"] for ch in checks)
-        return {"sound": all_passed, "checks": checks}
-
-    def verify_counterfactual(
-        self,
-        certificate: WhyNotCertificate,
-    ) -> dict:
-        """
-        Verify counterfactual validity by deriving and testing corrections.
-
-        For each constraint kind in the MIS:
-        - STORAGE → add storage capacity
-        - DOWNLINK → insert synthetic downlink pass
-        - TEMPORAL → remove conflicting pass
-        """
-        if certificate.case != "infeasible":
-            return {"valid": True, "notes": "Not infeasible case"}
-
-        results = []
-        constraint_kinds = set(certificate.constraint_kinds)
-        corrected_params = dict(self.params)
-        corrected_passes = list(self.passes)
-
-        if TAG_STORAGE in constraint_kinds:
-            corrected_params["storage_capacity_gb"] += 2.0
-            results.append({
-                "kind": TAG_STORAGE,
-                "correction": "add_storage_2GB",
-                "valid": None,
-            })
-
-        if TAG_DOWNLINK in constraint_kinds:
-            added = 0
-            for c in certificate.mis:
-                if TAG_DOWNLINK not in c.tags:
-                    continue
-                pass_id = self._parse_pass_id_from_constraint(c)
-                if not pass_id or pass_id not in self.pass_map:
-                    continue
-                img_pass = self.pass_map[pass_id]
-                synth_pass = Pass(
-                    id=f"SYNTH_DL_{certificate.order_id}_{added}",
-                    satellite=img_pass.satellite,
-                    pass_type="downlink",
-                    start_time=img_pass.end_time + 60,
-                    end_time=img_pass.end_time + 660,
-                    duration_s=600,
-                    ground_station=next((p.ground_station for p in self.passes if p.ground_station), None),
-                    data_volume_gb=2.0,
-                    tags=["DOWNLINK"],
-                )
-                corrected_passes.append(synth_pass)
-                added += 1
-            results.append({
-                "kind": TAG_DOWNLINK,
-                "correction": "add_synthetic_downlink",
-                "valid": None,
-            })
-
-        corrected_model = SchedulingModel(
-            orders=self.orders,
-            passes=corrected_passes,
-            parameters=corrected_params,
-            log_search=False,
-            extra_forcing_order=certificate.order_id,
-        )
-        corrected_result = corrected_model.solve(seed=42)
-        valid = (
-            corrected_result.status in ("OPTIMAL", "FEASIBLE")
-            and certificate.order_id in corrected_result.scheduled_orders
-        )
-        for r in results:
-            r["valid"] = valid
-
-        return {"valid": valid, "details": results}
-
-    def _parse_pass_id_from_constraint(self, c: TaggedConstraint) -> Optional[str]:
-        """Extract pass ID from a constraint's variable names."""
-        for var in c.variables:
-            var_str = str(var)
-            # Look for patterns like "y_P003" or "d_P003"
-            if "_P" in var_str:
-                parts = var_str.split("_")
-                for part in parts:
-                    if part.startswith("P"):
-                        return part
-        return None
-
-    def compute_stability(
-        self,
-        order_id: str,
-        seeds: list[int],
-    ) -> float:
-        """
-        Compute stability of certificates across solver seeds.
-        Returns Jaccard similarity between certificate constraint sets.
-        """
-        certificates = []
-        for seed in seeds:
-            cert = self.explain_why_not(order_id, seed=seed)
-            certificates.append(cert)
-
-        if len(certificates) < 2:
-            return 1.0
-
-        # Jaccard similarity: |A ∩ B| / |A ∪ B| for constraint IDs
-        jaccard_scores = []
-        for i in range(len(certificates)):
-            for j in range(i + 1, len(certificates)):
-                c1_ids = set(c.cid for c in certificates[i].mis)
-                c2_ids = set(c.cid for c in certificates[j].mis)
-                if len(c1_ids | c2_ids) == 0:
-                    jaccard = 1.0
-                else:
-                    jaccard = len(c1_ids & c2_ids) / len(c1_ids | c2_ids)
-                jaccard_scores.append(jaccard)
-
-        return sum(jaccard_scores) / len(jaccard_scores) if jaccard_scores else 1.0
+    def _contrastive(self, order_id: str) -> dict:
+        """Displaced orders of S* when a is forced in, pruned to the necessary ones."""
+        base_sched = list(self.schedule.get("scheduled_orders", []))
+        base_obj = self.schedule.get("objective_value")
+        st, obj_a, values = self.opt.optimize({f"a_{order_id}": 1})
+        if st != "OPTIMAL":
+            return {"case": "unknown"}
+        displaced = [b for b in base_sched if values.get(f"a_{b}", 0) == 0]
+        kept = [b for b in base_sched if b not in displaced]
+        necessary = list(displaced)
+        for b in list(displaced):
+            trial = [d for d in necessary if d != b]
+            forced = {f"a_{order_id}": 1}
+            forced.update({f"a_{k}": 1 for k in kept + [d for d in displaced if d not in trial]})
+            if self.feas.status(self.feas.names, forced) == "FEASIBLE":
+                necessary = trial  # b can stay in the plan together with a
+        return {
+            "case": "optimality_tradeoff",
+            "displaced_orders": necessary,
+            "objective_difference": (float(base_obj) - obj_a) if base_obj is not None else None,
+        }
 
 
-def run_certificates_on_instance(
-    orders: list[Order],
-    passes: list[Pass],
-    parameters: dict,
-    rejected_orders: list[str],
-    base_result: SchedulingResult,
-    seeds: list[int] = None,
-) -> dict:
-    """
-    Run certificate extraction on all rejected orders of an instance.
-
-    Returns a dict with certificates for each rejected order and aggregate metrics.
-    """
-    if seeds is None:
-        seeds = list(range(8))  # 8 seeds for stability test
-
-    # Build base model
-    base_model = SchedulingModel(
-        orders=orders,
-        passes=passes,
-        parameters=parameters,
-        name="Base_Scheduling",
-        log_search=False,
-    )
-
-    extractor = CertificateExtractor(base_model, orders, passes, parameters)
-
-    results = {
-        "certificates": {},
-        "aggregate": {
-            "total_infeasible": 0,
-            "total_optimality_tradeoff": 0,
-            "total_constraints_cited": 0,
-            "core_sizes": [],
-            "constraint_kind_counts": {},
-        },
-        "stability": {},
-    }
-
-    for o_id in rejected_orders:
-        cert = extractor.explain_why_not(o_id, seed=seeds[0])
-        results["certificates"][o_id] = cert
-
-        if cert.case == "infeasible":
-            results["aggregate"]["total_infeasible"] += 1
-            results["aggregate"]["total_constraints_cited"] += len(cert.mis)
-            results["aggregate"]["core_sizes"].append(len(cert.mis))
-            for kind in cert.constraint_kinds:
-                results["aggregate"]["constraint_kind_counts"][kind] = \
-                    results["aggregate"]["constraint_kind_counts"].get(kind, 0) + 1
-        else:
-            results["aggregate"]["total_optimality_tradeoff"] += 1
-
-        # Stability across seeds
-        if len(seeds) > 1:
-            jaccard = extractor.compute_stability(o_id, seeds)
-            results["stability"][o_id] = jaccard
-
-    return results
+def explain_query(query: dict, seed: int = 0) -> dict:
+    ex = CertificateExtractor(query, seed=seed)
+    answers = {q["order_id"]: ex.explain_why_not(q["order_id"]) for q in query.get("queries", [])}
+    return {"format": "eo-whynot-answer/v1", "instance_id": query.get("instance_id"), "answers": answers}
