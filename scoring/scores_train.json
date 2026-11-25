@@ -28,13 +28,13 @@
     },
     "infeasible_queried_orders": {
       "svalbard_correctness": 32,
-      "committed_plan_certificates": 14
+      "committed_plan_certificates": 48
     },
-    "queried_orders": 91,
+    "queried_orders": 106,
     "conjunction_orders": 15,
     "minimum_core_size_avg": {
       "svalbard_correctness": 4.8125,
-      "committed_plan_certificates": 9.857142857142858
+      "committed_plan_certificates": 8.25
     },
     "minimum_core_unknown": 0
   },
@@ -68,22 +68,22 @@
         "certificate_method": {
           "certificate_soundness_rate": 1.0,
           "soundness_checks_passed_ratio": 1.0,
-          "counterfactual_validity_ratio": 0.9285714285714286,
+          "counterfactual_validity_ratio": 0.8958333333333334,
           "stability_jaccard": 1.0,
-          "core_size_avg": 10.0,
-          "core_size_median": 11.5,
-          "core_size_max": 20.0,
-          "minimum_core_rate": 0.9285714285714286
+          "core_size_avg": 10.104166666666666,
+          "core_size_median": 8.0,
+          "core_size_max": 31.0,
+          "minimum_core_rate": 0.6041666666666666
         },
         "posthoc_baseline": {
-          "certificate_soundness_rate": 0.14285714285714285,
-          "soundness_checks_passed_ratio": 0.14285714285714285,
-          "counterfactual_validity_ratio": 0.14285714285714285,
-          "stability_jaccard": 0.14285714285714285,
-          "core_size_avg": 191.0,
-          "core_size_median": 211.0,
-          "core_size_max": 264.0,
-          "minimum_core_rate": 0.14285714285714285
+          "certificate_soundness_rate": 0.020833333333333332,
+          "soundness_checks_passed_ratio": 0.052083333333333336,
+          "counterfactual_validity_ratio": 0.020833333333333332,
+          "stability_jaccard": 0.020833333333333332,
+          "core_size_avg": 233.47916666666666,
+          "core_size_median": 245.0,
+          "core_size_max": 299.0,
+          "minimum_core_rate": 0.020833333333333332
         }
       }
     },
