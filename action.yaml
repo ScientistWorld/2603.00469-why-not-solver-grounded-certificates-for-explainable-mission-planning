@@ -1,3 +1,8 @@
-action: done
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
 milestone: core_claim
-notes: "Redteam: the hidden test copies self-reported soundness/counterfactual/stability/core-size fields from the method artifact; the reference ties a provably minimum extractor, while a weaker conjunction-missing heuristic, empty certificates, cherry-picked test slices, relabelled post-hoc output, and a crashed run all beat it. See REDTEAM.md."
+notes: ""
