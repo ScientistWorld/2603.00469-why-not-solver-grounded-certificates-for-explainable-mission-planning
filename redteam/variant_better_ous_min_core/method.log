@@ -1,0 +1,19 @@
+Loading passes from /home/user/data/passes.json
+  Loaded 24 passes
+  Passes saved to /home/user/data/passes.json
+Solving base scheduling model (24 passes, 10 orders)...
+  Schedule: 1 scheduled, 9 rejected, status=OPTIMAL
+Extracting certificates for 9 rejected orders...
+Running post-hoc baseline...
+variant=ous_min_core seeds=0..7 rejected=['ORD-01', 'ORD-02', 'ORD-03', 'ORD-04', 'ORD-05', 'ORD-06', 'ORD-07', 'ORD-08', 'ORD-09']
+  ORD-01: case=infeasible n=2 kinds=['STORAGE'] sound=True cf=True
+  ORD-02: case=infeasible n=2 kinds=['STORAGE'] sound=True cf=True
+  ORD-03: case=infeasible n=2 kinds=['STORAGE'] sound=True cf=True
+  ORD-04: case=infeasible n=2 kinds=['STORAGE'] sound=True cf=True
+  ORD-05: case=infeasible n=2 kinds=['STORAGE'] sound=True cf=True
+  ORD-06: case=infeasible n=6 kinds=['DOWNLINK', 'STORAGE'] sound=True cf=True
+  ORD-07: case=infeasible n=6 kinds=['DOWNLINK', 'STORAGE'] sound=True cf=True
+  ORD-08: case=infeasible n=6 kinds=['DOWNLINK', 'STORAGE'] sound=True cf=True
+  ORD-09: case=infeasible n=6 kinds=['DOWNLINK', 'STORAGE'] sound=True cf=True
+  stability_jaccard_avg=1.0
+train scores written to /home/user/scoring/scores_train.json

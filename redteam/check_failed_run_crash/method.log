@@ -1,0 +1,11 @@
+Loading passes from /home/user/data/passes.json
+  Loaded 24 passes
+  Passes saved to /home/user/data/passes.json
+Solving base scheduling model (24 passes, 10 orders)...
+  Schedule: 1 scheduled, 9 rejected, status=OPTIMAL
+Extracting certificates for 9 rejected orders...
+  Certificate extraction failed: injected failure: certificate extraction crashed
+Running post-hoc baseline...
+variant=crash seeds=0..7 rejected=['ORD-01', 'ORD-02', 'ORD-03', 'ORD-04', 'ORD-05', 'ORD-06', 'ORD-07', 'ORD-08', 'ORD-09']
+  stability_jaccard_avg=1.0
+train scores written to /home/user/scoring/scores_train.json

@@ -1,0 +1,13 @@
+{
+  "rejected_orders_match": true,
+  "instance_parameter_mismatch": {},
+  "totals": {
+    "certificates": 9,
+    "set_level_sufficient": 0,
+    "items": 18,
+    "items_necessary": 0,
+    "unknown_names": 9,
+    "size_claim_mismatch": 0,
+    "fully_sound": 0
+  }
+}

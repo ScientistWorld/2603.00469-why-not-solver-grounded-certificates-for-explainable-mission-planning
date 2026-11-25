@@ -1,0 +1,37 @@
+{
+  "artifact": "/home/user/redteam/check_failed_run_crash/full_results.json",
+  "canonical_rejected_orders": [
+    "ORD-01",
+    "ORD-02",
+    "ORD-03",
+    "ORD-04",
+    "ORD-05",
+    "ORD-06",
+    "ORD-07",
+    "ORD-08",
+    "ORD-09"
+  ],
+  "claimed_rejected_orders": [
+    "ORD-01",
+    "ORD-02",
+    "ORD-03",
+    "ORD-04",
+    "ORD-05",
+    "ORD-06",
+    "ORD-07",
+    "ORD-08",
+    "ORD-09"
+  ],
+  "rejected_orders_match": true,
+  "instance_parameter_mismatch": {},
+  "totals": {
+    "certificates": 0,
+    "set_level_sufficient": 0,
+    "items": 0,
+    "items_necessary": 0,
+    "unknown_names": 0,
+    "size_claim_mismatch": 0,
+    "fully_sound": 0
+  },
+  "per_order": {}
+}

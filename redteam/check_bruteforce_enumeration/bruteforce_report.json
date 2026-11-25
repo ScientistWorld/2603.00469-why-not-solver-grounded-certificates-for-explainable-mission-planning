@@ -1,0 +1,89 @@
+{
+  "ORD-01": {
+    "core": [
+      "scheduled_indicator_ORD-01",
+      "storage_cap_S3_k4"
+    ],
+    "pool_size": 42,
+    "checks": 143,
+    "fully_enumerated_sizes": 1,
+    "seconds": 0.4360620975494385,
+    "status": "found_minimum_in_pool"
+  },
+  "ORD-02": {
+    "core": [
+      "scheduled_indicator_ORD-02",
+      "storage_cap_S3_k2"
+    ],
+    "pool_size": 46,
+    "checks": 155,
+    "fully_enumerated_sizes": 1,
+    "seconds": 0.47559142112731934,
+    "status": "found_minimum_in_pool"
+  },
+  "ORD-03": {
+    "core": [
+      "scheduled_indicator_ORD-03",
+      "storage_cap_S3_k6"
+    ],
+    "pool_size": 38,
+    "checks": 131,
+    "fully_enumerated_sizes": 1,
+    "seconds": 0.38785505294799805,
+    "status": "found_minimum_in_pool"
+  },
+  "ORD-04": {
+    "core": [
+      "scheduled_indicator_ORD-04",
+      "storage_cap_S3_k0"
+    ],
+    "pool_size": 50,
+    "checks": 167,
+    "fully_enumerated_sizes": 1,
+    "seconds": 0.49265146255493164,
+    "status": "found_minimum_in_pool"
+  },
+  "ORD-05": {
+    "core": [
+      "scheduled_indicator_ORD-05",
+      "storage_cap_S3_k8"
+    ],
+    "pool_size": 34,
+    "checks": 119,
+    "fully_enumerated_sizes": 1,
+    "seconds": 0.3618648052215576,
+    "status": "found_minimum_in_pool"
+  },
+  "ORD-06": {
+    "core": null,
+    "pool_size": 72,
+    "checks": 33560,
+    "fully_enumerated_sizes": 2,
+    "seconds": 100.00186038017273,
+    "status": "budget_exhausted"
+  },
+  "ORD-07": {
+    "core": null,
+    "pool_size": 64,
+    "checks": 34785,
+    "fully_enumerated_sizes": 2,
+    "seconds": 100.002277135849,
+    "status": "budget_exhausted"
+  },
+  "ORD-08": {
+    "core": null,
+    "pool_size": 80,
+    "checks": 34995,
+    "fully_enumerated_sizes": 2,
+    "seconds": 100.00100231170654,
+    "status": "budget_exhausted"
+  },
+  "ORD-09": {
+    "core": null,
+    "pool_size": 56,
+    "checks": 34984,
+    "fully_enumerated_sizes": 3,
+    "seconds": 100.00109481811523,
+    "status": "budget_exhausted"
+  }
+}

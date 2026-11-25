@@ -1,0 +1,108 @@
+{
+  "ORD-01": {
+    "iterations": 3,
+    "n_correction_sets": 2,
+    "seconds": 0.02519536018371582,
+    "optimal": true,
+    "core": [
+      "scheduled_indicator_ORD-01",
+      "storage_cap_S3_k8"
+    ]
+  },
+  "ORD-02": {
+    "iterations": 3,
+    "n_correction_sets": 2,
+    "seconds": 0.025829553604125977,
+    "optimal": true,
+    "core": [
+      "scheduled_indicator_ORD-02",
+      "storage_cap_S3_k8"
+    ]
+  },
+  "ORD-03": {
+    "iterations": 3,
+    "n_correction_sets": 2,
+    "seconds": 0.04993152618408203,
+    "optimal": true,
+    "core": [
+      "scheduled_indicator_ORD-03",
+      "storage_cap_S3_k8"
+    ]
+  },
+  "ORD-04": {
+    "iterations": 3,
+    "n_correction_sets": 2,
+    "seconds": 0.07734942436218262,
+    "optimal": true,
+    "core": [
+      "scheduled_indicator_ORD-04",
+      "storage_cap_S3_k8"
+    ]
+  },
+  "ORD-05": {
+    "iterations": 3,
+    "n_correction_sets": 2,
+    "seconds": 0.03810238838195801,
+    "optimal": true,
+    "core": [
+      "scheduled_indicator_ORD-05",
+      "storage_cap_S3_k8"
+    ]
+  },
+  "ORD-06": {
+    "iterations": 7,
+    "n_correction_sets": 6,
+    "seconds": 0.07332968711853027,
+    "optimal": true,
+    "core": [
+      "pass_usage_ORD-06_P001",
+      "pass_usage_ORD-06_P006",
+      "scheduled_indicator_ORD-06",
+      "downlink_req_P001_none",
+      "downlink_req_P006_none",
+      "storage_cap_S3_k8"
+    ]
+  },
+  "ORD-07": {
+    "iterations": 7,
+    "n_correction_sets": 6,
+    "seconds": 0.07477188110351562,
+    "optimal": true,
+    "core": [
+      "pass_usage_ORD-07_P002",
+      "pass_usage_ORD-07_P007",
+      "scheduled_indicator_ORD-07",
+      "downlink_req_P002_none",
+      "downlink_req_P007_none",
+      "storage_cap_S3_k8"
+    ]
+  },
+  "ORD-08": {
+    "iterations": 7,
+    "n_correction_sets": 6,
+    "seconds": 0.08997774124145508,
+    "optimal": true,
+    "core": [
+      "pass_usage_ORD-08_P003",
+      "pass_usage_ORD-08_P008",
+      "scheduled_indicator_ORD-08",
+      "downlink_req_P003_none",
+      "downlink_req_P008_none",
+      "storage_cap_S3_k8"
+    ]
+  },
+  "ORD-09": {
+    "iterations": 7,
+    "n_correction_sets": 6,
+    "seconds": 0.12199783325195312,
+    "optimal": true,
+    "core": [
+      "pass_usage_ORD-09_P004",
+      "pass_usage_ORD-09_P009",
+      "scheduled_indicator_ORD-09",
+      "downlink_req_P004_none",
+      "downlink_req_P009_none",
+      "storage_cap_S3_k8"
+    ]
+  }
+}

@@ -1,0 +1,447 @@
+{
+  "test_instance": "svalbard",
+  "parameters": {
+    "n_orders": 10,
+    "storage_capacity_gb": 8.0,
+    "storage_initial_gb": 6.4,
+    "satellite_initial_storage_gb": {
+      "S1": 0.0,
+      "S2": 0.0,
+      "S3": 6.4
+    },
+    "storage_free_gb": 1.5999999999999996,
+    "order_data_gb": 1.8,
+    "n_ground_stations": 1,
+    "sim_duration_h": 12.0
+  },
+  "pass_generation": {
+    "method": "loaded",
+    "total_passes": 24,
+    "imaging_passes": 20,
+    "downlink_passes": 4,
+    "time_ms": 1.1076927185058594,
+    "S1_imaging": 5,
+    "S1_downlink": 0,
+    "S2_imaging": 5,
+    "S2_downlink": 0,
+    "S3_imaging": 10,
+    "S3_downlink": 4
+  },
+  "scheduling": {
+    "status": "OPTIMAL",
+    "objective_value": 1201.0,
+    "solve_time_ms": 198.88734817504883,
+    "scheduled_orders": [
+      "ORD-10"
+    ],
+    "rejected_orders": [
+      "ORD-01",
+      "ORD-02",
+      "ORD-03",
+      "ORD-04",
+      "ORD-05",
+      "ORD-06",
+      "ORD-07",
+      "ORD-08",
+      "ORD-09"
+    ],
+    "selected_passes": [
+      "P020"
+    ],
+    "selected_downlink_passes": [
+      "P021",
+      "P022",
+      "P023",
+      "P024"
+    ],
+    "n_scheduled": 1,
+    "n_rejected": 9
+  },
+  "certificates": {
+    "total": 9,
+    "infeasible": 9,
+    "optimality_tradeoff": 0,
+    "extraction_time_ms": 31467.35405921936,
+    "per_order": {
+      "ORD-01": {
+        "case": "infeasible",
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "per_constraint_STORAGE",
+            "passed": true,
+            "constraint": "STORAGE"
+          },
+          {
+            "check": "per_constraint_TEMPORAL",
+            "passed": true,
+            "constraint": "TEMPORAL"
+          }
+        ],
+        "counterfactual_valid": true,
+        "explainer": "post-hoc schedule-state inspection (baseline/posthoc_explainer.py)"
+      },
+      "ORD-02": {
+        "case": "infeasible",
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "per_constraint_STORAGE",
+            "passed": true,
+            "constraint": "STORAGE"
+          },
+          {
+            "check": "per_constraint_TEMPORAL",
+            "passed": true,
+            "constraint": "TEMPORAL"
+          }
+        ],
+        "counterfactual_valid": true,
+        "explainer": "post-hoc schedule-state inspection (baseline/posthoc_explainer.py)"
+      },
+      "ORD-03": {
+        "case": "infeasible",
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "per_constraint_STORAGE",
+            "passed": true,
+            "constraint": "STORAGE"
+          },
+          {
+            "check": "per_constraint_TEMPORAL",
+            "passed": true,
+            "constraint": "TEMPORAL"
+          }
+        ],
+        "counterfactual_valid": true,
+        "explainer": "post-hoc schedule-state inspection (baseline/posthoc_explainer.py)"
+      },
+      "ORD-04": {
+        "case": "infeasible",
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "per_constraint_STORAGE",
+            "passed": true,
+            "constraint": "STORAGE"
+          },
+          {
+            "check": "per_constraint_TEMPORAL",
+            "passed": true,
+            "constraint": "TEMPORAL"
+          }
+        ],
+        "counterfactual_valid": true,
+        "explainer": "post-hoc schedule-state inspection (baseline/posthoc_explainer.py)"
+      },
+      "ORD-05": {
+        "case": "infeasible",
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "per_constraint_STORAGE",
+            "passed": true,
+            "constraint": "STORAGE"
+          },
+          {
+            "check": "per_constraint_TEMPORAL",
+            "passed": true,
+            "constraint": "TEMPORAL"
+          }
+        ],
+        "counterfactual_valid": true,
+        "explainer": "post-hoc schedule-state inspection (baseline/posthoc_explainer.py)"
+      },
+      "ORD-06": {
+        "case": "infeasible",
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "per_constraint_STORAGE",
+            "passed": true,
+            "constraint": "STORAGE"
+          },
+          {
+            "check": "per_constraint_TEMPORAL",
+            "passed": true,
+            "constraint": "TEMPORAL"
+          }
+        ],
+        "counterfactual_valid": true,
+        "explainer": "post-hoc schedule-state inspection (baseline/posthoc_explainer.py)"
+      },
+      "ORD-07": {
+        "case": "infeasible",
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "per_constraint_STORAGE",
+            "passed": true,
+            "constraint": "STORAGE"
+          },
+          {
+            "check": "per_constraint_TEMPORAL",
+            "passed": true,
+            "constraint": "TEMPORAL"
+          }
+        ],
+        "counterfactual_valid": true,
+        "explainer": "post-hoc schedule-state inspection (baseline/posthoc_explainer.py)"
+      },
+      "ORD-08": {
+        "case": "infeasible",
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "per_constraint_STORAGE",
+            "passed": true,
+            "constraint": "STORAGE"
+          },
+          {
+            "check": "per_constraint_TEMPORAL",
+            "passed": true,
+            "constraint": "TEMPORAL"
+          }
+        ],
+        "counterfactual_valid": true,
+        "explainer": "post-hoc schedule-state inspection (baseline/posthoc_explainer.py)"
+      },
+      "ORD-09": {
+        "case": "infeasible",
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "per_constraint_STORAGE",
+            "passed": true,
+            "constraint": "STORAGE"
+          },
+          {
+            "check": "per_constraint_TEMPORAL",
+            "passed": true,
+            "constraint": "TEMPORAL"
+          }
+        ],
+        "counterfactual_valid": true,
+        "explainer": "post-hoc schedule-state inspection (baseline/posthoc_explainer.py)"
+      }
+    },
+    "core_size_avg": 3.7777777777777777,
+    "core_size_median": 2,
+    "core_size_max": 6,
+    "soundness_checks_passed": 34,
+    "soundness_checks_total": 34,
+    "counterfactual_valid": 9,
+    "counterfactual_total": 9,
+    "soundness_verification_ms": 230.59558868408203,
+    "counterfactual_testing_ms": 75.16074180603027,
+    "stability_jaccard_avg": 1.0
+  },
+  "baseline": {
+    "non_causal_attribution_count": 9,
+    "non_causal_attribution_rate": 1.0,
+    "non_causal_attributions": 9,
+    "total_baseline_attributions": 18,
+    "non_causal_attribution_fraction": 0.5,
+    "incomplete_conjunction_count": 4,
+    "incomplete_conjunction_rate": 1.0,
+    "conjunction_orders_count": 4,
+    "per_order": {
+      "ORD-01": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P011",
+        "all_candidates": [
+          "P011"
+        ]
+      },
+      "ORD-02": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P012",
+        "all_candidates": [
+          "P012"
+        ]
+      },
+      "ORD-03": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P013",
+        "all_candidates": [
+          "P013"
+        ]
+      },
+      "ORD-04": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P014",
+        "all_candidates": [
+          "P014"
+        ]
+      },
+      "ORD-05": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P015",
+        "all_candidates": [
+          "P015"
+        ]
+      },
+      "ORD-06": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P016",
+        "all_candidates": [
+          "P001",
+          "P006",
+          "P016"
+        ]
+      },
+      "ORD-07": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P017",
+        "all_candidates": [
+          "P002",
+          "P007",
+          "P017"
+        ]
+      },
+      "ORD-08": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P018",
+        "all_candidates": [
+          "P003",
+          "P008",
+          "P018"
+        ]
+      },
+      "ORD-09": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P019",
+        "all_candidates": [
+          "P004",
+          "P009",
+          "P019"
+        ]
+      }
+    }
+  },
+  "evaluation": {},
+  "timing": {
+    "pass_generation_ms": 1.1076927185058594,
+    "scheduling_solve_ms": 198.88734817504883,
+    "certificate_extraction_ms": 31467.35405921936,
+    "total_ms": 31667.349100112915
+  }
+}

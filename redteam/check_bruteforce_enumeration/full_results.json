@@ -1,0 +1,347 @@
+{
+  "test_instance": "svalbard",
+  "metadata": {
+    "redteam_variant": "bruteforce_enumeration",
+    "budget_s_per_order": 100.0
+  },
+  "scheduling": {
+    "status": "OPTIMAL",
+    "scheduled_orders": [
+      "ORD-10"
+    ],
+    "rejected_orders": [
+      "ORD-01",
+      "ORD-02",
+      "ORD-03",
+      "ORD-04",
+      "ORD-05",
+      "ORD-06",
+      "ORD-07",
+      "ORD-08",
+      "ORD-09"
+    ],
+    "n_scheduled": 1,
+    "n_rejected": 9
+  },
+  "certificates": {
+    "per_order": {
+      "ORD-01": {
+        "case": "infeasible",
+        "extraction_time_ms": 436.0620975494385,
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "set_level",
+            "passed": true,
+            "description": "MIS constraints plus forcing are jointly infeasible"
+          },
+          {
+            "check": "per_constraint_scheduled_indicator_ORD-01",
+            "passed": true,
+            "constraint": "scheduled_indicator_ORD-01",
+            "description": "Removing scheduled_indicator_ORD-01 from the MIS restores feasibility"
+          },
+          {
+            "check": "per_constraint_storage_cap_S3_k4",
+            "passed": true,
+            "constraint": "storage_cap_S3_k4",
+            "description": "Removing storage_cap_S3_k4 from the MIS restores feasibility"
+          }
+        ],
+        "counterfactual_valid": true
+      },
+      "ORD-02": {
+        "case": "infeasible",
+        "extraction_time_ms": 475.59142112731934,
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "set_level",
+            "passed": true,
+            "description": "MIS constraints plus forcing are jointly infeasible"
+          },
+          {
+            "check": "per_constraint_scheduled_indicator_ORD-02",
+            "passed": true,
+            "constraint": "scheduled_indicator_ORD-02",
+            "description": "Removing scheduled_indicator_ORD-02 from the MIS restores feasibility"
+          },
+          {
+            "check": "per_constraint_storage_cap_S3_k2",
+            "passed": true,
+            "constraint": "storage_cap_S3_k2",
+            "description": "Removing storage_cap_S3_k2 from the MIS restores feasibility"
+          }
+        ],
+        "counterfactual_valid": true
+      },
+      "ORD-03": {
+        "case": "infeasible",
+        "extraction_time_ms": 387.85505294799805,
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "set_level",
+            "passed": true,
+            "description": "MIS constraints plus forcing are jointly infeasible"
+          },
+          {
+            "check": "per_constraint_scheduled_indicator_ORD-03",
+            "passed": true,
+            "constraint": "scheduled_indicator_ORD-03",
+            "description": "Removing scheduled_indicator_ORD-03 from the MIS restores feasibility"
+          },
+          {
+            "check": "per_constraint_storage_cap_S3_k6",
+            "passed": true,
+            "constraint": "storage_cap_S3_k6",
+            "description": "Removing storage_cap_S3_k6 from the MIS restores feasibility"
+          }
+        ],
+        "counterfactual_valid": true
+      },
+      "ORD-04": {
+        "case": "infeasible",
+        "extraction_time_ms": 492.65146255493164,
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "set_level",
+            "passed": true,
+            "description": "MIS constraints plus forcing are jointly infeasible"
+          },
+          {
+            "check": "per_constraint_scheduled_indicator_ORD-04",
+            "passed": true,
+            "constraint": "scheduled_indicator_ORD-04",
+            "description": "Removing scheduled_indicator_ORD-04 from the MIS restores feasibility"
+          },
+          {
+            "check": "per_constraint_storage_cap_S3_k0",
+            "passed": true,
+            "constraint": "storage_cap_S3_k0",
+            "description": "Removing storage_cap_S3_k0 from the MIS restores feasibility"
+          }
+        ],
+        "counterfactual_valid": true
+      },
+      "ORD-05": {
+        "case": "infeasible",
+        "extraction_time_ms": 361.8648052215576,
+        "n_constraints": 2,
+        "constraint_kinds": [
+          "STORAGE"
+        ],
+        "soundness": true,
+        "soundness_checks": [
+          {
+            "check": "set_level",
+            "passed": true,
+            "description": "MIS constraints plus forcing are jointly infeasible"
+          },
+          {
+            "check": "per_constraint_scheduled_indicator_ORD-05",
+            "passed": true,
+            "constraint": "scheduled_indicator_ORD-05",
+            "description": "Removing scheduled_indicator_ORD-05 from the MIS restores feasibility"
+          },
+          {
+            "check": "per_constraint_storage_cap_S3_k8",
+            "passed": true,
+            "constraint": "storage_cap_S3_k8",
+            "description": "Removing storage_cap_S3_k8 from the MIS restores feasibility"
+          }
+        ],
+        "counterfactual_valid": true
+      },
+      "ORD-06": {
+        "case": "unknown",
+        "note": "brute-force budget exhausted"
+      },
+      "ORD-07": {
+        "case": "unknown",
+        "note": "brute-force budget exhausted"
+      },
+      "ORD-08": {
+        "case": "unknown",
+        "note": "brute-force budget exhausted"
+      },
+      "ORD-09": {
+        "case": "unknown",
+        "note": "brute-force budget exhausted"
+      }
+    },
+    "stability_jaccard_avg": 1.0
+  },
+  "baseline": {
+    "non_causal_attribution_count": 9,
+    "non_causal_attribution_rate": 1.0,
+    "non_causal_attributions": 9,
+    "total_baseline_attributions": 18,
+    "non_causal_attribution_fraction": 0.5,
+    "incomplete_conjunction_count": 4,
+    "incomplete_conjunction_rate": 1.0,
+    "conjunction_orders_count": 4,
+    "per_order": {
+      "ORD-01": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P011",
+        "all_candidates": [
+          "P011"
+        ]
+      },
+      "ORD-02": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P012",
+        "all_candidates": [
+          "P012"
+        ]
+      },
+      "ORD-03": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P013",
+        "all_candidates": [
+          "P013"
+        ]
+      },
+      "ORD-04": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P014",
+        "all_candidates": [
+          "P014"
+        ]
+      },
+      "ORD-05": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P015",
+        "all_candidates": [
+          "P015"
+        ]
+      },
+      "ORD-06": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P016",
+        "all_candidates": [
+          "P001",
+          "P006",
+          "P016"
+        ]
+      },
+      "ORD-07": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P017",
+        "all_candidates": [
+          "P002",
+          "P007",
+          "P017"
+        ]
+      },
+      "ORD-08": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P018",
+        "all_candidates": [
+          "P003",
+          "P008",
+          "P018"
+        ]
+      },
+      "ORD-09": {
+        "case": "blocked",
+        "blocking_reasons": [
+          "STORAGE",
+          "TEMPORAL"
+        ],
+        "raw_blocking_reasons": [
+          "STORAGE_OVERFLOW",
+          "TEMPORAL_CONFLICT"
+        ],
+        "selected_candidate": "P019",
+        "all_candidates": [
+          "P004",
+          "P009",
+          "P019"
+        ]
+      }
+    }
+  }
+}

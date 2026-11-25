@@ -1,0 +1,51 @@
+============================================================
+Reproducing: Why Not? Solver-Grounded Certificates
+============================================================
+
+Step 1: Generating deterministic Svalbard passes...
+  Generated 24 total passes
+  Imaging: 20, Downlink: 4
+  S1: 5 passes
+  S2: 5 passes
+  S3: 14 passes
+
+Step 2: Running certificate method...
+============================================================
+EO Scheduling Certificate Evaluation
+============================================================
+Loading passes from /home/user/data/passes.json
+  Loaded 24 passes
+  Passes saved to /home/user/data/passes.json
+Solving base scheduling model (24 passes, 10 orders)...
+  Schedule: 1 scheduled, 9 rejected, status=OPTIMAL
+Extracting certificates for 9 rejected orders...
+Running post-hoc baseline...
+
+--- Results Summary ---
+Status: OPTIMAL
+Scheduled orders: 1
+Rejected orders: 9
+Infeasibility certificates: 9
+Core size (avg/median/max): 3.8/2.0/6.0
+Soundness: 34/34
+Counterfactual: 9/9
+Stability Jaccard: 1.0
+
+Baseline failure rates:
+  Non-causal: 100.0%
+  Incomplete conjunction: 100.0%
+
+Timing:
+  Solve: 319.6 ms
+  Certificate extraction: 55629.4 ms
+Full results written to /home/user/scoring/full_results.json
+
+Step 3: Scoring method artifacts...
+Scores written to /home/user/scoring/scores.json
+
+============================================================
+Reproduction Complete
+============================================================
+Results written to: /home/user/scoring/scores.json
+Full results: /home/user/scoring/full_results.json
+train scores written to /home/user/scoring/scores_train.json

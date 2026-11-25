@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 311, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 303, in main
+    scores = build_scores(args.input_root, args.train_scores)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 275, in build_scores
+    certificate_results = filter_expected("svalbard_correctness", certificate_results, expected)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 241, in filter_expected
+    raise KeyError(
+KeyError: "Test slice could not score all train methods for svalbard_correctness: missing ['certificate_method']"

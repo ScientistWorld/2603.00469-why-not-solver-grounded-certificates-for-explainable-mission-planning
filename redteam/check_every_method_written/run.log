@@ -1,0 +1,2 @@
+  hidden test exit=0  scores_test.json before=absent after=a4dcd6f9a4e78f3c
+  hidden test exit=1  scores_test.json before=absent after=absent

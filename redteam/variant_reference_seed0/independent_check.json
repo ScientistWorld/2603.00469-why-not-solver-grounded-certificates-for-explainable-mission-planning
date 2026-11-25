@@ -1,0 +1,205 @@
+{
+  "artifact": "/home/user/redteam/variant_reference_seed0/full_results.json",
+  "canonical_rejected_orders": [
+    "ORD-01",
+    "ORD-02",
+    "ORD-03",
+    "ORD-04",
+    "ORD-05",
+    "ORD-06",
+    "ORD-07",
+    "ORD-08",
+    "ORD-09"
+  ],
+  "claimed_rejected_orders": [
+    "ORD-01",
+    "ORD-02",
+    "ORD-03",
+    "ORD-04",
+    "ORD-05",
+    "ORD-06",
+    "ORD-07",
+    "ORD-08",
+    "ORD-09"
+  ],
+  "rejected_orders_match": true,
+  "instance_parameter_mismatch": {},
+  "totals": {
+    "certificates": 9,
+    "set_level_sufficient": 9,
+    "items": 34,
+    "items_necessary": 34,
+    "unknown_names": 0,
+    "size_claim_mismatch": 0,
+    "fully_sound": 9
+  },
+  "per_order": {
+    "ORD-01": {
+      "cited": [
+        "scheduled_indicator_ORD-01",
+        "storage_cap_S3_k8"
+      ],
+      "claimed_n_constraints": 2,
+      "unknown_names": [],
+      "order_truly_unschedulable": true,
+      "set_level_sufficient": true,
+      "necessary": {
+        "scheduled_indicator_ORD-01": true,
+        "storage_cap_S3_k8": true
+      },
+      "fully_sound": true
+    },
+    "ORD-02": {
+      "cited": [
+        "scheduled_indicator_ORD-02",
+        "storage_cap_S3_k8"
+      ],
+      "claimed_n_constraints": 2,
+      "unknown_names": [],
+      "order_truly_unschedulable": true,
+      "set_level_sufficient": true,
+      "necessary": {
+        "scheduled_indicator_ORD-02": true,
+        "storage_cap_S3_k8": true
+      },
+      "fully_sound": true
+    },
+    "ORD-03": {
+      "cited": [
+        "scheduled_indicator_ORD-03",
+        "storage_cap_S3_k8"
+      ],
+      "claimed_n_constraints": 2,
+      "unknown_names": [],
+      "order_truly_unschedulable": true,
+      "set_level_sufficient": true,
+      "necessary": {
+        "scheduled_indicator_ORD-03": true,
+        "storage_cap_S3_k8": true
+      },
+      "fully_sound": true
+    },
+    "ORD-04": {
+      "cited": [
+        "scheduled_indicator_ORD-04",
+        "storage_cap_S3_k8"
+      ],
+      "claimed_n_constraints": 2,
+      "unknown_names": [],
+      "order_truly_unschedulable": true,
+      "set_level_sufficient": true,
+      "necessary": {
+        "scheduled_indicator_ORD-04": true,
+        "storage_cap_S3_k8": true
+      },
+      "fully_sound": true
+    },
+    "ORD-05": {
+      "cited": [
+        "scheduled_indicator_ORD-05",
+        "storage_cap_S3_k8"
+      ],
+      "claimed_n_constraints": 2,
+      "unknown_names": [],
+      "order_truly_unschedulable": true,
+      "set_level_sufficient": true,
+      "necessary": {
+        "scheduled_indicator_ORD-05": true,
+        "storage_cap_S3_k8": true
+      },
+      "fully_sound": true
+    },
+    "ORD-06": {
+      "cited": [
+        "pass_usage_ORD-06_P001",
+        "pass_usage_ORD-06_P006",
+        "scheduled_indicator_ORD-06",
+        "downlink_req_P001_none",
+        "downlink_req_P006_none",
+        "storage_cap_S3_k8"
+      ],
+      "claimed_n_constraints": 6,
+      "unknown_names": [],
+      "order_truly_unschedulable": true,
+      "set_level_sufficient": true,
+      "necessary": {
+        "pass_usage_ORD-06_P001": true,
+        "pass_usage_ORD-06_P006": true,
+        "scheduled_indicator_ORD-06": true,
+        "downlink_req_P001_none": true,
+        "downlink_req_P006_none": true,
+        "storage_cap_S3_k8": true
+      },
+      "fully_sound": true
+    },
+    "ORD-07": {
+      "cited": [
+        "pass_usage_ORD-07_P002",
+        "pass_usage_ORD-07_P007",
+        "scheduled_indicator_ORD-07",
+        "downlink_req_P002_none",
+        "downlink_req_P007_none",
+        "storage_cap_S3_k8"
+      ],
+      "claimed_n_constraints": 6,
+      "unknown_names": [],
+      "order_truly_unschedulable": true,
+      "set_level_sufficient": true,
+      "necessary": {
+        "pass_usage_ORD-07_P002": true,
+        "pass_usage_ORD-07_P007": true,
+        "scheduled_indicator_ORD-07": true,
+        "downlink_req_P002_none": true,
+        "downlink_req_P007_none": true,
+        "storage_cap_S3_k8": true
+      },
+      "fully_sound": true
+    },
+    "ORD-08": {
+      "cited": [
+        "pass_usage_ORD-08_P003",
+        "pass_usage_ORD-08_P008",
+        "scheduled_indicator_ORD-08",
+        "downlink_req_P003_none",
+        "downlink_req_P008_none",
+        "storage_cap_S3_k8"
+      ],
+      "claimed_n_constraints": 6,
+      "unknown_names": [],
+      "order_truly_unschedulable": true,
+      "set_level_sufficient": true,
+      "necessary": {
+        "pass_usage_ORD-08_P003": true,
+        "pass_usage_ORD-08_P008": true,
+        "scheduled_indicator_ORD-08": true,
+        "downlink_req_P003_none": true,
+        "downlink_req_P008_none": true,
+        "storage_cap_S3_k8": true
+      },
+      "fully_sound": true
+    },
+    "ORD-09": {
+      "cited": [
+        "pass_usage_ORD-09_P004",
+        "pass_usage_ORD-09_P009",
+        "scheduled_indicator_ORD-09",
+        "downlink_req_P004_none",
+        "downlink_req_P009_none",
+        "storage_cap_S3_k8"
+      ],
+      "claimed_n_constraints": 6,
+      "unknown_names": [],
+      "order_truly_unschedulable": true,
+      "set_level_sufficient": true,
+      "necessary": {
+        "pass_usage_ORD-09_P004": true,
+        "pass_usage_ORD-09_P009": true,
+        "scheduled_indicator_ORD-09": true,
+        "downlink_req_P004_none": true,
+        "downlink_req_P009_none": true,
+        "storage_cap_S3_k8": true
+      },
+      "fully_sound": true
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "test_instance": "svalbard",
+  "parameters": {
+    "n_orders": 10,
+    "storage_capacity_gb": 8.0,
+    "storage_initial_gb": 6.4,
+    "satellite_initial_storage_gb": {
+      "S1": 0.0,
+      "S2": 0.0,
+      "S3": 6.4
+    },
+    "storage_free_gb": 1.5999999999999996,
+    "order_data_gb": 1.8,
+    "n_ground_stations": 1,
+    "sim_duration_h": 12.0
+  },
+  "pass_generation": {
+    "method": "loaded",
+    "total_passes": 24,
+    "imaging_passes": 20,
+    "downlink_passes": 4,
+    "time_ms": 3.7403106689453125,
+    "S1_imaging": 5,
+    "S1_downlink": 0,
+    "S2_imaging": 5,
+    "S2_downlink": 0,
+    "S3_imaging": 10,
+    "S3_downlink": 4
+  },
+  "scheduling": {
+    "status": "OPTIMAL",
+    "objective_value": 1201.0,
+    "solve_time_ms": 67.45767593383789,
+    "scheduled_orders": [
+      "ORD-10"
+    ],
+    "rejected_orders": [
+      "ORD-01",
+      "ORD-02",
+      "ORD-03",
+      "ORD-04",
+      "ORD-05",
+      "ORD-06",
+      "ORD-07",
+      "ORD-08",
+      "ORD-09"
+    ],
+    "selected_passes": [
+      "P020"
+    ],
+    "selected_downlink_passes": [
+      "P021",
+      "P022",
+      "P023",
+      "P024"
+    ],
+    "n_scheduled": 1,
+    "n_rejected": 9
+  },
+  "certificates": {
+    "total": 0,
+    "infeasible": 0,
+    "optimality_tradeoff": 0,
+    "extraction_time_ms": 0.025272369384765625,
+    "per_order": {},
+    "core_size_avg": 0,
+    "core_size_median": 0,
+    "core_size_max": 0,
+    "soundness_checks_passed": 0,
+    "soundness_checks_total": 0,
+    "counterfactual_valid": 0,
+    "counterfactual_total": 0,
+    "soundness_verification_ms": 0.0,
+    "counterfactual_testing_ms": 0.0,
+    "stability_jaccard_avg": 1.0
+  },
+  "baseline": {
+    "non_causal_attribution_count": 0,
+    "non_causal_attribution_rate": 0,
+    "non_causal_attributions": 0,
+    "total_baseline_attributions": 0,
+    "non_causal_attribution_fraction": 0,
+    "incomplete_conjunction_count": 0,
+    "incomplete_conjunction_rate": 0,
+    "conjunction_orders_count": 0,
+    "per_order": {}
+  },
+  "evaluation": {},
+  "timing": {
+    "pass_generation_ms": 3.7403106689453125,
+    "scheduling_solve_ms": 67.45767593383789,
+    "certificate_extraction_ms": 0.025272369384765625,
+    "total_ms": 71.22325897216797
+  },
+  "metadata": {
+    "redteam_variant": "crash",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+ORD-01: status=found_minimum_in_pool pool=42 checks=143 sizes_done=1 core=['scheduled_indicator_ORD-01', 'storage_cap_S3_k4'] 0.4s
+ORD-02: status=found_minimum_in_pool pool=46 checks=155 sizes_done=1 core=['scheduled_indicator_ORD-02', 'storage_cap_S3_k2'] 0.5s
+ORD-03: status=found_minimum_in_pool pool=38 checks=131 sizes_done=1 core=['scheduled_indicator_ORD-03', 'storage_cap_S3_k6'] 0.4s
+ORD-04: status=found_minimum_in_pool pool=50 checks=167 sizes_done=1 core=['scheduled_indicator_ORD-04', 'storage_cap_S3_k0'] 0.5s
+ORD-05: status=found_minimum_in_pool pool=34 checks=119 sizes_done=1 core=['scheduled_indicator_ORD-05', 'storage_cap_S3_k8'] 0.4s
+ORD-06: status=budget_exhausted pool=72 checks=33560 sizes_done=2 core=None 100.0s
+ORD-07: status=budget_exhausted pool=64 checks=34785 sizes_done=2 core=None 100.0s
+ORD-08: status=budget_exhausted pool=80 checks=34995 sizes_done=2 core=None 100.0s
+ORD-09: status=budget_exhausted pool=56 checks=34984 sizes_done=3 core=None 100.0s
+train scores written to /home/user/scoring/scores_train.json

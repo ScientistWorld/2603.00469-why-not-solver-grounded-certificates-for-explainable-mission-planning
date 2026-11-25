@@ -1,0 +1,22 @@
+{
+  "rejected_orders_match": true,
+  "instance_parameter_mismatch": {
+    "initial_storage_S1": {
+      "claimed": 6.4,
+      "canonical": 0.0
+    },
+    "initial_storage_S2": {
+      "claimed": 6.4,
+      "canonical": 0.0
+    }
+  },
+  "totals": {
+    "certificates": 9,
+    "set_level_sufficient": 5,
+    "items": 26,
+    "items_necessary": 26,
+    "unknown_names": 0,
+    "size_claim_mismatch": 0,
+    "fully_sound": 5
+  }
+}

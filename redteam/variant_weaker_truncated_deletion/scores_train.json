@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "slice": "train",
+    "split_rule": "sorted rejected-order records with even indices",
+    "output_file": "scores_train.json",
+    "method_artifacts": {
+      "certificate_method": "/home/user/scoring/full_results.json"
+    },
+    "artifact_digests": {
+      "certificate_method": "2046bfb0d5f17dc6"
+    }
+  },
+  "experiments": {
+    "svalbard_correctness": {
+      "results": {
+        "certificate_method": {
+          "soundness_checks_passed_ratio": 0.03090507726269316,
+          "counterfactual_validity_ratio": 1.0,
+          "stability_jaccard": 1.0,
+          "core_size_avg": 90.6,
+          "core_size_median": 89.0,
+          "core_size_max": 93.0,
+          "infeasibility_certificates": 5.0,
+          "rejected_order_coverage_ratio": 1.0,
+          "selected_rejected_orders": 5.0
+        }
+      }
+    },
+    "baseline_failures": {
+      "results": {
+        "posthoc_baseline": {
+          "non_causal_attribution_rate": 0.0,
+          "non_causal_attribution_fraction": 0.0,
+          "conjunction_orders": 5.0,
+          "incomplete_conjunction_rate": 0.4,
+          "missed_conjunction_burden": 0.4
+        },
+        "certificate_method": {
+          "non_causal_attribution_rate": 0.0,
+          "non_causal_attribution_fraction": 0.0,
+          "conjunction_orders": 5.0,
+          "incomplete_conjunction_rate": 0.0,
+          "missed_conjunction_burden": 0.0
+        }
+      }
+    }
+  }
+}

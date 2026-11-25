@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 311, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 303, in main
+    scores = build_scores(args.input_root, args.train_scores)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 248, in build_scores
+    artifact_paths = discover_artifacts(input_root)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 65, in discover_artifacts
+    raise FileNotFoundError(
+FileNotFoundError: No method artifacts found under /home/user/scoring. Expected full_results.json, full_results_<method>.json, or method_outputs/*.json.

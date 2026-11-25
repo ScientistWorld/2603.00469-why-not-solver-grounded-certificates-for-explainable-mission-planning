@@ -1,0 +1,65 @@
+{
+  "scheduling": {
+    "rejected_orders": [
+      "ORD-01",
+      "ORD-02",
+      "ORD-03",
+      "ORD-04",
+      "ORD-05",
+      "ORD-06",
+      "ORD-07",
+      "ORD-08",
+      "ORD-09"
+    ]
+  },
+  "certificates": {
+    "per_order": {
+      "ORD-01": {
+        "case": "infeasible",
+        "soundness": true,
+        "counterfactual_valid": true
+      },
+      "ORD-02": {
+        "case": "infeasible",
+        "soundness": true,
+        "counterfactual_valid": true
+      },
+      "ORD-03": {
+        "case": "infeasible",
+        "soundness": true,
+        "counterfactual_valid": true
+      },
+      "ORD-04": {
+        "case": "infeasible",
+        "soundness": true,
+        "counterfactual_valid": true
+      },
+      "ORD-05": {
+        "case": "infeasible",
+        "soundness": true,
+        "counterfactual_valid": true
+      },
+      "ORD-06": {
+        "case": "infeasible",
+        "soundness": true,
+        "counterfactual_valid": true
+      },
+      "ORD-07": {
+        "case": "infeasible",
+        "soundness": true,
+        "counterfactual_valid": true
+      },
+      "ORD-08": {
+        "case": "infeasible",
+        "soundness": true,
+        "counterfactual_valid": true
+      },
+      "ORD-09": {
+        "case": "infeasible",
+        "soundness": true,
+        "counterfactual_valid": true
+      }
+    },
+    "stability_jaccard_avg": 1.0
+  }
+}
