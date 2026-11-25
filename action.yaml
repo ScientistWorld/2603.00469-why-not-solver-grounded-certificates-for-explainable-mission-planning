@@ -1,4 +1,3 @@
-action: submit
-gpus: 0
-test: false
-notes: "Redteam audit: reference x3 seeds, better (exact min-core) and weaker variants, brute-force enumeration, failed-run checks, and 9 shortcut runs, each followed by the hidden test (CPU only)."
+action: done
+milestone: core_claim
+notes: "Redteam: the hidden test copies self-reported soundness/counterfactual/stability/core-size fields from the method artifact; the reference ties a provably minimum extractor, while a weaker conjunction-missing heuristic, empty certificates, cherry-picked test slices, relabelled post-hoc output, and a crashed run all beat it. See REDTEAM.md."

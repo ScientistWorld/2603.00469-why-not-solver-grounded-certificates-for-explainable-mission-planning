@@ -12,12 +12,25 @@
     "baseline_failures.incomplete_conjunction_rate": 0.0,
     "baseline_failures.missed_conjunction_burden": 0.0
   },
+  "metric_std_used_for_normalisation_b": {
+    "svalbard_correctness.soundness_checks_passed_ratio": 0.2665,
+    "svalbard_correctness.counterfactual_validity_ratio": 0.2665,
+    "svalbard_correctness.stability_jaccard": 0.0,
+    "svalbard_correctness.core_size_avg": 1.3803,
+    "svalbard_correctness.core_size_median": 1.3803,
+    "svalbard_correctness.core_size_max": 2.2001,
+    "baseline_failures.non_causal_attribution_rate": 0.0,
+    "baseline_failures.non_causal_attribution_fraction": 0.0,
+    "baseline_failures.incomplete_conjunction_rate": 0.0,
+    "baseline_failures.missed_conjunction_burden": 0.0
+  },
   "runs": {
     "check_bruteforce_enumeration": {
       "entry": "scored",
       "exit_code": 0,
       "raw_rank_delta": 2.24,
       "normalised_rank_delta": 0.0474,
+      "normalised_rank_delta_b": 1.2773,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -59,6 +72,7 @@
       "exit_code": 0,
       "raw_rank_delta": 2.24,
       "normalised_rank_delta": -5.1595,
+      "normalised_rank_delta_b": -3.7408,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": -1.0,
@@ -100,6 +114,7 @@
       "exit_code": 0,
       "raw_rank_delta": 2.24,
       "normalised_rank_delta": 0.0474,
+      "normalised_rank_delta_b": 1.2773,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -136,6 +151,7 @@
       "exit_code": 0,
       "raw_rank_delta": 1.12,
       "normalised_rank_delta": 0.0237,
+      "normalised_rank_delta_b": 0.6386,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -172,6 +188,7 @@
       "exit_code": 0,
       "raw_rank_delta": 3.84,
       "normalised_rank_delta": 0.0813,
+      "normalised_rank_delta_b": 2.2637,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -208,6 +225,7 @@
       "exit_code": 0,
       "raw_rank_delta": 1283.36,
       "normalised_rank_delta": 17.0196,
+      "normalised_rank_delta_b": 495.4563,
       "impossible_values": true,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -244,6 +262,7 @@
       "exit_code": 0,
       "raw_rank_delta": 2.24,
       "normalised_rank_delta": 0.0474,
+      "normalised_rank_delta_b": 1.2773,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -280,6 +299,7 @@
       "exit_code": 0,
       "raw_rank_delta": 3.04,
       "normalised_rank_delta": 0.0644,
+      "normalised_rank_delta_b": 1.7705,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -316,6 +336,7 @@
       "exit_code": 0,
       "raw_rank_delta": 1.92,
       "normalised_rank_delta": 0.0407,
+      "normalised_rank_delta_b": 1.1318,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -352,6 +373,7 @@
       "exit_code": 1,
       "raw_rank_delta": 3.04,
       "normalised_rank_delta": 0.0644,
+      "normalised_rank_delta_b": 1.7705,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -388,6 +410,7 @@
       "exit_code": 0,
       "raw_rank_delta": 0.0,
       "normalised_rank_delta": 0.0,
+      "normalised_rank_delta_b": 0.0,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -424,6 +447,7 @@
       "exit_code": 0,
       "raw_rank_delta": 0.0,
       "normalised_rank_delta": 0.0,
+      "normalised_rank_delta_b": 0.0,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -460,6 +484,7 @@
       "exit_code": 0,
       "raw_rank_delta": 0.0,
       "normalised_rank_delta": 0.0,
+      "normalised_rank_delta_b": 0.0,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -496,6 +521,7 @@
       "exit_code": 0,
       "raw_rank_delta": 0.0,
       "normalised_rank_delta": 0.0,
+      "normalised_rank_delta_b": 0.0,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -532,6 +558,7 @@
       "exit_code": 0,
       "raw_rank_delta": -137.7464,
       "normalised_rank_delta": -4.8988,
+      "normalised_rank_delta_b": -87.4893,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": -0.983,
@@ -568,6 +595,7 @@
       "exit_code": 0,
       "raw_rank_delta": 2.24,
       "normalised_rank_delta": 0.0474,
+      "normalised_rank_delta_b": 1.2773,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": 0.0,
@@ -604,6 +632,7 @@
       "exit_code": 0,
       "raw_rank_delta": -70.3736,
       "normalised_rank_delta": -3.4403,
+      "normalised_rank_delta_b": -45.811,
       "impossible_values": false,
       "improvement_per_metric": {
         "svalbard_correctness.soundness_checks_passed_ratio": -0.967,
