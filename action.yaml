@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim
-notes: "Hardening verification v3: resumes after selection/train/test/paper steps (done); runs variants and shortcuts through the hidden test in short resumable chunks, seed-shift, train parity, stale-score probe (redteam/hardening/run_all.sh)."
+notes: "Hardened: hidden test runs every method on 24 held-out instances and re-verifies cited constraints; shortcuts score far below the reference; exact minimum cores beat the deletion reference on the new committed-plan experiment (z=3.7). See HARDENING.md."
