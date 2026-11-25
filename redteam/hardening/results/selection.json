@@ -1,0 +1,906 @@
+{
+ "rule": "Select the re-planning instance family on calibration seeds (analysis/setup step).\n\nRule, fixed before looking at any test instance: among the candidate re-planning\nsettings, take the one with the most orders per instance where the reference\ndeletion certificate is larger than the exact minimum core (the room a better\nextractor has); ties go to the setting with more infeasible orders per instance.\nCalibration seeds (900001-900008) are disjoint from every train/test seed.\nThe chosen family name is written into eval/train/instances.json and\neval/test/instances.json (same seeds, only the family field changes).\n",
+ "chosen": "frozen14",
+ "candidates": {
+  "frozen": {
+   "instances": 8,
+   "infeasible_orders": 60,
+   "infeasible_per_instance": 7.5,
+   "gap_orders": 15,
+   "gap_orders_per_instance": 1.875,
+   "gap_avg": 1.05,
+   "deletion_avg": 10.033333333333333,
+   "minimum_avg": 8.983333333333333,
+   "min_unknown": 0,
+   "seconds": 146.4,
+   "rows": [
+    {
+     "seed": 900001,
+     "order": "ORD-01",
+     "deletion": 3,
+     "minimum": 3
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-06",
+     "deletion": 2,
+     "minimum": 2
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-07",
+     "deletion": 16,
+     "minimum": 12
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-08",
+     "deletion": 17,
+     "minimum": 16
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-09",
+     "deletion": 19,
+     "minimum": 18
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-10",
+     "deletion": 17,
+     "minimum": 14
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-12",
+     "deletion": 19,
+     "minimum": 16
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-01",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-03",
+     "deletion": 8,
+     "minimum": 8
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-04",
+     "deletion": 8,
+     "minimum": 8
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-05",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-06",
+     "deletion": 2,
+     "minimum": 2
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-07",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-08",
+     "deletion": 7,
+     "minimum": 6
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-09",
+     "deletion": 8,
+     "minimum": 8
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-10",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-11",
+     "deletion": 6,
+     "minimum": 6
+    },
+    {
+     "seed": 900003,
+     "order": "ORD-01",
+     "deletion": 10,
+     "minimum": 10
+    },
+    {
+     "seed": 900003,
+     "order": "ORD-02",
+     "deletion": 8,
+     "minimum": 8
+    },
+    {
+     "seed": 900003,
+     "order": "ORD-03",
+     "deletion": 8,
+     "minimum": 8
+    },
+    {
+     "seed": 900003,
+     "order": "ORD-04",
+     "deletion": 14,
+     "minimum": 14
+    },
+    {
+     "seed": 900003,
+     "order": "ORD-07",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900003,
+     "order": "ORD-08",
+     "deletion": 10,
+     "minimum": 10
+    },
+    {
+     "seed": 900003,
+     "order": "ORD-09",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900003,
+     "order": "ORD-11",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900003,
+     "order": "ORD-12",
+     "deletion": 5,
+     "minimum": 5
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-03",
+     "deletion": 2,
+     "minimum": 2
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-04",
+     "deletion": 8,
+     "minimum": 8
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-05",
+     "deletion": 3,
+     "minimum": 3
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-06",
+     "deletion": 18,
+     "minimum": 18
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-07",
+     "deletion": 10,
+     "minimum": 10
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-09",
+     "deletion": 12,
+     "minimum": 12
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-10",
+     "deletion": 12,
+     "minimum": 10
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-11",
+     "deletion": 10,
+     "minimum": 10
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-12",
+     "deletion": 12,
+     "minimum": 12
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-01",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-02",
+     "deletion": 6,
+     "minimum": 6
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-03",
+     "deletion": 11,
+     "minimum": 11
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-06",
+     "deletion": 5,
+     "minimum": 5
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-07",
+     "deletion": 6,
+     "minimum": 6
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-08",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-09",
+     "deletion": 6,
+     "minimum": 4
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-10",
+     "deletion": 9,
+     "minimum": 9
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-12",
+     "deletion": 6,
+     "minimum": 3
+    },
+    {
+     "seed": 900006,
+     "order": "ORD-01",
+     "deletion": 8,
+     "minimum": 8
+    },
+    {
+     "seed": 900006,
+     "order": "ORD-05",
+     "deletion": 11,
+     "minimum": 11
+    },
+    {
+     "seed": 900006,
+     "order": "ORD-12",
+     "deletion": 6,
+     "minimum": 6
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-01",
+     "deletion": 40,
+     "minimum": 36
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-03",
+     "deletion": 40,
+     "minimum": 36
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-04",
+     "deletion": 3,
+     "minimum": 3
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-06",
+     "deletion": 34,
+     "minimum": 18
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-08",
+     "deletion": 28,
+     "minimum": 16
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-12",
+     "deletion": 6,
+     "minimum": 6
+    },
+    {
+     "seed": 900008,
+     "order": "ORD-01",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900008,
+     "order": "ORD-02",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900008,
+     "order": "ORD-03",
+     "deletion": 6,
+     "minimum": 6
+    },
+    {
+     "seed": 900008,
+     "order": "ORD-04",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900008,
+     "order": "ORD-08",
+     "deletion": 12,
+     "minimum": 12
+    },
+    {
+     "seed": 900008,
+     "order": "ORD-11",
+     "deletion": 12,
+     "minimum": 10
+    },
+    {
+     "seed": 900008,
+     "order": "ORD-12",
+     "deletion": 10,
+     "minimum": 5
+    }
+   ]
+  },
+  "frozen14": {
+   "instances": 8,
+   "infeasible_orders": 66,
+   "infeasible_per_instance": 8.25,
+   "gap_orders": 18,
+   "gap_orders_per_instance": 2.25,
+   "gap_avg": 1.7272727272727273,
+   "deletion_avg": 10.545454545454545,
+   "minimum_avg": 8.818181818181818,
+   "min_unknown": 0,
+   "seconds": 224.4,
+   "rows": [
+    {
+     "seed": 900001,
+     "order": "ORD-02",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-03",
+     "deletion": 6,
+     "minimum": 6
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-04",
+     "deletion": 16,
+     "minimum": 8
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-05",
+     "deletion": 18,
+     "minimum": 12
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-07",
+     "deletion": 6,
+     "minimum": 6
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-08",
+     "deletion": 9,
+     "minimum": 9
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-09",
+     "deletion": 20,
+     "minimum": 14
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-10",
+     "deletion": 16,
+     "minimum": 10
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-13",
+     "deletion": 9,
+     "minimum": 9
+    },
+    {
+     "seed": 900001,
+     "order": "ORD-14",
+     "deletion": 9,
+     "minimum": 9
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-02",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-03",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-04",
+     "deletion": 2,
+     "minimum": 2
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-05",
+     "deletion": 15,
+     "minimum": 11
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-06",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-07",
+     "deletion": 15,
+     "minimum": 15
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-08",
+     "deletion": 11,
+     "minimum": 11
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-11",
+     "deletion": 7,
+     "minimum": 6
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-12",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-13",
+     "deletion": 2,
+     "minimum": 2
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-14",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900003,
+     "order": "ORD-03",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900003,
+     "order": "ORD-08",
+     "deletion": 27,
+     "minimum": 27
+    },
+    {
+     "seed": 900003,
+     "order": "ORD-12",
+     "deletion": 29,
+     "minimum": 29
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-01",
+     "deletion": 9,
+     "minimum": 9
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-02",
+     "deletion": 16,
+     "minimum": 13
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-03",
+     "deletion": 9,
+     "minimum": 9
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-04",
+     "deletion": 12,
+     "minimum": 9
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-06",
+     "deletion": 3,
+     "minimum": 3
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-07",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-08",
+     "deletion": 2,
+     "minimum": 2
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-09",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-10",
+     "deletion": 9,
+     "minimum": 9
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-11",
+     "deletion": 2,
+     "minimum": 2
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-13",
+     "deletion": 12,
+     "minimum": 9
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-14",
+     "deletion": 10,
+     "minimum": 7
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-03",
+     "deletion": 8,
+     "minimum": 4
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-04",
+     "deletion": 3,
+     "minimum": 3
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-05",
+     "deletion": 3,
+     "minimum": 3
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-06",
+     "deletion": 14,
+     "minimum": 14
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-07",
+     "deletion": 10,
+     "minimum": 10
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-09",
+     "deletion": 8,
+     "minimum": 8
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-10",
+     "deletion": 16,
+     "minimum": 16
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-11",
+     "deletion": 8,
+     "minimum": 8
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-12",
+     "deletion": 3,
+     "minimum": 3
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-13",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-14",
+     "deletion": 18,
+     "minimum": 18
+    },
+    {
+     "seed": 900006,
+     "order": "ORD-06",
+     "deletion": 10,
+     "minimum": 10
+    },
+    {
+     "seed": 900006,
+     "order": "ORD-07",
+     "deletion": 12,
+     "minimum": 12
+    },
+    {
+     "seed": 900006,
+     "order": "ORD-09",
+     "deletion": 10,
+     "minimum": 3
+    },
+    {
+     "seed": 900006,
+     "order": "ORD-10",
+     "deletion": 10,
+     "minimum": 10
+    },
+    {
+     "seed": 900006,
+     "order": "ORD-12",
+     "deletion": 10,
+     "minimum": 10
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-01",
+     "deletion": 9,
+     "minimum": 9
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-02",
+     "deletion": 3,
+     "minimum": 3
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-03",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-04",
+     "deletion": 10,
+     "minimum": 8
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-05",
+     "deletion": 10,
+     "minimum": 10
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-09",
+     "deletion": 10,
+     "minimum": 10
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-10",
+     "deletion": 11,
+     "minimum": 11
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-12",
+     "deletion": 10,
+     "minimum": 8
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-13",
+     "deletion": 10,
+     "minimum": 10
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-14",
+     "deletion": 8,
+     "minimum": 7
+    },
+    {
+     "seed": 900008,
+     "order": "ORD-05",
+     "deletion": 34,
+     "minimum": 16
+    },
+    {
+     "seed": 900008,
+     "order": "ORD-09",
+     "deletion": 8,
+     "minimum": 8
+    },
+    {
+     "seed": 900008,
+     "order": "ORD-12",
+     "deletion": 30,
+     "minimum": 12
+    },
+    {
+     "seed": 900008,
+     "order": "ORD-14",
+     "deletion": 31,
+     "minimum": 12
+    }
+   ]
+  },
+  "committed34": {
+   "instances": 8,
+   "infeasible_orders": 17,
+   "infeasible_per_instance": 2.125,
+   "gap_orders": 0,
+   "gap_orders_per_instance": 0.0,
+   "gap_avg": 0.0,
+   "deletion_avg": 8.352941176470589,
+   "minimum_avg": 8.352941176470589,
+   "min_unknown": 0,
+   "seconds": 32.2,
+   "rows": [
+    {
+     "seed": 900002,
+     "order": "ORD-01",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-05",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900002,
+     "order": "ORD-09",
+     "deletion": 9,
+     "minimum": 9
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-01",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-02",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-08",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900004,
+     "order": "ORD-12",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-02",
+     "deletion": 3,
+     "minimum": 3
+    },
+    {
+     "seed": 900005,
+     "order": "ORD-04",
+     "deletion": 2,
+     "minimum": 2
+    },
+    {
+     "seed": 900006,
+     "order": "ORD-11",
+     "deletion": 7,
+     "minimum": 7
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-01",
+     "deletion": 8,
+     "minimum": 8
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-02",
+     "deletion": 4,
+     "minimum": 4
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-03",
+     "deletion": 24,
+     "minimum": 24
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-04",
+     "deletion": 10,
+     "minimum": 10
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-06",
+     "deletion": 18,
+     "minimum": 18
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-10",
+     "deletion": 16,
+     "minimum": 16
+    },
+    {
+     "seed": 900007,
+     "order": "ORD-11",
+     "deletion": 5,
+     "minimum": 5
+    }
+   ]
+  }
+ }
+}

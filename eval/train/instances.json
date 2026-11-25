@@ -42,32 +42,32 @@
   },
   {
    "id": "train_07",
-   "family": "committed",
+   "family": "frozen14",
    "seed": 747580
   },
   {
    "id": "train_08",
-   "family": "committed",
+   "family": "frozen14",
    "seed": 398703
   },
   {
    "id": "train_09",
-   "family": "committed",
+   "family": "frozen14",
    "seed": 860225
   },
   {
    "id": "train_10",
-   "family": "committed",
+   "family": "frozen14",
    "seed": 787677
   },
   {
    "id": "train_11",
-   "family": "committed",
+   "family": "frozen14",
    "seed": 693139
   },
   {
    "id": "train_12",
-   "family": "committed",
+   "family": "frozen14",
    "seed": 285431
   }
  ]

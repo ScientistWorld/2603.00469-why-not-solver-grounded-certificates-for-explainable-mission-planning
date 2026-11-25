@@ -1,0 +1,4 @@
+frozen {'instances': 8, 'infeasible_orders': 60, 'infeasible_per_instance': 7.5, 'gap_orders': 15, 'gap_orders_per_instance': 1.875, 'gap_avg': 1.05, 'deletion_avg': 10.033333333333333, 'minimum_avg': 8.983333333333333, 'min_unknown': 0, 'seconds': 146.4}
+frozen14 {'instances': 8, 'infeasible_orders': 66, 'infeasible_per_instance': 8.25, 'gap_orders': 18, 'gap_orders_per_instance': 2.25, 'gap_avg': 1.7272727272727273, 'deletion_avg': 10.545454545454545, 'minimum_avg': 8.818181818181818, 'min_unknown': 0, 'seconds': 224.4}
+committed34 {'instances': 8, 'infeasible_orders': 17, 'infeasible_per_instance': 2.125, 'gap_orders': 0, 'gap_orders_per_instance': 0.0, 'gap_avg': 0.0, 'deletion_avg': 8.352941176470589, 'minimum_avg': 8.352941176470589, 'min_unknown': 0, 'seconds': 32.2}
+chosen re-planning family: frozen14

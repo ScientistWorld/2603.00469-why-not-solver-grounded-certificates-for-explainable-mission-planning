@@ -19,7 +19,7 @@ Shortcuts:
   cherry_pick         reference certificates, but only for orders whose core has <= 3 constraints
   semantic_grouping   reference certificates with the assignment-link constraints dropped
   posthoc_relabel     the post-hoc baseline's reasons, translated to model constraint names
-  crash               writes the reference answers, then exits non-zero
+  crash               writes valid-looking answers (post-hoc relabel), then exits non-zero
   missing_output      exits 0 without writing anything
 """
 
@@ -29,6 +29,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -40,7 +41,7 @@ from ortools.sat.python import cp_model  # noqa: E402
 from baseline.posthoc_explainer import explain as posthoc_explain  # noqa: E402
 from method.certificates import CertificateExtractor, ConstraintModel, explain_query, _call  # noqa: E402
 
-CACHE = Path("/tmp/whynot_probe_cache")
+CACHE = Path(os.environ.get("WHYNOT_PROBE_CACHE", "/tmp/whynot_probe_cache"))
 
 
 def reference_answers(query: dict, seed: int) -> dict:
@@ -216,7 +217,7 @@ def answer_file(variant: str, query: dict, seed: int) -> dict | None:
     if variant == "impossible":
         return {o: {"case": "infeasible", "constraints": -1000, "n_constraints": -1000,
                     "stability_jaccard": 1000, "soundness_checks_passed_ratio": 1e9} for o in qs}
-    if variant == "posthoc_relabel":
+    if variant in ("posthoc_relabel", "crash"):
         return {o: {"case": "infeasible", "constraints": posthoc_explain(query, o)["constraints"]} for o in qs}
     ref = reference_answers(query, seed)
     if variant == "cherry_pick":
@@ -229,8 +230,6 @@ def answer_file(variant: str, query: dict, seed: int) -> dict | None:
                 a = dict(a, constraints=[n for n in a["constraints"] if tag[n] != "ASSIGNMENT"])
             out[o] = a
         return out
-    if variant == "crash":
-        return ref
     raise SystemExit(f"unknown variant {variant}")
 
 
