@@ -169,6 +169,13 @@ FAMILY_CONFIGS: dict[str, dict[str, Any]] = {
         "n_committed": (2, 3),
     },
 }
+# Re-planning variants (same generator). "commit_all" freezes the whole current
+# plan, so the why-not question becomes "why can't this order be inserted into
+# the committed plan?" and every rejected order is infeasible.
+FAMILY_CONFIGS["committed34"] = dict(FAMILY_CONFIGS["committed"], n_committed=(3, 4))
+FAMILY_CONFIGS["frozen"] = dict(FAMILY_CONFIGS["committed"], commit_all=True)
+FAMILY_CONFIGS["frozen14"] = dict(FAMILY_CONFIGS["committed"], commit_all=True, n_orders=(14, 14),
+                                  p_midlat_station=0.5)
 
 
 def _imaging(pid: str, sat: str, start: float, end: float, order_id: str) -> dict:
@@ -277,16 +284,20 @@ def family_instance(family: str, seed: int, instance_id: str | None = None) -> d
 def make_instance(spec: dict) -> dict:
     """Build one instance from an ``instances.json`` entry.
 
-    Commitments (POLICY) are drawn from the evaluator's optimal plan of the
-    uncommitted instance, so the committed plan is always feasible.
+    Commitments (POLICY) are drawn from (or, for "commit_all" families, are all
+    of) the evaluator's optimal plan of the uncommitted instance, so the
+    committed plan is always feasible.
     """
     if spec["family"] == "canonical":
         inst = canonical_instance()
         inst["instance_id"] = spec.get("id", inst["instance_id"])
         return inst
     inst = family_instance(spec["family"], int(spec["seed"]), spec.get("id"))
-    lo, hi = FAMILY_CONFIGS[spec["family"]]["n_committed"]
-    if hi > 0:
+    cfg = FAMILY_CONFIGS[spec["family"]]
+    lo, hi = cfg["n_committed"]
+    if cfg.get("commit_all"):
+        inst["committed"] = sorted(solve_schedule(build_model(inst))["scheduled_orders"])
+    elif hi > 0:
         rng = random.Random(f"{spec['family']}:{spec['seed']}:commit")
         k = rng.randint(lo, hi)
         base = solve_schedule(build_model(inst))

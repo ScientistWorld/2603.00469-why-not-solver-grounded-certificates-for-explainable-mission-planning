@@ -159,7 +159,8 @@ def main() -> None:
     trc = load("scores_train_combined.json")
     if trc and comb:
         par = {}
-        for n in ("certificate_method", "var_ous_min_core", "var_reverse_deletion", "posthoc_baseline"):
+        for n in ("certificate_method", "var_ous_min_core", "var_reverse_deletion", "var_policy_first",
+                  "posthoc_baseline"):
             par[n] = {}
             for e in ("svalbard_correctness", "committed_plan_certificates"):
                 tr = rows(trc).get(e, {}).get(n)
@@ -175,6 +176,11 @@ def main() -> None:
         row = rows(stale)["svalbard_correctness"].get(REF_NAME)
         summary["stale_missing_probe"] = {"row": row, "status": stale["metadata"]["method_status"]}
         print("stale/missing probe certificate_method row:", row, stale["metadata"]["method_status"])
+    sel = load("selection.json")
+    if sel:
+        summary["selection"] = {"chosen": sel["chosen"], **{f: {k: v for k, v in d.items() if k != "rows"}
+                                                             for f, d in sel["candidates"].items()}}
+        print("re-planning family selection:", json.dumps(summary["selection"], indent=1))
     (R / "summary.json").write_text(json.dumps(summary, indent=1, default=str))
 
 

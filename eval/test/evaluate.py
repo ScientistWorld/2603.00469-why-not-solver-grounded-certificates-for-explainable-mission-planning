@@ -51,7 +51,7 @@ EXP_MAIN = "svalbard_correctness"
 EXP_COMMIT = "committed_plan_certificates"
 EXP_BASE = "baseline_failures"
 CERT_EXPERIMENTS = (EXP_MAIN, EXP_COMMIT)
-FAMILY_EXPERIMENT = {"canonical": EXP_MAIN, "svalbard": EXP_MAIN, "committed": EXP_COMMIT}
+PAPER_FAMILIES = ("canonical", "svalbard")  # every other family is a re-planning family
 CERT_METRICS = (
     "certificate_soundness_rate",
     "soundness_checks_passed_ratio",
@@ -91,7 +91,7 @@ def build_instances(cfg: dict, only: set[str] | None) -> list[dict]:
         out.append({
             "spec": spec,
             "id": spec["id"],
-            "experiment": FAMILY_EXPERIMENT[spec["family"]],
+            "experiment": EXP_MAIN if spec["family"] in PAPER_FAMILIES else EXP_COMMIT,
             "instance": inst,
             "model": model,
             "schedule": sched,

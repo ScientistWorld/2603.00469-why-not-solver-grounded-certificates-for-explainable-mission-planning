@@ -1,0 +1,1326 @@
+{
+ "svalbard": {
+  "instances": 8,
+  "orders": 41,
+  "min_unknown": 0,
+  "deletion_avg": 3.5365853658536586,
+  "minimum_avg": 3.5121951219512195,
+  "gap_avg": 0.024390243902439025,
+  "orders_with_gap": 1,
+  "max_gap": 1,
+  "seconds": 33.7,
+  "rows": [
+   {
+    "seed": 1,
+    "order": "ORD-01",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 1,
+    "order": "ORD-02",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 6,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 1,
+    "order": "ORD-03",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 1,
+    "order": "ORD-06",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 1,
+    "order": "ORD-07",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 1,
+    "order": "ORD-08",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 1,
+    "order": "ORD-09",
+    "deletion": 7,
+    "minimum": 7,
+    "iterations": 8,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 2,
+    "order": "ORD-03",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 2,
+    "order": "ORD-04",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 6,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 2,
+    "order": "ORD-05",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 2,
+    "order": "ORD-06",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 3,
+    "order": "ORD-02",
+    "deletion": 7,
+    "minimum": 7,
+    "iterations": 8,
+    "decisive": [
+     "STORAGE",
+     "TEMPORAL"
+    ]
+   },
+   {
+    "seed": 3,
+    "order": "ORD-09",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-02",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-03",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-05",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-08",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-01",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-03",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-05",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-06",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-07",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-09",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-10",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 6,
+    "order": "ORD-07",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-01",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-05",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-06",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-08",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-09",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-10",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-01",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-02",
+    "deletion": 7,
+    "minimum": 7,
+    "iterations": 8,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-03",
+    "deletion": 8,
+    "minimum": 8,
+    "iterations": 9,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-04",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-05",
+    "deletion": 6,
+    "minimum": 6,
+    "iterations": 7,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-06",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-07",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-08",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-09",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-10",
+    "deletion": 8,
+    "minimum": 7,
+    "iterations": 9,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   }
+  ]
+ },
+ "committed": {
+  "instances": 6,
+  "orders": 25,
+  "min_unknown": 0,
+  "deletion_avg": 5.72,
+  "minimum_avg": 5.72,
+  "gap_avg": 0.0,
+  "orders_with_gap": 0,
+  "max_gap": 0,
+  "seconds": 49.0,
+  "rows": [
+   {
+    "seed": 1,
+    "order": "ORD-01",
+    "deletion": 6,
+    "minimum": 6,
+    "iterations": 8,
+    "decisive": [
+     "STORAGE",
+     "TEMPORAL"
+    ]
+   },
+   {
+    "seed": 1,
+    "order": "ORD-07",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 5,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 1,
+    "order": "ORD-12",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 6,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-03",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-05",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-10",
+    "deletion": 8,
+    "minimum": 8,
+    "iterations": 9,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-11",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-01",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 6,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-03",
+    "deletion": 13,
+    "minimum": 13,
+    "iterations": 14,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-05",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-06",
+    "deletion": 18,
+    "minimum": 18,
+    "iterations": 19,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-08",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 6,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-09",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 6,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-11",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-12",
+    "deletion": 12,
+    "minimum": 12,
+    "iterations": 13,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 6,
+    "order": "ORD-02",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 6,
+    "order": "ORD-09",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-01",
+    "deletion": 10,
+    "minimum": 10,
+    "iterations": 11,
+    "decisive": [
+     "STORAGE",
+     "TEMPORAL",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-04",
+    "deletion": 7,
+    "minimum": 7,
+    "iterations": 23,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-06",
+    "deletion": 7,
+    "minimum": 7,
+    "iterations": 9,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-07",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 7,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-10",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 10,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-03",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-06",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-10",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   }
+  ]
+ },
+ "committed_more_commitments": {
+  "instances": 7,
+  "orders": 31,
+  "min_unknown": 0,
+  "deletion_avg": 7.0,
+  "minimum_avg": 6.580645161290323,
+  "gap_avg": 0.41935483870967744,
+  "orders_with_gap": 4,
+  "max_gap": 4,
+  "seconds": 67.2,
+  "rows": [
+   {
+    "seed": 1,
+    "order": "ORD-01",
+    "deletion": 6,
+    "minimum": 6,
+    "iterations": 14,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 1,
+    "order": "ORD-07",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 1,
+    "order": "ORD-12",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 6,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 2,
+    "order": "ORD-12",
+    "deletion": 14,
+    "minimum": 14,
+    "iterations": 15,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "TEMPORAL",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-03",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-05",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-08",
+    "deletion": 6,
+    "minimum": 6,
+    "iterations": 7,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-09",
+    "deletion": 6,
+    "minimum": 6,
+    "iterations": 7,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-10",
+    "deletion": 8,
+    "minimum": 8,
+    "iterations": 10,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-11",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-01",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 6,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-03",
+    "deletion": 17,
+    "minimum": 13,
+    "iterations": 19,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-04",
+    "deletion": 17,
+    "minimum": 15,
+    "iterations": 24,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-05",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 6,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-06",
+    "deletion": 22,
+    "minimum": 18,
+    "iterations": 21,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-08",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 7,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-09",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 6,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-11",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 8,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 5,
+    "order": "ORD-12",
+    "deletion": 8,
+    "minimum": 8,
+    "iterations": 19,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 6,
+    "order": "ORD-02",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 6,
+    "order": "ORD-09",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-01",
+    "deletion": 13,
+    "minimum": 10,
+    "iterations": 31,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-04",
+    "deletion": 7,
+    "minimum": 7,
+    "iterations": 25,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-05",
+    "deletion": 13,
+    "minimum": 13,
+    "iterations": 16,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-06",
+    "deletion": 7,
+    "minimum": 7,
+    "iterations": 11,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-07",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 10,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-10",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 11,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-12",
+    "deletion": 11,
+    "minimum": 11,
+    "iterations": 12,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-03",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-06",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-10",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   }
+  ]
+ },
+ "committed_tight": {
+  "instances": 7,
+  "orders": 22,
+  "min_unknown": 0,
+  "deletion_avg": 4.636363636363637,
+  "minimum_avg": 4.545454545454546,
+  "gap_avg": 0.09090909090909091,
+  "orders_with_gap": 2,
+  "max_gap": 1,
+  "seconds": 93.6,
+  "rows": [
+   {
+    "seed": 1,
+    "order": "ORD-01",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 8,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 1,
+    "order": "ORD-07",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 1,
+    "order": "ORD-12",
+    "deletion": 5,
+    "minimum": 5,
+    "iterations": 7,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 2,
+    "order": "ORD-05",
+    "deletion": 16,
+    "minimum": 15,
+    "iterations": 19,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "TEMPORAL",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 3,
+    "order": "ORD-01",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 3,
+    "order": "ORD-08",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-03",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-04",
+    "deletion": 8,
+    "minimum": 8,
+    "iterations": 9,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-05",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-08",
+    "deletion": 8,
+    "minimum": 8,
+    "iterations": 9,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-09",
+    "deletion": 12,
+    "minimum": 11,
+    "iterations": 13,
+    "decisive": [
+     "DOWNLINK",
+     "STORAGE",
+     "TEMPORAL",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-11",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 4,
+    "order": "ORD-12",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 6,
+    "order": "ORD-02",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 6,
+    "order": "ORD-08",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 6,
+    "order": "ORD-09",
+    "deletion": 2,
+    "minimum": 2,
+    "iterations": 3,
+    "decisive": [
+     "STORAGE"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-04",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-10",
+    "deletion": 6,
+    "minimum": 6,
+    "iterations": 7,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 7,
+    "order": "ORD-12",
+    "deletion": 4,
+    "minimum": 4,
+    "iterations": 5,
+    "decisive": [
+     "STORAGE",
+     "POLICY"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-03",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-06",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   },
+   {
+    "seed": 8,
+    "order": "ORD-10",
+    "deletion": 3,
+    "minimum": 3,
+    "iterations": 4,
+    "decisive": [
+     "DOWNLINK"
+    ]
+   }
+  ]
+ }
+}

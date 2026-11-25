@@ -1,0 +1,33 @@
+[train] building instances
+  instance canonical_svalbard: 176 constraints, 1 scheduled, 9 queried
+  instance train_01: 188 constraints, 3 scheduled, 7 queried
+  instance train_02: 148 constraints, 1 scheduled, 9 queried
+  instance train_03: 181 constraints, 2 scheduled, 8 queried
+  instance train_04: 142 constraints, 1 scheduled, 9 queried
+  instance train_05: 155 constraints, 2 scheduled, 8 queried
+  instance train_06: 178 constraints, 2 scheduled, 8 queried
+  instance train_07: 248 constraints, 9 scheduled, 3 queried
+  instance train_08: 213 constraints, 9 scheduled, 3 queried
+  instance train_09: 205 constraints, 4 scheduled, 8 queried
+  instance train_10: 264 constraints, 6 scheduled, 6 queried
+  instance train_11: 211 constraints, 4 scheduled, 8 queried
+  instance train_12: 210 constraints, 7 scheduled, 5 queried
+[train] methods on disk: ['certificate_method']
+  running certificate_method
+    seed=0 status=ok answered_instances=13 (74.2s)
+    seed=1 status=ok answered_instances=13 (88.4s)
+[train] computing ground truth
+  truth canonical_svalbard: 9 infeasible queried orders
+  truth train_01: 1 infeasible queried orders
+  truth train_02: 8 infeasible queried orders
+  truth train_03: 1 infeasible queried orders
+  truth train_04: 5 infeasible queried orders
+  truth train_05: 4 infeasible queried orders
+  truth train_06: 4 infeasible queried orders
+  truth train_07: 1 infeasible queried orders
+  truth train_08: 0 infeasible queried orders
+  truth train_09: 1 infeasible queried orders
+  truth train_10: 2 infeasible queried orders
+  truth train_11: 8 infeasible queried orders
+  truth train_12: 2 infeasible queried orders
+[train] scores written to /home/user/scoring/scores_train.json (184s)

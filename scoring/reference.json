@@ -2,17 +2,49 @@
   "experiments": {
     "svalbard_correctness": {
       "description": "Paper setting (Table 1, top): why-not explanations for the orders rejected on Svalbard-type instances (three SAR satellites, Svalbard as the only ground station, 10 orders, 12-hour window, randomised geometry and storage). Scored on held-out instances the method has never seen; every number is recomputed by the evaluator from the cited constraint names. The paper's numbers below come from its single 10-order instance; soundness, counterfactual validity and stability are scale-free claims, the core sizes are on the paper's instance only.",
-      "weight": 0.35,
+      "weight": 0.3,
       "primary_metric": "certificate_soundness_rate",
       "metrics": {
-        "certificate_soundness_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of infeasible queried orders whose answer cites real model constraints that are jointly sufficient for infeasibility (with the order forced in) and each individually necessary. A missing, malformed or wrongly classified answer counts as unsound."},
-        "soundness_checks_passed_ratio": {"higher_is_better": true, "coefficient": 0.5, "description": "Paper's per-cited-constraint soundness checks (tag validity, joint sufficiency, individual necessity), averaged per order; an order without a valid answer scores 0."},
-        "counterfactual_validity_ratio": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of infeasible queried orders with a sound answer whose evaluator-derived correction (the operator lever of every cited constraint applied to a copy of the instance) makes the order schedulable when re-solved."},
-        "stability_jaccard": {"higher_is_better": true, "coefficient": 0.5, "description": "Jaccard similarity of the cited constraint sets between two runs of the method with different solver seeds, per order (0 if the first answer is unsound or the second is missing)."},
-        "core_size_avg": {"higher_is_better": false, "coefficient": -1.0, "description": "Average number of cited constraints per infeasible order; an unsound or missing answer counts as the size of the whole model (citing everything)."},
-        "core_size_median": {"higher_is_better": false, "coefficient": -0.25, "description": "Median of the same per-order sizes."},
-        "core_size_max": {"higher_is_better": false, "coefficient": -0.25, "description": "Maximum of the same per-order sizes."},
-        "minimum_core_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of infeasible queried orders whose answer is sound and no larger than the smallest infeasible subset of the model (computed exactly by the evaluator)."}
+        "certificate_soundness_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of infeasible queried orders whose answer cites real model constraints that are jointly sufficient for infeasibility (with the order forced in) and each individually necessary. A missing, malformed or wrongly classified answer counts as unsound."
+        },
+        "soundness_checks_passed_ratio": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Paper's per-cited-constraint soundness checks (tag validity, joint sufficiency, individual necessity), averaged per order; an order without a valid answer scores 0."
+        },
+        "counterfactual_validity_ratio": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of infeasible queried orders with a sound answer whose evaluator-derived correction (the operator lever of every cited constraint applied to a copy of the instance) makes the order schedulable when re-solved."
+        },
+        "stability_jaccard": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Jaccard similarity of the cited constraint sets between two runs of the method with different solver seeds, per order (0 if the first answer is unsound or the second is missing)."
+        },
+        "core_size_avg": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Average number of cited constraints per infeasible order; an unsound or missing answer counts as the size of the whole model (citing everything)."
+        },
+        "core_size_median": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Median of the same per-order sizes."
+        },
+        "core_size_max": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Maximum of the same per-order sizes."
+        },
+        "minimum_core_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of infeasible queried orders whose answer is sound and no larger than the smallest infeasible subset of the model (computed exactly by the evaluator)."
+        }
       },
       "results": {
         "certificate_method": {
@@ -32,17 +64,49 @@
     },
     "committed_plan_certificates": {
       "description": "Extension where the paper's single-instance study falls short: the same why-not question on re-planning instances (12 orders, sometimes a second mid-latitude station, and 2-3 orders of the current plan committed by policy). Rejections now interact with committed acquisitions through storage, downlink and timing, so an order typically has several valid infeasibility proofs of different sizes. Same metrics and verification as svalbard_correctness. The paper reports no numbers for this setting; the scale-free claims (sound, valid, stable certificates) are listed, the paper's single-instance core sizes are kept under _paper_table1_single_instance.",
-      "weight": 0.45,
+      "weight": 0.5,
       "primary_metric": "certificate_soundness_rate",
       "metrics": {
-        "certificate_soundness_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "As in svalbard_correctness."},
-        "soundness_checks_passed_ratio": {"higher_is_better": true, "coefficient": 0.5, "description": "As in svalbard_correctness."},
-        "counterfactual_validity_ratio": {"higher_is_better": true, "coefficient": 1.0, "description": "As in svalbard_correctness (citing a commitment releases it)."},
-        "stability_jaccard": {"higher_is_better": true, "coefficient": 0.5, "description": "As in svalbard_correctness."},
-        "core_size_avg": {"higher_is_better": false, "coefficient": -1.0, "description": "As in svalbard_correctness."},
-        "core_size_median": {"higher_is_better": false, "coefficient": -0.25, "description": "As in svalbard_correctness."},
-        "core_size_max": {"higher_is_better": false, "coefficient": -0.25, "description": "As in svalbard_correctness."},
-        "minimum_core_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "As in svalbard_correctness."}
+        "certificate_soundness_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "As in svalbard_correctness."
+        },
+        "soundness_checks_passed_ratio": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "As in svalbard_correctness."
+        },
+        "counterfactual_validity_ratio": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "As in svalbard_correctness (citing a commitment releases it)."
+        },
+        "stability_jaccard": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "As in svalbard_correctness."
+        },
+        "core_size_avg": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "As in svalbard_correctness."
+        },
+        "core_size_median": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "As in svalbard_correctness."
+        },
+        "core_size_max": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "As in svalbard_correctness."
+        },
+        "minimum_core_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "As in svalbard_correctness."
+        }
       },
       "results": {
         "certificate_method": {
@@ -68,9 +132,21 @@
       "weight": 0.2,
       "primary_metric": "incomplete_conjunction_rate",
       "metrics": {
-        "non_causal_attribution_rate": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of orders (with at least one decisive kind) whose explanation names a non-decisive constraint kind."},
-        "non_causal_attribution_fraction": {"higher_is_better": false, "coefficient": -0.5, "description": "Per-order share of named kinds that are not decisive, averaged over the same orders."},
-        "incomplete_conjunction_rate": {"higher_is_better": false, "coefficient": -1.0, "description": "Fraction of multi-cause orders (two or more decisive kinds) whose explanation misses a decisive kind."}
+        "non_causal_attribution_rate": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Fraction of orders (with at least one decisive kind) whose explanation names a non-decisive constraint kind."
+        },
+        "non_causal_attribution_fraction": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Per-order share of named kinds that are not decisive, averaged over the same orders."
+        },
+        "incomplete_conjunction_rate": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Fraction of multi-cause orders (two or more decisive kinds) whose explanation misses a decisive kind."
+        }
       },
       "results": {
         "posthoc_baseline": {

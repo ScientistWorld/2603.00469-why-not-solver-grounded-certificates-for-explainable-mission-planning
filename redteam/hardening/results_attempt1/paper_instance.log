@@ -1,0 +1,9 @@
+[train] building instances
+  instance canonical_svalbard: 176 constraints, 1 scheduled, 9 queried
+[train] methods on disk: ['certificate_method']
+  running certificate_method
+    seed=0 status=ok answered_instances=1 (6.7s)
+    seed=1 status=ok answered_instances=1 (8.4s)
+[train] computing ground truth
+  truth canonical_svalbard: 9 infeasible queried orders
+[train] scores written to /home/user/scoring/scores.json (16s)

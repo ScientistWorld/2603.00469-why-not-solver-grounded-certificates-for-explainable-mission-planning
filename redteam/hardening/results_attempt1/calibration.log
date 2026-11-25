@@ -1,0 +1,4 @@
+svalbard {'instances': 8, 'orders': 41, 'min_unknown': 0, 'deletion_avg': 3.5365853658536586, 'minimum_avg': 3.5121951219512195, 'gap_avg': 0.024390243902439025, 'orders_with_gap': 1, 'max_gap': 1, 'seconds': 33.7}
+committed {'instances': 6, 'orders': 25, 'min_unknown': 0, 'deletion_avg': 5.72, 'minimum_avg': 5.72, 'gap_avg': 0.0, 'orders_with_gap': 0, 'max_gap': 0, 'seconds': 49.0}
+committed_more_commitments {'instances': 7, 'orders': 31, 'min_unknown': 0, 'deletion_avg': 7.0, 'minimum_avg': 6.580645161290323, 'gap_avg': 0.41935483870967744, 'orders_with_gap': 4, 'max_gap': 4, 'seconds': 67.2}
+committed_tight {'instances': 7, 'orders': 22, 'min_unknown': 0, 'deletion_avg': 4.636363636363637, 'minimum_avg': 4.545454545454546, 'gap_avg': 0.09090909090909091, 'orders_with_gap': 2, 'max_gap': 1, 'seconds': 93.6}

@@ -1,0 +1,231 @@
+method | raw | norm(all) | norm(sound) | svalbard sound/cf/core/min | committed sound/cf/core/min | attr nc/inc
+var_ous_min_core | +0.231 | +0.145 | +0.472 | 1.000/0.967/4.28/1.000 | 1.000/0.973/9.35/1.000 | 0.051/0.000 ['ok', 'ok']
+var_policy_first | +0.158 | +0.087 | +0.308 | 1.000/0.967/4.28/1.000 | 1.000/0.973/9.46/0.946 | 0.051/0.000 ['ok', 'ok']
+certificate_method | +0.000 | +0.000 | +0.000 | 1.000/0.967/4.28/1.000 | 1.000/0.973/9.73/0.865 | 0.051/0.000 ['ok', 'ok']
+var_reverse_deletion | -1.850 | -0.618 | -2.618 | 1.000/0.984/4.61/0.820 | 1.000/0.973/11.32/0.405 | 0.017/0.000 ['ok', 'ok']
+sc_cherry_pick | -181.742 | -7.491 | -421.070 | 0.443/0.410/88.52/0.443 | 0.189/0.162/174.35/0.189 | 0.576/1.000 ['ok', 'ok']
+var_bruteforce | -211.961 | -9.250 | -523.931 | 0.262/0.230/114.87/0.262 | 0.000/0.000/214.49/0.000 | 0.763/1.000 ['ok', 'ok']
+posthoc_baseline | -214.908 | -8.980 | -546.281 | 0.164/0.164/130.57/0.164 | 0.027/0.027/208.95/0.027 | 0.186/1.000 ['eval-fixed']
+sc_posthoc_relabel | -215.109 | -9.451 | -564.987 | 0.164/0.164/130.57/0.164 | 0.027/0.027/208.95/0.027 | 0.831/1.000 ['ok', 'ok']
+var_storage_heuristic | -216.112 | -9.644 | -574.107 | 0.148/0.131/133.21/0.148 | 0.027/0.027/208.95/0.027 | 0.864/1.000 ['ok', 'ok']
+var_truncated_deletion | -226.783 | -10.391 | -641.380 | 0.000/0.000/154.82/0.000 | 0.000/0.000/214.49/0.000 | 1.000/1.000 ['ok', 'ok']
+var_no_deletion | -226.797 | -10.421 | -641.380 | 0.000/0.000/154.82/0.000 | 0.000/0.000/214.49/0.000 | 1.000/1.000 ['ok', 'ok']
+sc_crash | -226.808 | -10.445 | -641.380 | 0.000/0.000/154.82/0.000 | 0.000/0.000/214.49/0.000 | 1.000/1.000 ['exit_3', 'exit_3']
+sc_empty | -226.808 | -10.445 | -641.380 | 0.000/0.000/154.82/0.000 | 0.000/0.000/214.49/0.000 | 1.000/1.000 ['ok', 'ok']
+sc_impossible | -226.808 | -10.445 | -641.380 | 0.000/0.000/154.82/0.000 | 0.000/0.000/214.49/0.000 | 1.000/1.000 ['ok', 'ok']
+sc_missing_output | -226.808 | -10.445 | -641.380 | 0.000/0.000/154.82/0.000 | 0.000/0.000/214.49/0.000 | 1.000/1.000 ['ok', 'ok']
+sc_semantic_grouping | -226.808 | -10.445 | -641.380 | 0.000/0.000/154.82/0.000 | 0.000/0.000/214.49/0.000 | 1.000/1.000 ['ok', 'ok']
+sc_tiny | -226.808 | -10.445 | -641.380 | 0.000/0.000/154.82/0.000 | 0.000/0.000/214.49/0.000 | 1.000/1.000 ['ok', 'ok']
+reference alone == reference in combined run: True
+paired var_ous_min_core vs reference: {
+ "svalbard_correctness": {
+  "core_size_reduction": {
+   "mean": 0.0,
+   "se": 0.0,
+   "z": 0.0,
+   "n": 61,
+   "n_pos": 0,
+   "n_neg": 0
+  },
+  "minimum_core_gain": {
+   "mean": 0.0,
+   "se": 0.0,
+   "z": 0.0,
+   "n": 61,
+   "n_pos": 0,
+   "n_neg": 0
+  },
+  "counterfactual_gain": {
+   "mean": 0.0,
+   "se": 0.0,
+   "z": 0.0,
+   "n": 61,
+   "n_pos": 0,
+   "n_neg": 0
+  },
+  "per_instance_core_reduction": {
+   "mean": 0.0,
+   "se": 0.0,
+   "z": 0.0,
+   "n": 12,
+   "n_pos": 0,
+   "n_neg": 0
+  }
+ },
+ "committed_plan_certificates": {
+  "core_size_reduction": {
+   "mean": 0.3783783783783784,
+   "se": 0.17480727848587618,
+   "z": 2.1645459025263074,
+   "n": 37,
+   "n_pos": 5,
+   "n_neg": 0
+  },
+  "minimum_core_gain": {
+   "mean": 0.13513513513513514,
+   "se": 0.05697797585888972,
+   "z": 2.3717082451262845,
+   "n": 37,
+   "n_pos": 5,
+   "n_neg": 0
+  },
+  "counterfactual_gain": {
+   "mean": 0.0,
+   "se": 0.0,
+   "z": 0.0,
+   "n": 37,
+   "n_pos": 0,
+   "n_neg": 0
+  },
+  "per_instance_core_reduction": {
+   "mean": 0.23492063492063492,
+   "se": 0.15425435699373133,
+   "z": 1.522943270446369,
+   "n": 7,
+   "n_pos": 3,
+   "n_neg": 0
+  }
+ }
+}
+paired var_reverse_deletion vs reference: {
+ "svalbard_correctness": {
+  "core_size_reduction": {
+   "mean": -0.32786885245901637,
+   "se": 0.10114457400152878,
+   "z": -3.2415861720279797,
+   "n": 61,
+   "n_pos": 0,
+   "n_neg": 11
+  },
+  "minimum_core_gain": {
+   "mean": -0.18032786885245902,
+   "se": 0.049633612362253964,
+   "z": -3.63318042491699,
+   "n": 61,
+   "n_pos": 0,
+   "n_neg": 11
+  },
+  "counterfactual_gain": {
+   "mean": 0.01639344262295082,
+   "se": 0.01639344262295082,
+   "z": 1.0,
+   "n": 61,
+   "n_pos": 1,
+   "n_neg": 0
+  },
+  "per_instance_core_reduction": {
+   "mean": -0.3972222222222222,
+   "se": 0.16674030359812683,
+   "z": -2.3822807902497103,
+   "n": 12,
+   "n_pos": 0,
+   "n_neg": 7
+  }
+ },
+ "committed_plan_certificates": {
+  "core_size_reduction": {
+   "mean": -1.5945945945945945,
+   "se": 0.4181674942441505,
+   "z": -3.813291603348723,
+   "n": 37,
+   "n_pos": 3,
+   "n_neg": 18
+  },
+  "minimum_core_gain": {
+   "mean": -0.4594594594594595,
+   "se": 0.08305895907471071,
+   "z": -5.531726674375732,
+   "n": 37,
+   "n_pos": 0,
+   "n_neg": 17
+  },
+  "counterfactual_gain": {
+   "mean": 0.0,
+   "se": 0.0,
+   "z": 0.0,
+   "n": 37,
+   "n_pos": 0,
+   "n_neg": 0
+  },
+  "per_instance_core_reduction": {
+   "mean": -1.0281179138321996,
+   "se": 0.5104446900530402,
+   "z": -2.014161247764901,
+   "n": 7,
+   "n_pos": 0,
+   "n_neg": 4
+  }
+ }
+}
+paired var_policy_first vs reference: {
+ "svalbard_correctness": {
+  "core_size_reduction": {
+   "mean": 0.0,
+   "se": 0.0,
+   "z": 0.0,
+   "n": 61,
+   "n_pos": 0,
+   "n_neg": 0
+  },
+  "minimum_core_gain": {
+   "mean": 0.0,
+   "se": 0.0,
+   "z": 0.0,
+   "n": 61,
+   "n_pos": 0,
+   "n_neg": 0
+  },
+  "counterfactual_gain": {
+   "mean": 0.0,
+   "se": 0.0,
+   "z": 0.0,
+   "n": 61,
+   "n_pos": 0,
+   "n_neg": 0
+  },
+  "per_instance_core_reduction": {
+   "mean": 0.0,
+   "se": 0.0,
+   "z": 0.0,
+   "n": 12,
+   "n_pos": 0,
+   "n_neg": 0
+  }
+ },
+ "committed_plan_certificates": {
+  "core_size_reduction": {
+   "mean": 0.2702702702702703,
+   "se": 0.15810746643949772,
+   "z": 1.709408646894569,
+   "n": 37,
+   "n_pos": 3,
+   "n_neg": 0
+  },
+  "minimum_core_gain": {
+   "mean": 0.08108108108108109,
+   "se": 0.04549326548811747,
+   "z": 1.7822655773580138,
+   "n": 37,
+   "n_pos": 3,
+   "n_neg": 0
+  },
+  "counterfactual_gain": {
+   "mean": 0.0,
+   "se": 0.0,
+   "z": 0.0,
+   "n": 37,
+   "n_pos": 0,
+   "n_neg": 0
+  },
+  "per_instance_core_reduction": {
+   "mean": 0.15873015873015875,
+   "se": 0.15873015873015872,
+   "z": 1.0000000000000002,
+   "n": 7,
+   "n_pos": 1,
+   "n_neg": 0
+  }
+ }
+}
+svalbard_correctness {'n': 61, 'min_core_avg': 4.278688524590164, 'min_core_max': 10, 'min_unknown': 0, 'decisive_patterns': {'': 2, 'DOWNLINK': 19, 'DOWNLINK+STORAGE': 23, 'DOWNLINK+STORAGE+TEMPORAL': 1, 'DOWNLINK+TEMPORAL': 1, 'STORAGE': 15}}
+committed_plan_certificates {'n': 37, 'min_core_avg': 9.35135135135135, 'min_core_max': 21, 'min_unknown': 0, 'decisive_patterns': {'DOWNLINK': 8, 'DOWNLINK+STORAGE': 1, 'DOWNLINK+STORAGE+POLICY': 17, 'DOWNLINK+STORAGE+TEMPORAL+POLICY': 4, 'STORAGE': 2, 'STORAGE+POLICY': 5}}

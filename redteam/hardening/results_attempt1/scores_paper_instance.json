@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "slice": "train",
+    "instances": [
+      "canonical_svalbard"
+    ],
+    "method_seeds": [
+      0,
+      1
+    ],
+    "method_status": {
+      "certificate_method": [
+        "ok",
+        "ok"
+      ]
+    },
+    "infeasible_queried_orders": {
+      "svalbard_correctness": 9,
+      "committed_plan_certificates": 0
+    },
+    "queried_orders": 9,
+    "conjunction_orders": 4,
+    "minimum_core_size_avg": {
+      "svalbard_correctness": 3.7777777777777777,
+      "committed_plan_certificates": null
+    },
+    "minimum_core_unknown": 0
+  },
+  "experiments": {
+    "svalbard_correctness": {
+      "results": {
+        "certificate_method": {
+          "certificate_soundness_rate": 1.0,
+          "soundness_checks_passed_ratio": 1.0,
+          "counterfactual_validity_ratio": 1.0,
+          "stability_jaccard": 1.0,
+          "core_size_avg": 3.7777777777777777,
+          "core_size_median": 2.0,
+          "core_size_max": 6.0,
+          "minimum_core_rate": 1.0
+        },
+        "posthoc_baseline": {
+          "certificate_soundness_rate": 0.5555555555555556,
+          "soundness_checks_passed_ratio": 0.5555555555555556,
+          "counterfactual_validity_ratio": 0.5555555555555556,
+          "stability_jaccard": 0.5555555555555556,
+          "core_size_avg": 79.33333333333333,
+          "core_size_median": 2.0,
+          "core_size_max": 176.0,
+          "minimum_core_rate": 0.5555555555555556
+        }
+      }
+    },
+    "baseline_failures": {
+      "results": {
+        "certificate_method": {
+          "non_causal_attribution_rate": 0.0,
+          "non_causal_attribution_fraction": 0.0,
+          "incomplete_conjunction_rate": 0.0
+        },
+        "posthoc_baseline": {
+          "non_causal_attribution_rate": 0.0,
+          "non_causal_attribution_fraction": 0.0,
+          "incomplete_conjunction_rate": 1.0
+        }
+      }
+    }
+  }
+}

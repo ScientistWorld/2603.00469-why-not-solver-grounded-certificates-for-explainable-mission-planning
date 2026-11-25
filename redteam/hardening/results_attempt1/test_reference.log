@@ -1,0 +1,28 @@
+[test] building instances
+  instance test_01: 177 constraints, 1 scheduled, 9 queried
+  instance test_02: 161 constraints, 2 scheduled, 8 queried
+  instance test_03: 191 constraints, 2 scheduled, 8 queried
+  instance test_04: 156 constraints, 2 scheduled, 8 queried
+  instance test_05: 169 constraints, 1 scheduled, 9 queried
+  instance test_06: 160 constraints, 1 scheduled, 9 queried
+  instance test_07: 193 constraints, 2 scheduled, 8 queried
+  instance test_08: 112 constraints, 1 scheduled, 9 queried
+  instance test_09: 130 constraints, 0 scheduled, 10 queried
+  instance test_10: 155 constraints, 1 scheduled, 9 queried
+  instance test_11: 164 constraints, 2 scheduled, 8 queried
+  instance test_12: 166 constraints, 2 scheduled, 8 queried
+  instance test_13: 236 constraints, 5 scheduled, 7 queried
+  instance test_14: 196 constraints, 4 scheduled, 8 queried
+  instance test_15: 199 constraints, 10 scheduled, 2 queried
+  instance test_16: 207 constraints, 9 scheduled, 3 queried
+  instance test_17: 194 constraints, 3 scheduled, 9 queried
+  instance test_18: 267 constraints, 3 scheduled, 9 queried
+  instance test_19: 195 constraints, 3 scheduled, 9 queried
+  instance test_20: 199 constraints, 9 scheduled, 3 queried
+  instance test_21: 274 constraints, 7 scheduled, 5 queried
+  instance test_22: 251 constraints, 8 scheduled, 4 queried
+  instance test_23: 208 constraints, 10 scheduled, 2 queried
+  instance test_24: 196 constraints, 4 scheduled, 8 queried
+[test] methods on disk: ['certificate_method']
+  running certificate_method
+    seed=11 status=ok answered_instances=24 (252.0s)

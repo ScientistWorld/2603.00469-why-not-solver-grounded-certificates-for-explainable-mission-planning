@@ -1,0 +1,17 @@
+[train] building instances
+  instance canonical_svalbard: 176 constraints, 1 scheduled, 9 queried
+  instance train_01: 188 constraints, 3 scheduled, 7 queried
+  instance train_02: 148 constraints, 1 scheduled, 9 queried
+  instance train_03: 181 constraints, 2 scheduled, 8 queried
+  instance train_04: 142 constraints, 1 scheduled, 9 queried
+  instance train_05: 155 constraints, 2 scheduled, 8 queried
+  instance train_06: 178 constraints, 2 scheduled, 8 queried
+  instance train_07: 248 constraints, 9 scheduled, 3 queried
+  instance train_08: 213 constraints, 9 scheduled, 3 queried
+  instance train_09: 205 constraints, 4 scheduled, 8 queried
+  instance train_10: 264 constraints, 6 scheduled, 6 queried
+  instance train_11: 211 constraints, 4 scheduled, 8 queried
+  instance train_12: 210 constraints, 7 scheduled, 5 queried
+[train] methods on disk: ['certificate_method', 'var_ous_min_core', 'var_reverse_deletion']
+  running certificate_method
+    seed=0 status=ok answered_instances=13 (69.5s)
