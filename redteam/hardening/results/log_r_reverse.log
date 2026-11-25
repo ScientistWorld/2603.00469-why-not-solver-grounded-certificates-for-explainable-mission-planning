@@ -1,0 +1,34 @@
+[train] building instances
+  instance canonical_svalbard: 176 constraints, 1 scheduled, 9 queried
+  instance train_01: 188 constraints, 3 scheduled, 7 queried
+  instance train_02: 148 constraints, 1 scheduled, 9 queried
+  instance train_03: 181 constraints, 2 scheduled, 8 queried
+  instance train_04: 142 constraints, 1 scheduled, 9 queried
+  instance train_05: 155 constraints, 2 scheduled, 8 queried
+  instance train_06: 178 constraints, 2 scheduled, 8 queried
+  instance train_07: 254 constraints, 9 scheduled, 5 queried
+  instance train_08: 245 constraints, 9 scheduled, 5 queried
+  instance train_09: 181 constraints, 3 scheduled, 11 queried
+  instance train_10: 299 constraints, 3 scheduled, 11 queried
+  instance train_11: 269 constraints, 10 scheduled, 4 queried
+  instance train_12: 214 constraints, 2 scheduled, 12 queried
+[train] methods on disk: ['var_reverse_deletion']
+  running var_reverse_deletion
+    seed=0 status=ok answered_instances=13 (150.6s)
+    seed=1 status=ok answered_instances=13 (414.9s)
+  certificate_method not on disk: scored as a failed run
+[train] computing ground truth
+  truth canonical_svalbard: 9 infeasible queried orders
+  truth train_01: 1 infeasible queried orders
+  truth train_02: 8 infeasible queried orders
+  truth train_03: 1 infeasible queried orders
+  truth train_04: 5 infeasible queried orders
+  truth train_05: 4 infeasible queried orders
+  truth train_06: 4 infeasible queried orders
+  truth train_07: 5 infeasible queried orders
+  truth train_08: 5 infeasible queried orders
+  truth train_09: 11 infeasible queried orders
+  truth train_10: 11 infeasible queried orders
+  truth train_11: 4 infeasible queried orders
+  truth train_12: 12 infeasible queried orders
+[train] scores written to /home/user/redteam/hardening/results/scores_r_reverse.json (596s)

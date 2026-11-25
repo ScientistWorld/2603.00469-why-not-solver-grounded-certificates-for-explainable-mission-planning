@@ -1,0 +1,9096 @@
+{
+ "items": [
+  {
+   "instance": "canonical_svalbard",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "worst_size": 176,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 2
+  },
+  {
+   "instance": "canonical_svalbard",
+   "order": "ORD-02",
+   "experiment": "svalbard_correctness",
+   "worst_size": 176,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 2
+  },
+  {
+   "instance": "canonical_svalbard",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "worst_size": 176,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 2
+  },
+  {
+   "instance": "canonical_svalbard",
+   "order": "ORD-04",
+   "experiment": "svalbard_correctness",
+   "worst_size": 176,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 2
+  },
+  {
+   "instance": "canonical_svalbard",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "worst_size": 176,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 2
+  },
+  {
+   "instance": "canonical_svalbard",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "worst_size": 176,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "min_size": 6
+  },
+  {
+   "instance": "canonical_svalbard",
+   "order": "ORD-07",
+   "experiment": "svalbard_correctness",
+   "worst_size": 176,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "min_size": 6
+  },
+  {
+   "instance": "canonical_svalbard",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "worst_size": 176,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "min_size": 6
+  },
+  {
+   "instance": "canonical_svalbard",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "worst_size": 176,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "min_size": 6
+  },
+  {
+   "instance": "train_01",
+   "order": "ORD-07",
+   "experiment": "svalbard_correctness",
+   "worst_size": 188,
+   "decisive": [
+    "DOWNLINK",
+    "TEMPORAL"
+   ],
+   "min_size": 7
+  },
+  {
+   "instance": "train_02",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "worst_size": 148,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "min_size": 9
+  },
+  {
+   "instance": "train_02",
+   "order": "ORD-02",
+   "experiment": "svalbard_correctness",
+   "worst_size": 148,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 2
+  },
+  {
+   "instance": "train_02",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "worst_size": 148,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 2
+  },
+  {
+   "instance": "train_02",
+   "order": "ORD-04",
+   "experiment": "svalbard_correctness",
+   "worst_size": 148,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "min_size": 5
+  },
+  {
+   "instance": "train_02",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "worst_size": 148,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "min_size": 10
+  },
+  {
+   "instance": "train_02",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "worst_size": 148,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 2
+  },
+  {
+   "instance": "train_02",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "worst_size": 148,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 2
+  },
+  {
+   "instance": "train_02",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "worst_size": 148,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "min_size": 4
+  },
+  {
+   "instance": "train_03",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "worst_size": 181,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "min_size": 5
+  },
+  {
+   "instance": "train_04",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "worst_size": 142,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "min_size": 6
+  },
+  {
+   "instance": "train_04",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "worst_size": 142,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "min_size": 13
+  },
+  {
+   "instance": "train_04",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "worst_size": 142,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "min_size": 6
+  },
+  {
+   "instance": "train_04",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "worst_size": 142,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "min_size": 6
+  },
+  {
+   "instance": "train_04",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "worst_size": 142,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 2
+  },
+  {
+   "instance": "train_05",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "worst_size": 155,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 3
+  },
+  {
+   "instance": "train_05",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "worst_size": 155,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "min_size": 5
+  },
+  {
+   "instance": "train_05",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "worst_size": 155,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "min_size": 3
+  },
+  {
+   "instance": "train_05",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "worst_size": 155,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "min_size": 3
+  },
+  {
+   "instance": "train_06",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "worst_size": 178,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "min_size": 10
+  },
+  {
+   "instance": "train_06",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "worst_size": 178,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "min_size": 9
+  },
+  {
+   "instance": "train_06",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "worst_size": 178,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 2
+  },
+  {
+   "instance": "train_06",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "worst_size": 178,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "min_size": 4
+  },
+  {
+   "instance": "train_07",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 254,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 6
+  },
+  {
+   "instance": "train_07",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 254,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 12
+  },
+  {
+   "instance": "train_07",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 254,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 4
+  },
+  {
+   "instance": "train_07",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 254,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 10
+  },
+  {
+   "instance": "train_07",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 254,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 8
+  },
+  {
+   "instance": "train_08",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 245,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL",
+    "POLICY"
+   ],
+   "min_size": 15
+  },
+  {
+   "instance": "train_08",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 245,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL",
+    "POLICY"
+   ],
+   "min_size": 15
+  },
+  {
+   "instance": "train_08",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 245,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 11
+  },
+  {
+   "instance": "train_08",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 245,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 10
+  },
+  {
+   "instance": "train_08",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 245,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 14
+  },
+  {
+   "instance": "train_09",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 181,
+   "decisive": [
+    "DOWNLINK",
+    "POLICY"
+   ],
+   "min_size": 8
+  },
+  {
+   "instance": "train_09",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 181,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "min_size": 9
+  },
+  {
+   "instance": "train_09",
+   "order": "ORD-03",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 181,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 4
+  },
+  {
+   "instance": "train_09",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 181,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 11
+  },
+  {
+   "instance": "train_09",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 181,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 10
+  },
+  {
+   "instance": "train_09",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 181,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 8
+  },
+  {
+   "instance": "train_09",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 181,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 12
+  },
+  {
+   "instance": "train_09",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 181,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 6
+  },
+  {
+   "instance": "train_09",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 181,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 12
+  },
+  {
+   "instance": "train_09",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 181,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 4
+  },
+  {
+   "instance": "train_09",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 181,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 4
+  },
+  {
+   "instance": "train_10",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 299,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 8
+  },
+  {
+   "instance": "train_10",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 299,
+   "decisive": [],
+   "min_size": 5
+  },
+  {
+   "instance": "train_10",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 299,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 15
+  },
+  {
+   "instance": "train_10",
+   "order": "ORD-07",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 299,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 15
+  },
+  {
+   "instance": "train_10",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 299,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 7
+  },
+  {
+   "instance": "train_10",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 299,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 7
+  },
+  {
+   "instance": "train_10",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 299,
+   "decisive": [],
+   "min_size": 3
+  },
+  {
+   "instance": "train_10",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 299,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "min_size": 10
+  },
+  {
+   "instance": "train_10",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 299,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 13
+  },
+  {
+   "instance": "train_10",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 299,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "min_size": 5
+  },
+  {
+   "instance": "train_10",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 299,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 6
+  },
+  {
+   "instance": "train_11",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 269,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 4
+  },
+  {
+   "instance": "train_11",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 269,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 12
+  },
+  {
+   "instance": "train_11",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 269,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 12
+  },
+  {
+   "instance": "train_11",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 269,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 28
+  },
+  {
+   "instance": "train_12",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 214,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 5
+  },
+  {
+   "instance": "train_12",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 214,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 5
+  },
+  {
+   "instance": "train_12",
+   "order": "ORD-03",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 214,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 4
+  },
+  {
+   "instance": "train_12",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 214,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 8
+  },
+  {
+   "instance": "train_12",
+   "order": "ORD-05",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 214,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 2
+  },
+  {
+   "instance": "train_12",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 214,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "min_size": 4
+  },
+  {
+   "instance": "train_12",
+   "order": "ORD-07",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 214,
+   "decisive": [],
+   "min_size": 5
+  },
+  {
+   "instance": "train_12",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 214,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 6
+  },
+  {
+   "instance": "train_12",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 214,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 3
+  },
+  {
+   "instance": "train_12",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 214,
+   "decisive": [],
+   "min_size": 4
+  },
+  {
+   "instance": "train_12",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 214,
+   "decisive": [
+    "STORAGE"
+   ],
+   "min_size": 4
+  },
+  {
+   "instance": "train_12",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "worst_size": 214,
+   "decisive": [],
+   "min_size": 3
+  }
+ ],
+ "rows": [
+  {
+   "method": "certificate_method",
+   "instance": "canonical_svalbard",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "certificate_method",
+   "instance": "canonical_svalbard",
+   "order": "ORD-02",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "certificate_method",
+   "instance": "canonical_svalbard",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "certificate_method",
+   "instance": "canonical_svalbard",
+   "order": "ORD-04",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "certificate_method",
+   "instance": "canonical_svalbard",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "certificate_method",
+   "instance": "canonical_svalbard",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "certificate_method",
+   "instance": "canonical_svalbard",
+   "order": "ORD-07",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "certificate_method",
+   "instance": "canonical_svalbard",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "certificate_method",
+   "instance": "canonical_svalbard",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_01",
+   "order": "ORD-07",
+   "experiment": "svalbard_correctness",
+   "n_cited": 7,
+   "decisive": [
+    "DOWNLINK",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 7,
+   "min_size": 7
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_02",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "n_cited": 9,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 9
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_02",
+   "order": "ORD-02",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_02",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_02",
+   "order": "ORD-04",
+   "experiment": "svalbard_correctness",
+   "n_cited": 5,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_02",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_02",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_02",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_02",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "n_cited": 4,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_03",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 5,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_04",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_04",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 13,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 13,
+   "min_size": 13
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_04",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_04",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_04",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_05",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 3,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_05",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 5,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_05",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 3,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_05",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "n_cited": 3,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_06",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_06",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 9,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 9
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_06",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_06",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 4,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_07",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 6
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_07",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_07",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_07",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_07",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_08",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 21,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 21,
+   "min_size": 15
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_08",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 21,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 21,
+   "min_size": 15
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_08",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 11,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 11,
+   "min_size": 11
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_08",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 20,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 20,
+   "min_size": 10
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_08",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 20,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 20,
+   "min_size": 14
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_09",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 8
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_09",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 9,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 9
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_09",
+   "order": "ORD-03",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_09",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 11,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 11,
+   "min_size": 11
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_09",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_09",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_09",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_09",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_09",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_09",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_09",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_10",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 8
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_10",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 5
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_10",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 15,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 15,
+   "min_size": 15
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_10",
+   "order": "ORD-07",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 15,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 15,
+   "min_size": 15
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_10",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 7,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 7,
+   "min_size": 7
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_10",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 7,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 7,
+   "min_size": 7
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_10",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 7,
+   "decisive": [],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 7,
+   "min_size": 3
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_10",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_10",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 13,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 13,
+   "min_size": 13
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_10",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_10",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 6
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_11",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_11",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_11",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 31,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 31,
+   "min_size": 12
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_11",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 31,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 31,
+   "min_size": 28
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_12",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 5
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_12",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 5
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_12",
+   "order": "ORD-03",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_12",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_12",
+   "order": "ORD-05",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_12",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 4
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_12",
+   "order": "ORD-07",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 5
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_12",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 6
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_12",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 3,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_12",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 4
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_12",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "certificate_method",
+   "instance": "train_12",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 3
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "canonical_svalbard",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "canonical_svalbard",
+   "order": "ORD-02",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "canonical_svalbard",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "canonical_svalbard",
+   "order": "ORD-04",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "canonical_svalbard",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "canonical_svalbard",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 176,
+   "min_size": 6
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "canonical_svalbard",
+   "order": "ORD-07",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 176,
+   "min_size": 6
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "canonical_svalbard",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 176,
+   "min_size": 6
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "canonical_svalbard",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 176,
+   "min_size": 6
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_01",
+   "order": "ORD-07",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 188,
+   "min_size": 7
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_02",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 148,
+   "min_size": 9
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_02",
+   "order": "ORD-02",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_02",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_02",
+   "order": "ORD-04",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 148,
+   "min_size": 5
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_02",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 148,
+   "min_size": 10
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_02",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 148,
+   "min_size": 2
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_02",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 148,
+   "min_size": 2
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_02",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 148,
+   "min_size": 4
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_03",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 181,
+   "min_size": 5
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_04",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 142,
+   "min_size": 6
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_04",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 142,
+   "min_size": 13
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_04",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 142,
+   "min_size": 6
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_04",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 142,
+   "min_size": 6
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_04",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_05",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 155,
+   "min_size": 3
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_05",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 155,
+   "min_size": 5
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_05",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "n_cited": 4,
+   "sound": false,
+   "checks_ratio": 0.75,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 155,
+   "min_size": 3
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_05",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "n_cited": 4,
+   "sound": false,
+   "checks_ratio": 0.75,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 155,
+   "min_size": 3
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_06",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 178,
+   "min_size": 10
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_06",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 178,
+   "min_size": 9
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_06",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 178,
+   "min_size": 2
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_06",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 178,
+   "min_size": 4
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_07",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "TEMPORAL"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 254,
+   "min_size": 6
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_07",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 254,
+   "min_size": 12
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_07",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 254,
+   "min_size": 4
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_07",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [],
+   "n_cited": 0,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 254,
+   "min_size": 10
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_07",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 254,
+   "min_size": 8
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_08",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL",
+    "POLICY"
+   ],
+   "kinds": [],
+   "n_cited": 0,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 245,
+   "min_size": 15
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_08",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL",
+    "POLICY"
+   ],
+   "kinds": [],
+   "n_cited": 0,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 245,
+   "min_size": 15
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_08",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 245,
+   "min_size": 11
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_08",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [],
+   "n_cited": 0,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 245,
+   "min_size": 10
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_08",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 245,
+   "min_size": 14
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_09",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "POLICY"
+   ],
+   "kinds": [
+    "TEMPORAL"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 181,
+   "min_size": 8
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_09",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 181,
+   "min_size": 9
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_09",
+   "order": "ORD-03",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 181,
+   "min_size": 4
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_09",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "TEMPORAL"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 181,
+   "min_size": 11
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_09",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "n_cited": 4,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 181,
+   "min_size": 10
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_09",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [],
+   "n_cited": 0,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 181,
+   "min_size": 8
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_09",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "TEMPORAL"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 181,
+   "min_size": 12
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_09",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 181,
+   "min_size": 6
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_09",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [],
+   "n_cited": 0,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 181,
+   "min_size": 12
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_09",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "n_cited": 4,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 181,
+   "min_size": 4
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_09",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 181,
+   "min_size": 4
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_10",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 299,
+   "min_size": 8
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_10",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "n_cited": 4,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 299,
+   "min_size": 5
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_10",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 299,
+   "min_size": 15
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_10",
+   "order": "ORD-07",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 299,
+   "min_size": 15
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_10",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 299,
+   "min_size": 7
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_10",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [],
+   "n_cited": 0,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 299,
+   "min_size": 7
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_10",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "n_cited": 4,
+   "sound": false,
+   "checks_ratio": 0.75,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 299,
+   "min_size": 3
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_10",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 299,
+   "min_size": 10
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_10",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 299,
+   "min_size": 13
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_10",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "n_cited": 4,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 299,
+   "min_size": 5
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_10",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 299,
+   "min_size": 6
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_11",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "n_cited": 4,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 269,
+   "min_size": 4
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_11",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [],
+   "n_cited": 0,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 269,
+   "min_size": 12
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_11",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "TEMPORAL"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 269,
+   "min_size": 12
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_11",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [],
+   "n_cited": 0,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 269,
+   "min_size": 28
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_12",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "TEMPORAL"
+   ],
+   "n_cited": 3,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 214,
+   "min_size": 5
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_12",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 214,
+   "min_size": 5
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_12",
+   "order": "ORD-03",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 214,
+   "min_size": 4
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_12",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [],
+   "n_cited": 0,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 214,
+   "min_size": 8
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_12",
+   "order": "ORD-05",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_12",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 214,
+   "min_size": 4
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_12",
+   "order": "ORD-07",
+   "experiment": "committed_plan_certificates",
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "n_cited": 4,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 214,
+   "min_size": 5
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_12",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 214,
+   "min_size": 6
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_12",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 214,
+   "min_size": 3
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_12",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "n_cited": 4,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 214,
+   "min_size": 4
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_12",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "n_cited": 2,
+   "sound": false,
+   "checks_ratio": 0.0,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 214,
+   "min_size": 4
+  },
+  {
+   "method": "posthoc_baseline",
+   "instance": "train_12",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "n_cited": 4,
+   "sound": false,
+   "checks_ratio": 0.75,
+   "cf": false,
+   "jaccard": 0.0,
+   "size": 214,
+   "min_size": 3
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "canonical_svalbard",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "canonical_svalbard",
+   "order": "ORD-02",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "canonical_svalbard",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "canonical_svalbard",
+   "order": "ORD-04",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "canonical_svalbard",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "canonical_svalbard",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "canonical_svalbard",
+   "order": "ORD-07",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "canonical_svalbard",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "canonical_svalbard",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_01",
+   "order": "ORD-07",
+   "experiment": "svalbard_correctness",
+   "n_cited": 7,
+   "decisive": [
+    "DOWNLINK",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 7,
+   "min_size": 7
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_02",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "n_cited": 9,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 9
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_02",
+   "order": "ORD-02",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_02",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_02",
+   "order": "ORD-04",
+   "experiment": "svalbard_correctness",
+   "n_cited": 5,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_02",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_02",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_02",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_02",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "n_cited": 4,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_03",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 5,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_04",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_04",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 13,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 13,
+   "min_size": 13
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_04",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_04",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_04",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_05",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 3,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_05",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 5,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_05",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 3,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_05",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "n_cited": 3,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_06",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_06",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 9,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 9
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_06",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_06",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 4,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_07",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_07",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_07",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_07",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_07",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_08",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 15,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 15,
+   "min_size": 15
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_08",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 15,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 15,
+   "min_size": 15
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_08",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 11,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 11,
+   "min_size": 11
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_08",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_08",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 14,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 14,
+   "min_size": 14
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_09",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "DOWNLINK",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_09",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 9,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 9
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_09",
+   "order": "ORD-03",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_09",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 11,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 11,
+   "min_size": 11
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_09",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_09",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_09",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_09",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_09",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_09",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_09",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_10",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_10",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_10",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 15,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 15,
+   "min_size": 15
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_10",
+   "order": "ORD-07",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 15,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 15,
+   "min_size": 15
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_10",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 7,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 7,
+   "min_size": 7
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_10",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 7,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 7,
+   "min_size": 7
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_10",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 3,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_10",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_10",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 13,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 13,
+   "min_size": 13
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_10",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_10",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_11",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_11",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_11",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_11",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 28,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 28,
+   "min_size": 28
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_12",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_12",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_12",
+   "order": "ORD-03",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_12",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_12",
+   "order": "ORD-05",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_12",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_12",
+   "order": "ORD-07",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_12",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_12",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 3,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_12",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_12",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_ous_min_core",
+   "instance": "train_12",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 3,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "canonical_svalbard",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "canonical_svalbard",
+   "order": "ORD-02",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "canonical_svalbard",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "canonical_svalbard",
+   "order": "ORD-04",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "canonical_svalbard",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "canonical_svalbard",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "canonical_svalbard",
+   "order": "ORD-07",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "canonical_svalbard",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "canonical_svalbard",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_01",
+   "order": "ORD-07",
+   "experiment": "svalbard_correctness",
+   "n_cited": 7,
+   "decisive": [
+    "DOWNLINK",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 7,
+   "min_size": 7
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_02",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "n_cited": 9,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 9
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_02",
+   "order": "ORD-02",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_02",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_02",
+   "order": "ORD-04",
+   "experiment": "svalbard_correctness",
+   "n_cited": 5,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_02",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_02",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_02",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_02",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "n_cited": 4,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_03",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 5,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_04",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_04",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 13,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 13,
+   "min_size": 13
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_04",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_04",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_04",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_05",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 3,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_05",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 5,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_05",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 3,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_05",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "n_cited": 3,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_06",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_06",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 9,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 9
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_06",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_06",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 4,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_07",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_07",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_07",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_07",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_07",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 8
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_08",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 24,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 24,
+   "min_size": 15
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_08",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 21,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 21,
+   "min_size": 15
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_08",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 20,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 20,
+   "min_size": 11
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_08",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_08",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 23,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 23,
+   "min_size": 14
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_09",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "DOWNLINK",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_09",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 9,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 9
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_09",
+   "order": "ORD-03",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 4
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_09",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 11,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 11,
+   "min_size": 11
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_09",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 14,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 14,
+   "min_size": 10
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_09",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 8
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_09",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 16,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 16,
+   "min_size": 12
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_09",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_09",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_09",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 14,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 14,
+   "min_size": 4
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_09",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 4
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_10",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_10",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_10",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 17,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 17,
+   "min_size": 15
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_10",
+   "order": "ORD-07",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 15,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 15,
+   "min_size": 15
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_10",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 9,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 7
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_10",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 7,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 7,
+   "min_size": 7
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_10",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 3,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_10",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_10",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 13,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 13,
+   "min_size": 13
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_10",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_10",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_11",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 4
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_11",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_11",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 15,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 15,
+   "min_size": 12
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_11",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 28,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 28,
+   "min_size": 28
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_12",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_12",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 5
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_12",
+   "order": "ORD-03",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_12",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_12",
+   "order": "ORD-05",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_12",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 4
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_12",
+   "order": "ORD-07",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_12",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_12",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 3,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_12",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_12",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 4
+  },
+  {
+   "method": "var_policy_first",
+   "instance": "train_12",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 3,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "canonical_svalbard",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "canonical_svalbard",
+   "order": "ORD-02",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "canonical_svalbard",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "canonical_svalbard",
+   "order": "ORD-04",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "canonical_svalbard",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "canonical_svalbard",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "canonical_svalbard",
+   "order": "ORD-07",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "canonical_svalbard",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "canonical_svalbard",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_01",
+   "order": "ORD-07",
+   "experiment": "svalbard_correctness",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 7
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_02",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "n_cited": 9,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 9
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_02",
+   "order": "ORD-02",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_02",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_02",
+   "order": "ORD-04",
+   "experiment": "svalbard_correctness",
+   "n_cited": 5,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_02",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_02",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_02",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_02",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "n_cited": 4,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_03",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 5
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_04",
+   "order": "ORD-01",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_04",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 13,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 13,
+   "min_size": 13
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_04",
+   "order": "ORD-06",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_04",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_04",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_05",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 3
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_05",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 5,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "kinds": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_05",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 3,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_05",
+   "order": "ORD-10",
+   "experiment": "svalbard_correctness",
+   "n_cited": 3,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_06",
+   "order": "ORD-03",
+   "experiment": "svalbard_correctness",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_06",
+   "order": "ORD-05",
+   "experiment": "svalbard_correctness",
+   "n_cited": 9,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 9
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_06",
+   "order": "ORD-08",
+   "experiment": "svalbard_correctness",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_06",
+   "order": "ORD-09",
+   "experiment": "svalbard_correctness",
+   "n_cited": 4,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_07",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_07",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_07",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_07",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 10
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_07",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_08",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 17,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 17,
+   "min_size": 15
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_08",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 17,
+   "decisive": [
+    "STORAGE",
+    "TEMPORAL",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 17,
+   "min_size": 15
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_08",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 13,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 13,
+   "min_size": 11
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_08",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 10
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_08",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 16,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 16,
+   "min_size": 14
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_09",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "DOWNLINK",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 8
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_09",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 9,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 9
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_09",
+   "order": "ORD-03",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_09",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 13,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 13,
+   "min_size": 11
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_09",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 10
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_09",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 8
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_09",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_09",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 6
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_09",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_09",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_09",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_10",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 16,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 16,
+   "min_size": 8
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_10",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 9,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 5
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_10",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 18,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 18,
+   "min_size": 15
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_10",
+   "order": "ORD-07",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 16,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 16,
+   "min_size": 15
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_10",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 10,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 10,
+   "min_size": 7
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_10",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 14,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 14,
+   "min_size": 7
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_10",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 3,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_10",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 11,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 11,
+   "min_size": 10
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_10",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 14,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 14,
+   "min_size": 13
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_10",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [
+    "DOWNLINK"
+   ],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 5
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_10",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 6
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_11",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_11",
+   "order": "ORD-09",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 12,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 12,
+   "min_size": 12
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_11",
+   "order": "ORD-10",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 15,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 15,
+   "min_size": 12
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_11",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 28,
+   "decisive": [
+    "DOWNLINK",
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 28,
+   "min_size": 28
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_12",
+   "order": "ORD-01",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 5
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_12",
+   "order": "ORD-02",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 9,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 9,
+   "min_size": 5
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_12",
+   "order": "ORD-03",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 6,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 6,
+   "min_size": 4
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_12",
+   "order": "ORD-04",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 16,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 16,
+   "min_size": 8
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_12",
+   "order": "ORD-05",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 2,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 2,
+   "min_size": 2
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_12",
+   "order": "ORD-06",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE",
+    "POLICY"
+   ],
+   "kinds": [
+    "POLICY",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 4
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_12",
+   "order": "ORD-07",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 7,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 7,
+   "min_size": 5
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_12",
+   "order": "ORD-08",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 8,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 8,
+   "min_size": 6
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_12",
+   "order": "ORD-11",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 4,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "DOWNLINK",
+    "STORAGE"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 4,
+   "min_size": 3
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_12",
+   "order": "ORD-12",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 4
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_12",
+   "order": "ORD-13",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 5,
+   "decisive": [
+    "STORAGE"
+   ],
+   "kinds": [
+    "STORAGE",
+    "TEMPORAL"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": true,
+   "jaccard": 1.0,
+   "size": 5,
+   "min_size": 4
+  },
+  {
+   "method": "var_reverse_deletion",
+   "instance": "train_12",
+   "order": "ORD-14",
+   "experiment": "committed_plan_certificates",
+   "n_cited": 3,
+   "decisive": [],
+   "kinds": [
+    "DOWNLINK"
+   ],
+   "sound": true,
+   "checks_ratio": 1.0,
+   "cf": false,
+   "jaccard": 1.0,
+   "size": 3,
+   "min_size": 3
+  }
+ ]
+}

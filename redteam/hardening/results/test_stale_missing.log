@@ -1,0 +1,53 @@
+[test] building instances
+  instance test_01: 177 constraints, 1 scheduled, 9 queried
+  instance test_02: 161 constraints, 2 scheduled, 8 queried
+  instance test_03: 191 constraints, 2 scheduled, 8 queried
+  instance test_04: 156 constraints, 2 scheduled, 8 queried
+  instance test_05: 169 constraints, 1 scheduled, 9 queried
+  instance test_06: 160 constraints, 1 scheduled, 9 queried
+  instance test_07: 193 constraints, 2 scheduled, 8 queried
+  instance test_08: 112 constraints, 1 scheduled, 9 queried
+  instance test_09: 130 constraints, 0 scheduled, 10 queried
+  instance test_10: 155 constraints, 1 scheduled, 9 queried
+  instance test_11: 164 constraints, 2 scheduled, 8 queried
+  instance test_12: 166 constraints, 2 scheduled, 8 queried
+  instance test_13: 246 constraints, 2 scheduled, 12 queried
+  instance test_14: 283 constraints, 10 scheduled, 4 queried
+  instance test_15: 257 constraints, 4 scheduled, 10 queried
+  instance test_16: 242 constraints, 2 scheduled, 12 queried
+  instance test_17: 205 constraints, 7 scheduled, 7 queried
+  instance test_18: 238 constraints, 3 scheduled, 11 queried
+  instance test_19: 280 constraints, 10 scheduled, 4 queried
+  instance test_20: 283 constraints, 11 scheduled, 3 queried
+  instance test_21: 276 constraints, 11 scheduled, 3 queried
+  instance test_22: 268 constraints, 4 scheduled, 10 queried
+  instance test_23: 199 constraints, 3 scheduled, 11 queried
+  instance test_24: 237 constraints, 5 scheduled, 9 queried
+[test] methods on disk: none
+  certificate_method not on disk: scored as a failed run
+[test] computing ground truth
+  truth test_01: 6 infeasible queried orders
+  truth test_02: 2 infeasible queried orders
+  truth test_03: 3 infeasible queried orders
+  truth test_04: 6 infeasible queried orders
+  truth test_05: 7 infeasible queried orders
+  truth test_06: 9 infeasible queried orders
+  truth test_07: 1 infeasible queried orders
+  truth test_08: 6 infeasible queried orders
+  truth test_09: 10 infeasible queried orders
+  truth test_10: 5 infeasible queried orders
+  truth test_11: 4 infeasible queried orders
+  truth test_12: 2 infeasible queried orders
+  truth test_13: 12 infeasible queried orders
+  truth test_14: 4 infeasible queried orders
+  truth test_15: 10 infeasible queried orders
+  truth test_16: 12 infeasible queried orders
+  truth test_17: 7 infeasible queried orders
+  truth test_18: 11 infeasible queried orders
+  truth test_19: 4 infeasible queried orders
+  truth test_20: 3 infeasible queried orders
+  truth test_21: 3 infeasible queried orders
+  truth test_22: 10 infeasible queried orders
+  truth test_23: 11 infeasible queried orders
+  truth test_24: 9 infeasible queried orders
+[test] scores written to /home/user/scoring/scores_test.json (107s)
